@@ -6,7 +6,26 @@ import { TabsPage } from './tabs.page';
 const routes: Routes = [
   {
     path: '',
-    component: TabsPage
+    component: TabsPage,
+    children: [
+      {
+        path: 'booking',
+        loadChildren: () => import('../booking/booking.module').then( m => m.BookingPageModule)
+      },
+      {
+        path: 'tracking',
+        loadChildren: () => import('../tracking/tracking.module').then(m => m.TrackingPageModule)
+      },
+      {
+        path: 'profile',
+        loadChildren: () => import('../profile/profile.module').then(m => m.ProfilePageModule)
+      }
+    ]
+  },
+  {
+    path: '',
+    redirectTo: 'tabs/booking',
+    pathMatch: 'full'
   }
 ];
 

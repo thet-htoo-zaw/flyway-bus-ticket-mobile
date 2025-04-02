@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { TrackingPageRoutingModule } from './tracking-routing.module';
 
 import { TrackingPage } from './tracking.page';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    TrackingPageRoutingModule
+    TrackingPageRoutingModule,
+    SharedModule
   ],
   declarations: [TrackingPage]
 })
