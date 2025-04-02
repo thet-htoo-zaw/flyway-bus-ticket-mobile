@@ -1,0 +1,7 @@
+{
+  "name": "flyway-bus-ticket",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
