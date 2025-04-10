@@ -42,7 +42,6 @@ export class SelectSeatsPage implements OnInit {
         this.loadData();
       }
     });
-    this.loadData();
   }
 
   loadData() {
