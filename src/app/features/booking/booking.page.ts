@@ -9,12 +9,10 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class BookingPage implements OnInit {
 
-  constructor(
-  ) { }
+  constructor() { }
+  
 
   ngOnInit() {
+    
   }
-
-
-
 }

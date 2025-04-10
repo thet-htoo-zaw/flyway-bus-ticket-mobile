@@ -1,0 +1,55 @@
+
+
+<div class="seat-legend">
+  <div class="legend-item">
+    <div class="legend-color taken"></div>
+    <small>Taken</small>
+  </div>
+  <div class="legend-item">
+    <div class="legend-color available"></div>
+    <small>Available</small>
+  </div>
+  <div class="legend-item">
+    <div class="legend-color selected"></div>
+    <small>Selected</small>
+  </div>
+</div>
+
+
+
+<div class="seats-wrapper">
+    <div class="left-seats">
+      <div class="seat-row" *ngFor="let row of leftSeatRows">
+        <div class="seat" *ngIf="row[0]" 
+             [class.disabled]="!row[0].isAvailable"
+             [class.selected]="selectedSeats.includes(row[0].seatNumber)"
+             (click)="toggleSeatSelection(row[0])"
+             >
+          <img src="../../../../assets/images/bus-seat.svg" />
+          <span>{{ row[0].seatNumber }}</span>
+        </div>
+        <div class="seat" *ngIf="row[1]" 
+            [class.disabled]="!row[1].isAvailable"
+            [class.selected]="selectedSeats.includes(row[1].seatNumber)"
+            (click)="toggleSeatSelection(row[1])">
+          <img class="seat-img" src="../../../../assets/images/bus-seat.svg" />
+          <span>{{ row[1].seatNumber }}</span>
+        </div>
+      </div>
+    </div>
+  
+    <div class="aisle-spacer"></div>
+  
+    <div class="right-seats">
+      <div class="seat-row" *ngFor="let seat of rightSeats">
+        <div class="seat" 
+          [class.disabled]="!seat.isAvailable"
+          [class.selected]="selectedSeats.includes(seat.seatNumber)"
+          (click)="toggleSeatSelection(seat)">
+          <img class="seat-img" src="../../../../assets/images/bus-seat.svg" />
+          <span>{{ seat.seatNumber }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  

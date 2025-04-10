@@ -9,6 +9,7 @@ import { BookingPageRoutingModule } from './booking-routing.module';
 import { BookingPage } from './booking.page';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { PaymentPageModule } from './payment/payment.module';
 
 @NgModule({
   imports: [
@@ -16,7 +17,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     FormsModule,
     IonicModule,
     BookingPageRoutingModule,
-    SharedModule
+    SharedModule,
+    PaymentPageModule
   ],
   declarations: [BookingPage]
 })

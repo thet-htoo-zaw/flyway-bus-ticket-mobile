@@ -1,3 +1,14 @@
 {
-    "APP_TITLE": "Flyway"
+    "APP_TITLE": "Flyway",
+    "PAYMENT_PAGE": {
+        "SELECT_SEAT": "Select Seat",
+        "ENTER_INFO": "Enter Info",
+        "CHECKOUT": "Checkout",
+        "SELECT_SEAT_PAGE": {
+
+        },
+        "ENTER_INFO_PAGE": {
+            "LOGIN_NOTICE": "You can sign in or make an account to make the process smoother and earn points for discounts as well"
+        }
+    }
 }

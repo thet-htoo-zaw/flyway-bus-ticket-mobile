@@ -1,0 +1,13 @@
+<div class="stepper-container">
+  <div class="stepper-wrapper">
+    <div class="progress" [style.width.%]="progress"></div>
+    <div *ngFor="let step of steps; let i = index" class="step-container">
+      <div  class="step-indicator" [class.completed]="i <= currentStep">
+        {{ i + 1 }}
+      </div>
+      <div class="step-name" [class.completed]="i <= currentStep">
+        {{`PAYMENT_PAGE.${step}` | translate}}
+      </div>
+    </div>
+  </div>
+</div>

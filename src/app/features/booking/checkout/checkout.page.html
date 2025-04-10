@@ -1,0 +1,59 @@
+<div class="summary-container">
+  <div class="route-name">
+    <div class="route-name-and-time">
+      <span class="name">{{from_terminal.name}}</span>
+      <span class="time">{{route.departure_time | date:'shortTime'}}</span>
+    </div>
+    <ion-icon name="chevron-forward-outline"></ion-icon> 
+    <div class="route-name-and-time">
+      <span class="name">{{to_terminal.name}}</span>
+      <span class="time">{{route.arrival_time | date:'shortTime'}}</span>
+    </div>
+  </div>
+  
+    <ion-grid>
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Bus Name</ion-col>
+        <ion-col size="6" class="value">{{ bus.name }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Bus Model</ion-col>
+        <ion-col size="6" class="value">{{ bus.model }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Departure Date</ion-col>
+        <ion-col size="6" class="value">{{ route.departure_time | date:'mediumDate' }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Chosen Seats:</ion-col>
+        <ion-col size="6" class="value">
+          <div class="seat-list">
+            <ion-chip *ngFor="let seat of selectedSeats" color="primary">
+              <ion-label>{{ seat }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Total Cost:</ion-col>
+        <ion-col size="6" class="value">{{ totalAmount | currency: 'MMK' }}</ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+
+  <div class="payment-methods">
+    <span class="select-payment-header">Select payment method</span>
+    <ion-row class="payment-row">
+      <ion-col size="6" class="payment-method" (click)="selectPaymentMethod('CC')" [class.selected]="selectedPaymentMethod.includes('CC')">
+        <img src="../../../../assets/images/credit-card.svg" alt="Credit Card" class="payment-icon" />
+      </ion-col>
+      <ion-col size="6" class="payment-method" (click)="selectPaymentMethod('TRUEMONEYQR')" [class.selected]="selectedPaymentMethod.includes('TRUEMONEYQR')">
+        <img src="../../../../assets/images/true-money.svg" alt="True Money" class="payment-icon" />
+      </ion-col>
+    </ion-row>
+  </div>

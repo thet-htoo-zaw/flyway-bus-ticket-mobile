@@ -1,0 +1,48 @@
+
+<ion-header class="ion-no-border">
+    <app-header></app-header>  
+    <ion-toolbar>
+            <app-bus-stepper [currentStep]="currentStep" (stepChanged)="currentStep = $event"></app-bus-stepper>
+    </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+      <ng-container [ngSwitch]="currentStep">
+          <app-select-seats [(selectedSeats)]="selectedSeats" 
+                            [(totalAmount)]="totalAmount" 
+                            [(selectedPaymentMethod)]="selectedPaymentMethod" 
+                            [(bus)]="bus"
+                            [(route)]="route"
+                            *ngSwitchCase="0"></app-select-seats>
+
+
+          <app-enter-info [(selectedSeats)]="selectedSeats" 
+                          [(totalAmount)]="totalAmount" 
+                          [(selectedPaymentMethod)]="selectedPaymentMethod" 
+                          [(name)]="name"
+                          [(phone)]="phone"
+                          *ngSwitchCase="1"></app-enter-info>
+
+
+          <app-checkout [(selectedSeats)]="selectedSeats" 
+                        [(totalAmount)]="totalAmount" 
+                        [(selectedPaymentMethod)]="selectedPaymentMethod" 
+                        [(bus)]="bus"
+                        [(route)]="route"
+                        [(name)]="name"
+                        [(phone)]="phone"
+                        *ngSwitchCase="2"></app-checkout>
+      </ng-container>
+
+      <ion-button expand="block" (click)="changeStep(currentStep - 1)" [disabled]="currentStep === 0" class="ion-margin">
+          Previous
+      </ion-button>
+      <ion-button expand="block" *ngIf="currentStep < 2" (click)="changeStep(currentStep + 1)" [disabled]="selectedSeats.length <= 0" class="ion-margin">
+          Next
+      </ion-button>
+      <ion-button expand="block" *ngIf="currentStep == 2" (click)="doPayment()" class="ion-margin ion-color-success">
+        Proceed to Payment
+    </ion-button>
+
+</ion-content>
