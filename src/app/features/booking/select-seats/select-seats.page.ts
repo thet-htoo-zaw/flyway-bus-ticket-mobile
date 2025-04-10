@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.models';
 import { Seat } from 'src/app/core/models/seat.models';
@@ -13,7 +14,7 @@ import { BookingService } from 'src/app/core/services/booking.service';
 })
 export class SelectSeatsPage implements OnInit {
 
-  constructor(private bookingService: BookingService) { }
+  constructor(private bookingService: BookingService, private router: ActivatedRoute) { }
 
   routeId: number = 3; // driver for thar zaw's branch
 
@@ -34,6 +35,13 @@ export class SelectSeatsPage implements OnInit {
   @Output() busChange = new EventEmitter<Bus>();
 
   ngOnInit() {
+    this.router.queryParams.subscribe(params => {
+      this.routeId = params['routeId'];
+      
+      if (this.routeId) {
+        this.loadData();
+      }
+    });
     this.loadData();
   }
 
