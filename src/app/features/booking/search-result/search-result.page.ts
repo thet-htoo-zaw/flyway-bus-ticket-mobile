@@ -94,7 +94,7 @@ export class SearchResultPage implements OnInit {
   }
 
   goToBooking(routeId : number) {
-    this.router.navigate(['/tabs/tracking'], {
+    this.router.navigate(['/tabs/book-ticket'], {
       queryParams: {
         routeId: routeId 
       }
