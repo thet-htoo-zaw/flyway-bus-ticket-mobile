@@ -16,7 +16,7 @@ export class SelectSeatsPage implements OnInit {
 
   constructor(private bookingService: BookingService, private router: ActivatedRoute) { }
 
-  routeId: number = 3; // driver for thar zaw's branch
+  routeId: number = 0;
 
   //TODO: FIX THE BINDINGS INTO 2 WAY AND 1 WAY ACCORDINGLY WITH PAYMENT PAGE AND OTHER PAGES
   seatmap!: Seatmap;
@@ -54,7 +54,7 @@ export class SelectSeatsPage implements OnInit {
           
           this.fillSeats();
 
-          //this is just quick easy impl for demo, fix this asap
+          //TODO: this is just quick easy impl for demo, fix this asap
           this.routeChange.emit(this.route);
           this.busChange.emit(bus);
         })
