@@ -139,5 +139,39 @@
         "BOOKED_DATE": "Booked Date",
         "STATUS": "Status",
         "DETAILS": "Details"
+    },
+    "BOOKING": {
+        "ORIGIN_INPUT": "From",
+        "DESTINATION_INPUT": "To",
+        "DEPARTURE_DATE": "Departure Date",
+        "SEAT_COUNT": "Seat",
+        "SEARCH": "Search",
+        "NO_BUS_FOUND" : "Sorry, no results found",
+        "TRY_DIFFERENT" : "Try different route or dates",
+        "SEARCH_AGAIN" : "Search again",
+        "ORIGIN_REQUIRED" : "Origin is required",
+        "DESTINATION_REQUIRED" : "Destination is required"
+    },
+    "TERMINALS": {
+        "Yangon": "Yangon",
+        "Mandalay": "Mandalay",
+        "Naypyidaw": "Naypyidaw",
+        "Bago": "Bago",
+        "Taunggyi": "Taunggyi",
+        "Mawlamyine": "Mawlamyine",
+        "Pyin Oo Lwin": "Pyin Oo Lwin",
+        "Pathein": "Pathein",
+        "Meiktila": "Meiktila",
+        "Dawei": "Dawei",
+        "Myeik": "Myeik",
+        "Hpa-An": "Hpa-An",
+        "Myitkyina": "Myitkyina",
+        "Lashio": "Lashio",
+        "Magway": "Magway",
+        "Sittwe": "Sittwe",
+        "Kyaiktiyo": "Kyaiktiyo",
+        "Thanlyin": "Thanlyin",
+        "Kalaw": "Kalaw",
+        "Loikaw": "Loikaw"
     }
 }

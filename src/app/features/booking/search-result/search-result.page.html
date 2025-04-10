@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary" size="large">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <div class="result-header-info">
+      <div class="titles">
+        <ion-title>{{ "TERMINALS." + getTerminalNameById(origin) | translate }}</ion-title>
+        <div class="ion-text-center">
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </div>
+
+        <ion-title class="ion-text-center">{{ "TERMINALS." + getTerminalNameById(destination) | translate }}</ion-title>
+      </div>
+      <div class="titles">
+        <ion-title class="ion-text-center">{{departureDate}}</ion-title>
+
+        <ion-icon name="calendar-outline" class="ion-text-center"></ion-icon>
+
+      </div>
+
+    </div>
+
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+
+
+  <ion-list *ngIf="filteredRoutes.length > 0" class="ion-no-padding">
+
+    <ion-item *ngFor="let route of filteredRoutes" class="route-info-card" (click)="goToBooking(route.id)">
+      <ion-label class="route-info-label">
+        <div class="route-top-info">
+          <div class="right-info">
+            <div class="bus-name">
+              <ion-icon name="bus-outline"></ion-icon>
+              <span class="bus-name">{{ getBusNameById(route.bus_id) }} </span>
+            </div>
+            <div class="terminals">
+              <ion-icon name="location-outline"></ion-icon>
+              <span class="terminal-name">
+                {{ "TERMINALS." + getTerminalNameById(route.from_terminal_id) | translate }} → {{ "TERMINALS." +
+                getTerminalNameById(route.to_terminal_id) | translate }}
+              </span>
+            </div>
+          </div>
+          <div class="left-info">
+            <div class="times">
+              <ion-icon name="time-outline"></ion-icon>
+              <span class="time">{{route.departure_time | date : 'HH:mm'}} - {{route.arrival_time | date :
+                'HH:mm'}}</span>
+            </div>
+            <div class="duration">
+              <ion-icon name="time-outline"></ion-icon>
+              <span class="duration">{{getDuration(route.departure_time, route.arrival_time) }}</span>
+            </div>
+          </div>
+
+
+        </div>
+        <div class="price">
+          <ion-icon name="cash-outline"></ion-icon>
+          <span class="price-value">{{route.ticket_price}} MMK</span>
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+
+
+  <div *ngIf="filteredRoutes.length == 0" class="no-results">
+    <img src="assets/images/bus-not-found.png" alt="">
+
+
+
+    <div class="no-results-text">
+      <strong>{{ "BOOKING.NO_BUS_FOUND" | translate }}</strong>
+      <p>{{ "BOOKING.TRY_DIFFERENT" | translate }}</p>
+      <ion-button fill="solid" color="primary" routerLink="/">{{ "BOOKING.SEARCH_AGAIN" | translate }}</ion-button>
+    </div>
+  </div>
+</ion-content>

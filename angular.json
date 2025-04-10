@@ -145,7 +145,11 @@
     "schematicCollections": [
       "@ionic/angular-toolkit"
     ],
+<<<<<<< HEAD
     "analytics": false
+=======
+    "analytics": "944ce28c-73fe-412a-8619-557fd6829028"
+>>>>>>> origin/tharzaw
   },
   "schematics": {
     "@ionic/angular-toolkit:component": {

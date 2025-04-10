@@ -50,8 +50,8 @@
       "id": 1,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-03-04T08:00:00Z",
-      "arrival_time": "2025-03-04T12:00:00Z",
+      "departure_time": "2025-04-11T08:00:00Z",
+      "arrival_time": "2025-04-11T12:00:00Z",
       "ticket_price": 40000,
       "bus_id": 1
     },
