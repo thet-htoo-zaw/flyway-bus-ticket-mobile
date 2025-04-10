@@ -1,0 +1,99 @@
+.custom-toolbar {
+    --background: #ffffff;
+    padding: 0 12px;
+    height: 60px;
+    --min-height: 60px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .header-row {
+    width: 100%;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .logo-col {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .logo-col ion-icon {
+    font-size: 30px;
+    color: #1f2937; 
+    cursor: pointer;
+  }
+  
+  .logo-col ion-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+  
+  .center-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .lang-currency-box {
+    position: relative;
+    display: inline-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d1d5db;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 18px;
+    gap: 4px;
+    cursor: pointer;
+  }
+  
+  
+  .currency-text {
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--ion-color-medium); 
+    transition: color 0.3s ease;
+  }
+  
+  .currency-text.selected {
+    color: var(--ion-color-primary); 
+  }
+  
+  .underline {
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--ion-color-primary); 
+    width: 0;
+    transition: all 0.3s ease;
+  }
+  
+  .move-en {
+    width: 30%; 
+    left: 10%;
+  }
+  
+  .move-mm {
+    width: 30%; 
+    left: 55%; 
+  }
+  
+  
+  .icon-col {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .icon-col ion-icon {
+    font-size: 25px;
+    color: #374151;
+    cursor: pointer;
+  }
+  

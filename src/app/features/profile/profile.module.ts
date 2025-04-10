@@ -9,6 +9,7 @@ import { ProfilePageRoutingModule } from './profile-routing.module';
 import { ProfilePage } from './profile.page';
 import { HeaderComponent } from "../../shared/components/header/header.component";
 import { SharedModule } from 'src/app/shared/shared.module';
+import { TripListComponent } from './components/trip-list/trip-list.component';
 
 @NgModule({
   imports: [
@@ -16,7 +17,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
     FormsModule,
     IonicModule,
     ProfilePageRoutingModule,
-    SharedModule
+    SharedModule,
 ],
   declarations: [ProfilePage]
 })

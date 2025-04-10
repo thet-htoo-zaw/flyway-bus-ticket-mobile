@@ -1,0 +1,93 @@
+    ion-content {
+        --background: #f4f5f8;
+    }
+
+    .banner-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 16px;
+        padding: 24px 16px;
+        text-align: center;
+        color: #fff;
+        background: linear-gradient(to bottom, #1e40af, #3b82f6);
+
+        img {
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-weight: 600;
+            font-size: 16px;
+            margin: 0;
+        }
+    }
+
+    ion-card {
+        border-radius: 16px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 16px;
+
+        ion-card-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        ion-card-content {
+            padding-top: 0;
+
+            ion-item {
+                --background: transparent;
+                --padding-start: 0;
+                --inner-padding-end: 0;
+                --min-height: 40px;
+
+                ion-icon {
+                    color: #3b82f6;
+                    margin-right: 8px;
+                }
+
+                ion-label {
+                    font-size: 14px;
+                    color: #333;
+                }
+            }
+
+            ion-button {
+                width: 100%;
+                text-align: center;
+                color: white;
+                font-size: 16px;
+                font-weight: 400;
+                text-transform: none;
+                border-radius: 24px;
+            }
+
+            p {
+                font-size: 14px;
+                color: #444;
+                margin-bottom: 10px;
+            }
+        }
+    }
+
+    ion-footer {
+        --background: var(--ion-color-light);
+        border: 1px solid var(--ion-color-light);
+
+        ion-button {
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 400;
+            text-transform: none;
+            border-radius: 24px;
+
+            ion-icon {
+                margin-right: 6px;
+            }
+        }
+    }

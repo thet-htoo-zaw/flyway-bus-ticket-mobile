@@ -10,7 +10,12 @@ const routes: Routes = [
   {
     path: 'tabs',
     loadChildren: () => import('./features/tabs/tabs.module').then(m => m.TabsPageModule)
+  },
+  {
+    path: 'menu',
+    loadChildren: () => import('./features/menu/menu.module').then( m => m.MenuPageModule)
   }
+
 ];
 
 @NgModule({

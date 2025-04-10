@@ -1,0 +1,87 @@
+<app-header></app-header>
+<ion-content [fullscreen]="true" class="ion-padding details-container">
+  <div #savePhoto>
+    <div class="header">
+      <h2>{{'VIEW_DETAILS.BOOKING_COMFRIMATION'|translate}}</h2>
+      <p>{{'VIEW_DETAILS.YOUR_BOOKING_FROM'|translate}} <strong>{{ fromTerminal?.name }}</strong>
+        {{'VIEW_DETAILS.TO'|translate}} <strong>{{
+          toTerminal?.name }}</strong> {{'VIEW_DETAILS.IS'|translate}}
+        {{ ticket?.status }}.</p>
+    </div>
+
+    <div class="details-card">
+      <div class="details-row">
+        <span class="label">{{'VIEW_DETAILS.BOOKING_REFERENCE'|translate}}:</span>
+        <span class="value">{{ ticket?.id }}</span>
+      </div>
+
+      <div class="details-row">
+        <span class="label">{{'VIEW_DETAILS.BUS_OPERATOR'|translate}}:</span>
+        <span class="value">{{ bus?.name }}</span>
+      </div>
+
+      <div class="details-row">
+        <span class="label">{{'VIEW_DETAILS.DEPARTURE_DATE'|translate}}:</span>
+        <span class="value">{{ route?.departure_time | date:'medium' }}</span>
+      </div>
+
+      <div class="details-row">
+        <span class="label">{{'VIEW_DETAILS.ROUTE'|translate}}:</span>
+        <span class="value">{{ fromTerminal?.name }} - {{ toTerminal?.name }}</span>
+      </div>
+
+      <div class="details-row">
+        <span class="label">{{'VIEW_DETAILS.SEAT_INFO'|translate}}:</span>
+        <span class="value">{{ ticket?.seat_number }}</span>
+      </div>
+    </div>
+
+    <div class="notice-container">
+      <strong>{{'VIEW_DETAILS.NOTICES'|translate}}</strong>
+      <ul>
+        <li>{{'VIEW_DETAILS.NOTICE1'|translate}}</li>
+        <li>{{'VIEW_DETAILS.NOTICE2'|translate}}</li>
+      </ul>
+    </div>
+
+    <div class="traveller-info">
+      <h3>{{'VIEW_DETAILS.TRAVEL_INFORMATION'|translate}}</h3>
+      <p><span>{{'VIEW_DETAILS.NAME'|translate}}</span><strong>{{ ticket?.name }}</strong></p>
+      <p><span>{{'VIEW_DETAILS.PHONE'|translate}}</span><strong>{{ ticket?.phone }}</strong></p>
+    </div>
+
+    <div class="summary">
+      <h3>{{'VIEW_DETAILS.SUMMARY_OF_CHARGES'|translate}}</h3>
+      <p><span>{{'VIEW_DETAILS.SUBTOTAL'|translate}}:</span><strong>{{'VIEW_DETAILS.MMK'|translate}} {{
+          route?.ticket_price }}</strong></p>
+      <p><span>{{'VIEW_DETAILS.CONVENIENCE_FEE'|translate}}:</span><strong>{{'VIEW_DETAILS.MMK'|translate}} 0</strong>
+      </p>
+      <hr>
+      <p><span>{{'VIEW_DETAILS.TOTAL_AMOUNT'|translate}}:</span><strong>{{'VIEW_DETAILS.MMK'|translate}} {{
+          route?.ticket_price }}</strong></p>
+    </div>
+
+    <div class="terms-container">
+      <strong>{{'VIEW_DETAILS.TERM_CONDITIONS'|translate}}</strong>
+      <ul>
+        <li>{{'VIEW_DETAILS.REFUNDS'|translate}}</li>
+        <li>{{'VIEW_DETAILS.PASSENGERS'|translate}}</li>
+        <li>{{'VIEW_DETAILS.ALLOW'|translate}}</li>
+        <li>{{'VIEW_DETAILS.KEEP'|translate}}</li>
+      </ul>
+    </div>
+
+    <div class="help-section">
+      <strong>{{'VIEW_DETAILS.NEED_HELP'|translate}}?</strong>
+      <p>{{'VIEW_DETAILS.PLEASE_CONTACT'|translate}}:</p>
+      <p class="hotline-number">{{'VIEW_DETAILS.09777111811'|translate}}</p>
+    </div>
+
+    <div class="footer">
+      <p><strong>{{'VIEW_DETAILS.THANK_YOU'|translate}}</strong> {{'VIEW_DETAILS.TRANSACTIONA_LETTER'|translate}}
+        <a href="#">FlyWay Express</a>
+      </p>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,38 @@
+<ion-header class="menu-header">
+  <ion-toolbar>
+    <ion-row class="menu-header-row ion-align-items-center ion-justify-content-between">
+      <ion-text class="logo-text">FlyWay</ion-text>
+      <ion-button fill="clear" routerLink="/tabs/tracking">
+        <ion-icon name="close-outline" class="close-icon"></ion-icon>
+      </ion-button>
+    </ion-row>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+  <ion-list lines="none">
+    <ion-list-header>About FlyWay</ion-list-header>
+    <ion-item button routerLink="/menu/aboutus">About us</ion-item>
+    <ion-item button routerLink="/menu/faq">FAQ & FeedBack</ion-item>
+    <ion-item button (click)="goToCareers()">Careers</ion-item>
+    <ion-item button routerLink="/menu/contact-us">Contact us</ion-item>
+  </ion-list>
+
+  <ion-list lines="none">
+    <ion-list-header>More</ion-list-header>
+    <ion-item button routerLink="/menu/privacy-policy">
+      <ion-icon name="document-lock-outline" slot="start"></ion-icon>
+      Privacy policy
+    </ion-item>
+    <ion-item button routerLink="/menu/online-refund">
+      <ion-icon name="cash-outline" slot="start"></ion-icon>
+      Online refund policy
+    </ion-item>
+    <ion-item button routerLink="/menu/terms-conditions">
+      <ion-icon name="document-lock-outline" slot="start"></ion-icon>
+      Terms & conditions
+    </ion-item>
+  </ion-list>
+
+  <div class="version-text">App version 4.10.0</div>
+</ion-content>

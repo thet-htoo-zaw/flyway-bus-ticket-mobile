@@ -6,12 +6,15 @@ import { BookingPage } from './booking.page';
 const routes: Routes = [
   {
     path: '',
-    component: BookingPage
+    component: BookingPage,
   }
+
+
+
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class BookingPageRoutingModule {}
+export class BookingPageRoutingModule { }

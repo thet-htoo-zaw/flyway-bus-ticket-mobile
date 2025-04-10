@@ -1,0 +1,44 @@
+<app-toolbar-header [heading]="'Contact Us'"></app-toolbar-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Yangon (Head office)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-icon name="location-outline" slot="start"></ion-icon>
+        <ion-label class="ion-text-wrap">
+          35 Baho Street, SanChaung Township, Yangon, Myanmar.
+        </ion-label>
+      </ion-item>
+      <ion-button size="small" fill="outline" expand="block" color="primary" (click)="openMap()">See map</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Business contact</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p class="business-desc">
+        Marketing, partnerships, suppliers, hotels, airlines, agents, travel service providers, car+driver please
+        contact to customer support.
+      </p>
+      <p class="operation-hours"><strong>Operation hours</strong><br />24/7 customer support</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+
+<ion-footer class="footer-buttons ion-padding">
+  <ion-button expand="block" color="primary" shape="round" (click)="callNow()">
+    <ion-icon name="call-outline" slot="start"></ion-icon>
+    Call us +95 9751939730
+  </ion-button>
+
+  <ion-button expand="block" fill="outline" color="primary" shape="round" class="ion-margin-top" (click)="sendEmail()">
+    <ion-icon name="mail-outline" slot="start"></ion-icon>
+    aungkokonaing&#64;gmail.com
+  </ion-button>
+</ion-footer>

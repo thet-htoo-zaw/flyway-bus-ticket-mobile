@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { LanguageService } from './core/services/language.service';
+import {StatusBar} from '@capacitor/status-bar';
 
 @Component({
   selector: 'app-root',
@@ -12,5 +12,8 @@ export class AppComponent {
   constructor(private languageService: LanguageService) {
     const defaultLang = this.languageService.getLanguage();
     this.languageService.setLanguage(defaultLang);
+    StatusBar.setOverlaysWebView({ overlay: false });
+    StatusBar.setBackgroundColor({ color: '#ffffff' });
   }
+  
 }

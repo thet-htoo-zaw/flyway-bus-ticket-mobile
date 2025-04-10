@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  baseapiUrl : "http://10.243.0.161:3000"
 };
 
 /*

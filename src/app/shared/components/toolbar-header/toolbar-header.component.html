@@ -1,0 +1,14 @@
+<ion-header mode="ios">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" icon="arrow-back-outline"></ion-back-button>
+      <ion-text class="custom-title">{{heading}}</ion-text>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="call-outline" slot="icon-only" (click)="callNow()"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

@@ -1,792 +1,478 @@
 {
-    "users": [
-    
-    ],
-    "buses": [
+  "users": [],
+  "buses": [
     {
-        "id": 1,
-        "name": "Bus 101",
-        "licensePlate": "ABC-1234",
-        "totalSeats": 30,
-        "model": "Volvo B9R"
+      "id": 1,
+      "name": "Bus 101",
+      "licensePlate": "ABC-1234",
+      "totalSeats": 30,
+      "model": "Volvo B9R"
     },
     {
-        "id": 2,
-        "name": "Bus 202",
-        "licensePlate": "XYZ-5678",
-        "totalSeats": 36,
-        "model": "Scania K-series"
+      "id": 2,
+      "name": "Bus 202",
+      "licensePlate": "XYZ-5678",
+      "totalSeats": 36,
+      "model": "Scania K-series"
     },
     {
-        "id": 3,
-        "name": "FlyWay-1",
-        "licensePlate": "AAA-1111",
-        "totalSeats": 48,
-        "model": "Scania S-series"
+      "id": 3,
+      "name": "FlyWay-1",
+      "licensePlate": "AAA-1111",
+      "totalSeats": 48,
+      "model": "Scania S-series"
     },
     {
-        "id": 4,
-        "name": "FlyWay-2",
-        "licensePlate": "BBB-2222",
-        "totalSeats": 36,
-        "model": "Scania B-series"
+      "id": 4,
+      "name": "FlyWay-2",
+      "licensePlate": "BBB-2222",
+      "totalSeats": 36,
+      "model": "Scania B-series"
     },
     {
-        "id": 5,
-        "name": "FlayWay-3",
-        "licensePlate": "BBB-2223",
-        "totalSeats": 36,
-        "model": "Volvo B89"
+      "id": 5,
+      "name": "FlayWay-3",
+      "licensePlate": "BBB-2223",
+      "totalSeats": 36,
+      "model": "Volvo B89"
     }
-    ],
-    "routes": [
+  ],
+  "routes": [
     {
-        "id": 1,
-        "from_terminal_id": 1,
-        "to_terminal_id": 2,
-        "departure_time": "2025-03-04T08:00:00Z",
-        "arrival_time": "2025-03-04T12:00:00Z",
-        "ticket_price": 40000,
-        "bus_id": 1
+      "id": 1,
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-03-04T08:00:00Z",
+      "arrival_time": "2025-03-04T12:00:00Z",
+      "ticket_price": 40000,
+      "bus_id": 1
     },
     {
-        "id": 2,
-        "from_terminal_id": 2,
-        "to_terminal_id": 3,
-        "departure_time": "2025-03-06T08:00:00Z",
-        "arrival_time": "2025-03-07T12:00:00Z",
-        "ticket_price": 50000,
-        "bus_id": 1
+      "id": 2,
+      "from_terminal_id": 2,
+      "to_terminal_id": 3,
+      "departure_time": "2025-03-06T08:00:00Z",
+      "arrival_time": "2025-03-07T12:00:00Z",
+      "ticket_price": 50000,
+      "bus_id": 1
     },
     {
-        "id": 3,
-        "from_terminal_id": 1,
-        "to_terminal_id": 5,
-        "departure_time": "2025-03-07T21:30",
-        "arrival_time": "2025-03-08T08:24",
-        "ticket_price": 80000,
-        "bus_id": 3
+      "id": 3,
+      "from_terminal_id": 1,
+      "to_terminal_id": 5,
+      "departure_time": "2025-03-07T21:30",
+      "arrival_time": "2025-03-08T08:24",
+      "ticket_price": 80000,
+      "bus_id": 3
     },
     {
-        "id": 4,
-        "from_terminal_id": 1,
-        "to_terminal_id": 5,
-        "departure_time": "2025-03-07T02:30:00.000Z",
-        "arrival_time": "2025-03-07T19:54",
-        "ticket_price": 70000,
-        "bus_id": 4
+      "id": 4,
+      "from_terminal_id": 1,
+      "to_terminal_id": 5,
+      "departure_time": "2025-03-07T02:30:00.000Z",
+      "arrival_time": "2025-03-07T19:54",
+      "ticket_price": 70000,
+      "bus_id": 4
     },
     {
-        "id": 5,
-        "from_terminal_id": 1,
-        "to_terminal_id": 5,
-        "departure_time": "2025-03-07T02:30:00.000Z",
-        "arrival_time": "2025-03-07T19:54",
-        "ticket_price": 60000,
-        "bus_id": 2
+      "id": 5,
+      "from_terminal_id": 1,
+      "to_terminal_id": 5,
+      "departure_time": "2025-03-07T02:30:00.000Z",
+      "arrival_time": "2025-03-07T19:54",
+      "ticket_price": 60000,
+      "bus_id": 2
     },
     {
-        "id": 6,
-        "from_terminal_id": 4,
-        "to_terminal_id": 5,
-        "departure_time": "2025-03-08T02:30:00.000Z",
-        "arrival_time": "2025-03-08T18:45",
-        "ticket_price": 60000,
-        "bus_id": 4
+      "id": 6,
+      "from_terminal_id": 4,
+      "to_terminal_id": 5,
+      "departure_time": "2025-03-08T02:30:00.000Z",
+      "arrival_time": "2025-03-08T18:45",
+      "ticket_price": 60000,
+      "bus_id": 4
     },
     {
-        "id": 7,
-        "from_terminal_id": 1,
-        "to_terminal_id": 2,
-        "departure_time": "2025-03-08T10:30:00.000Z",
-        "arrival_time": "2025-03-09T06:13",
-        "ticket_price": 70000,
-        "bus_id": 5
+      "id": 7,
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-03-08T10:30:00.000Z",
+      "arrival_time": "2025-03-09T06:13",
+      "ticket_price": 70000,
+      "bus_id": 5
     },
     {
-        "id": 8,
-        "from_terminal_id": 3,
-        "to_terminal_id": 2,
-        "departure_time": "2025-03-27T23:30:00.000Z",
-        "arrival_time": "2025-03-28T12:47",
-        "ticket_price": 40000,
-        "bus_id": 1
+      "id": 8,
+      "from_terminal_id": 3,
+      "to_terminal_id": 2,
+      "departure_time": "2025-03-27T23:30:00.000Z",
+      "arrival_time": "2025-03-28T12:47",
+      "ticket_price": 40000,
+      "bus_id": 1
     },
     {
-        "id": 9,
-        "from_terminal_id": 2,
-        "to_terminal_id": 4,
-        "departure_time": "2025-03-29T01:00:00.000Z",
-        "arrival_time": "2025-03-29T19:42",
-        "ticket_price": 40000,
-        "bus_id": 1
+      "id": 9,
+      "from_terminal_id": 2,
+      "to_terminal_id": 4,
+      "departure_time": "2025-03-29T01:00:00.000Z",
+      "arrival_time": "2025-03-29T19:42",
+      "ticket_price": 40000,
+      "bus_id": 1
     },
     {
-        "id": 10,
-        "from_terminal_id": 1,
-        "to_terminal_id": 4,
-        "departure_time": "2025-03-08T00:30:00.000Z",
-        "arrival_time": "2025-03-08T10:12",
-        "ticket_price": 40000,
-        "bus_id": 2
+      "id": 10,
+      "from_terminal_id": 1,
+      "to_terminal_id": 4,
+      "departure_time": "2025-03-08T00:30:00.000Z",
+      "arrival_time": "2025-03-08T10:12",
+      "ticket_price": 40000,
+      "bus_id": 2
     },
     {
-        "id": 11,
-        "from_terminal_id": 4,
-        "to_terminal_id": 1,
-        "departure_time": "2025-03-08T15:30:00.000Z",
-        "arrival_time": "2025-03-09T11:13",
-        "ticket_price": 40000,
-        "bus_id": 2
+      "id": 11,
+      "from_terminal_id": 4,
+      "to_terminal_id": 1,
+      "departure_time": "2025-03-08T15:30:00.000Z",
+      "arrival_time": "2025-03-09T11:13",
+      "ticket_price": 40000,
+      "bus_id": 2
     }
-    ],
-    "tickets": [
+  ],
+  "tickets": [
     {
-        "id": 1,
-        "user_id": 2,
-        "route_id": 1,
-        "bus_id": 1,
-        "seat_number": 3,
-        "status": "confirmed",
-        "booking_time": "2025-03-03T10:30:00Z",
-        "confirmed_by_staff": true
+      "id": 1,
+      "user_id": 2,
+      "route_id": 1,
+      "bus_id": 1,
+      "seat_number": 3,
+      "status": "confirmed",
+      "booking_time": "2025-03-03T10:30:00Z",
+      "confirmed_by_staff": true
     },
     {
-        "user_id": "4",
-        "route_id": 3,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 3,
-        "seat_number": 1,
-        "status": "booked",
-        "booking_time": "2025-03-06T15:15:46.108Z",
-        "confirmed_by_staff": false,
-        "id": 2
+      "user_id": "4",
+      "route_id": 3,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 3,
+      "seat_number": 1,
+      "status": "booked",
+      "booking_time": "2025-03-06T15:15:46.108Z",
+      "confirmed_by_staff": false,
+      "id": 2
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 1,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.626Z",
-        "confirmed_by_staff": false,
-        "id": 3
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 1,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.626Z",
+      "confirmed_by_staff": false,
+      "id": 3
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 2,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.627Z",
-        "confirmed_by_staff": false,
-        "id": 4
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.627Z",
+      "confirmed_by_staff": false,
+      "id": 4
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 3,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.627Z",
-        "confirmed_by_staff": false,
-        "id": 5
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 3,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.627Z",
+      "confirmed_by_staff": false,
+      "id": 5
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 4,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.627Z",
-        "confirmed_by_staff": false,
-        "id": 6
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 4,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.627Z",
+      "confirmed_by_staff": false,
+      "id": 6
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 5,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.627Z",
-        "confirmed_by_staff": false,
-        "id": 7
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.627Z",
+      "confirmed_by_staff": false,
+      "id": 7
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 6,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.627Z",
-        "confirmed_by_staff": false,
-        "id": 8
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 6,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.627Z",
+      "confirmed_by_staff": false,
+      "id": 8
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 12,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.628Z",
-        "confirmed_by_staff": false,
-        "id": 9
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 12,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.628Z",
+      "confirmed_by_staff": false,
+      "id": 9
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 11,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.628Z",
-        "confirmed_by_staff": false,
-        "id": 10
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 11,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.628Z",
+      "confirmed_by_staff": false,
+      "id": 10
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 7,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.628Z",
-        "confirmed_by_staff": false,
-        "id": 11
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 7,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.628Z",
+      "confirmed_by_staff": false,
+      "id": 11
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 8,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.628Z",
-        "confirmed_by_staff": false,
-        "id": 12
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 8,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.628Z",
+      "confirmed_by_staff": false,
+      "id": 12
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 10,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.628Z",
-        "confirmed_by_staff": false,
-        "id": 13
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 10,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.628Z",
+      "confirmed_by_staff": false,
+      "id": 13
     },
     {
-        "user_id": "4",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 9,
-        "status": "booked",
-        "booking_time": "2025-03-07T01:11:44.628Z",
-        "confirmed_by_staff": false,
-        "id": 14
+      "user_id": "4",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 9,
+      "status": "booked",
+      "booking_time": "2025-03-07T01:11:44.628Z",
+      "confirmed_by_staff": false,
+      "id": 14
     },
     {
-        "user_id": "6",
-        "route_id": 5,
-        "name": "Test",
-        "phone": "0923556778",
-        "bus_id": 2,
-        "seat_number": 13,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:03:51.932Z",
-        "confirmed_by_staff": false,
-        "id": 15
+      "user_id": "6",
+      "route_id": 5,
+      "name": "Test",
+      "phone": "0923556778",
+      "bus_id": 2,
+      "seat_number": 13,
+      "status": "booked",
+      "booking_time": "2025-03-07T03:03:51.932Z",
+      "confirmed_by_staff": false,
+      "id": 15
     },
     {
-        "user_id": "8",
-        "route_id": 5,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 2,
-        "seat_number": 14,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:32:53.993Z",
-        "confirmed_by_staff": false,
-        "id": 16
+      "user_id": "8",
+      "route_id": 5,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 2,
+      "seat_number": 14,
+      "status": "booked",
+      "booking_time": "2025-03-07T03:32:53.993Z",
+      "confirmed_by_staff": false,
+      "id": 16
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 1,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.047Z",
-        "confirmed_by_staff": false,
-        "id": 17
+      "user_id": "9",
+      "route_id": 6,
+      "name": "zuzusan",
+      "phone": "098765432",
+      "bus_id": 4,
+      "seat_number": 1,
+      "status": "booked",
+      "booking_time": "2025-03-07T03:54:06.047Z",
+      "confirmed_by_staff": false,
+      "id": 17
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 22,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 18
+      "user_id": "9",
+      "route_id": 6,
+      "name": "zuzusan",
+      "phone": "098765432",
+      "bus_id": 4,
+      "seat_number": 22,
+      "status": "cancelled",
+      "booking_time": "2025-03-07T03:54:06.049Z",
+      "confirmed_by_staff": false,
+      "id": 18
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 23,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 19
+      "user_id": "9",
+      "route_id": 6,
+      "name": "zuzusan",
+      "phone": "098765432",
+      "bus_id": 4,
+      "seat_number": 8,
+      "status": "completed",
+      "booking_time": "2025-03-07T03:54:06.048Z",
+      "confirmed_by_staff": false,
+      "id": 33
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 24,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 20
+      "user_id": "9",
+      "route_id": 6,
+      "name": "zuzusan",
+      "phone": "098765432",
+      "bus_id": 4,
+      "seat_number": 9,
+      "status": "booked",
+      "booking_time": "2025-03-07T03:54:06.048Z",
+      "confirmed_by_staff": false,
+      "id": 34
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 25,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 21
+      "user_id": "4",
+      "route_id": 4,
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
+      "bus_id": 4,
+      "seat_number": 1,
+      "status": "booked",
+      "booking_time": "2025-03-07T04:01:31.407Z",
+      "confirmed_by_staff": false,
+      "id": 47
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 26,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 22
+      "user_id": "10",
+      "route_id": 4,
+      "name": "Aung",
+      "phone": "091637889",
+      "bus_id": 4,
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-03-07T04:08:05.996Z",
+      "confirmed_by_staff": false,
+      "id": 48
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 27,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 23
+      "user_id": "10",
+      "route_id": 4,
+      "name": "Aung",
+      "phone": "091637889",
+      "bus_id": 4,
+      "seat_number": 16,
+      "status": "booked",
+      "booking_time": "2025-03-07T04:08:05.996Z",
+      "confirmed_by_staff": false,
+      "id": 49
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 28,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 24
+      "user_id": "12",
+      "route_id": 3,
+      "name": "Aungko",
+      "phone": "09751939730",
+      "bus_id": 3,
+      "seat_number": 3,
+      "status": "booked",
+      "booking_time": "2025-03-07T06:58:31.133Z",
+      "confirmed_by_staff": false,
+      "id": 50
     },
     {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 29,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 25
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 30,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.050Z",
-        "confirmed_by_staff": false,
-        "id": 26
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 2,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.047Z",
-        "confirmed_by_staff": false,
-        "id": 27
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 3,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.047Z",
-        "confirmed_by_staff": false,
-        "id": 28
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 4,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.047Z",
-        "confirmed_by_staff": false,
-        "id": 29
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 5,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 30
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 6,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 31
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 7,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 32
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 8,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 33
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 9,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 34
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 10,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 35
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 11,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 36
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 12,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 37
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 13,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.048Z",
-        "confirmed_by_staff": false,
-        "id": 38
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 14,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 39
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 15,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 40
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 16,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 41
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 17,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 42
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 18,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 43
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 19,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 44
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 20,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 45
-    },
-    {
-        "user_id": "9",
-        "route_id": 6,
-        "name": "zuzusan",
-        "phone": "098765432",
-        "bus_id": 4,
-        "seat_number": 21,
-        "status": "booked",
-        "booking_time": "2025-03-07T03:54:06.049Z",
-        "confirmed_by_staff": false,
-        "id": 46
-    },
-    {
-        "user_id": "4",
-        "route_id": 4,
-        "name": "Thet Htoo Zaw",
-        "phone": "09 12345678",
-        "bus_id": 4,
-        "seat_number": 1,
-        "status": "booked",
-        "booking_time": "2025-03-07T04:01:31.407Z",
-        "confirmed_by_staff": false,
-        "id": 47
-    },
-    {
-        "user_id": "10",
-        "route_id": 4,
-        "name": "Aung",
-        "phone": "091637889",
-        "bus_id": 4,
-        "seat_number": 2,
-        "status": "booked",
-        "booking_time": "2025-03-07T04:08:05.996Z",
-        "confirmed_by_staff": false,
-        "id": 48
-    },
-    {
-        "user_id": "10",
-        "route_id": 4,
-        "name": "Aung",
-        "phone": "091637889",
-        "bus_id": 4,
-        "seat_number": 16,
-        "status": "booked",
-        "booking_time": "2025-03-07T04:08:05.996Z",
-        "confirmed_by_staff": false,
-        "id": 49
-    },
-    {
-        "user_id": "12",
-        "route_id": 3,
-        "name": "Aungko",
-        "phone": "09751939730",
-        "bus_id": 3,
-        "seat_number": 3,
-        "status": "booked",
-        "booking_time": "2025-03-07T06:58:31.133Z",
-        "confirmed_by_staff": false,
-        "id": 50
-    },
-    {
-        "user_id": "12",
-        "route_id": 3,
-        "name": "Aungko",
-        "phone": "09751939730",
-        "bus_id": 3,
-        "seat_number": 4,
-        "status": "booked",
-        "booking_time": "2025-03-07T06:58:31.133Z",
-        "confirmed_by_staff": false,
-        "id": 51
+      "user_id": "12",
+      "route_id": 3,
+      "name": "Aungko",
+      "phone": "09751939730",
+      "bus_id": 3,
+      "seat_number": 4,
+      "status": "booked",
+      "booking_time": "2025-03-07T06:58:31.133Z",
+      "confirmed_by_staff": false,
+      "id": 51
     }
-    ],
-    "seat_map": [
+  ],
+  "seat_map": [
     {
-        "id": 1,
-        "bus_id": 1,
-        "route_id": 1,
-        "seats_taken": [],
-        "available_seats": 30
+      "id": 1,
+      "bus_id": 1,
+      "route_id": 1,
+      "seats_taken": [],
+      "available_seats": 30
     },
     {
-        "id": 2,
-        "bus_id": 3,
-        "route_id": 3,
-        "seats_taken": [
+      "id": 2,
+      "bus_id": 3,
+      "route_id": 3,
+      "seats_taken": [
         1,
         3,
         4
-        ],
-        "available_seats": 45
+      ],
+      "available_seats": 45
     },
     {
-        "id": 3,
-        "bus_id": 4,
-        "route_id": 4,
-        "seats_taken": [
+      "id": 3,
+      "bus_id": 4,
+      "route_id": 4,
+      "seats_taken": [
         1,
         2,
         16
-        ],
-        "available_seats": 33
+      ],
+      "available_seats": 33
     },
     {
-        "id": 4,
-        "bus_id": 2,
-        "route_id": 5,
-        "seats_taken": [
+      "id": 4,
+      "bus_id": 2,
+      "route_id": 5,
+      "seats_taken": [
         1,
         2,
         3,
@@ -801,14 +487,14 @@
         7,
         13,
         14
-        ],
-        "available_seats": 22
+      ],
+      "available_seats": 22
     },
     {
-        "id": 5,
-        "bus_id": 4,
-        "route_id": 6,
-        "seats_taken": [
+      "id": 5,
+      "bus_id": 4,
+      "route_id": 6,
+      "seats_taken": [
         1,
         2,
         3,
@@ -839,205 +525,286 @@
         28,
         29,
         30
-        ],
-        "available_seats": 6
+      ],
+      "available_seats": 6
     },
     {
-        "id": 6,
-        "bus_id": 5,
-        "route_id": 7,
-        "seats_taken": [],
-        "available_seats": 36
+      "id": 6,
+      "bus_id": 5,
+      "route_id": 7,
+      "seats_taken": [],
+      "available_seats": 36
     },
     {
-        "id": 7,
-        "bus_id": 1,
-        "route_id": 8,
-        "seats_taken": [],
-        "available_seats": 30
+      "id": 7,
+      "bus_id": 1,
+      "route_id": 8,
+      "seats_taken": [],
+      "available_seats": 30
     },
     {
-        "id": 8,
-        "bus_id": 1,
-        "route_id": 9,
-        "seats_taken": [],
-        "available_seats": 30
+      "id": 8,
+      "bus_id": 1,
+      "route_id": 9,
+      "seats_taken": [],
+      "available_seats": 30
     },
     {
-        "id": 9,
-        "bus_id": 2,
-        "route_id": 10,
-        "seats_taken": [],
-        "available_seats": 36
+      "id": 9,
+      "bus_id": 2,
+      "route_id": 10,
+      "seats_taken": [],
+      "available_seats": 36
     },
     {
-        "id": 10,
-        "bus_id": 2,
-        "route_id": 11,
-        "seats_taken": [],
-        "available_seats": 36
+      "id": 10,
+      "bus_id": 2,
+      "route_id": 11,
+      "seats_taken": [],
+      "available_seats": 36
     }
-    ],
-    "terminals": [
+  ],
+  "terminals": [
     {
-        "id": 1,
-        "name": "Yangon",
-        "location": {
+      "id": 1,
+      "name": "Yangon",
+      "location": {
         "latitude": 16.8661,
         "longitude": 96.1951
-        }
+      }
     },
     {
-        "id": 2,
-        "name": "Mandalay",
-        "location": {
+      "id": 2,
+      "name": "Mandalay",
+      "location": {
         "latitude": 21.9162,
         "longitude": 96.1527
-        }
+      }
     },
     {
-        "id": 3,
-        "name": "Naypyidaw",
-        "location": {
+      "id": 3,
+      "name": "Naypyidaw",
+      "location": {
         "latitude": 19.7633,
         "longitude": 96.0785
-        }
+      }
     },
     {
-        "id": 4,
-        "name": "Bago",
-        "location": {
+      "id": 4,
+      "name": "Bago",
+      "location": {
         "latitude": 17.3369,
         "longitude": 96.4797
-        }
+      }
     },
     {
-        "id": 5,
-        "name": "Taunggyi",
-        "location": {
+      "id": 5,
+      "name": "Taunggyi",
+      "location": {
         "latitude": 20.7892,
         "longitude": 97.0378
-        }
+      }
     },
     {
-        "id": 6,
-        "name": "Mawlamyine",
-        "location": {
+      "id": 6,
+      "name": "Mawlamyine",
+      "location": {
         "latitude": 16.4914,
         "longitude": 97.6259
-        }
+      }
     },
     {
-        "id": 7,
-        "name": "Pyin Oo Lwin",
-        "location": {
+      "id": 7,
+      "name": "Pyin Oo Lwin",
+      "location": {
         "latitude": 22.0356,
         "longitude": 96.4564
-        }
+      }
     },
     {
-        "id": 8,
-        "name": "Pathein",
-        "location": {
+      "id": 8,
+      "name": "Pathein",
+      "location": {
         "latitude": 16.7792,
         "longitude": 94.7321
-        }
+      }
     },
     {
-        "id": 9,
-        "name": "Meiktila",
-        "location": {
+      "id": 9,
+      "name": "Meiktila",
+      "location": {
         "latitude": 20.8778,
         "longitude": 95.8585
-        }
+      }
     },
     {
-        "id": 10,
-        "name": "Dawei",
-        "location": {
+      "id": 10,
+      "name": "Dawei",
+      "location": {
         "latitude": 14.0976,
         "longitude": 98.1942
-        }
+      }
     },
     {
-        "id": 11,
-        "name": "Myeik",
-        "location": {
+      "id": 11,
+      "name": "Myeik",
+      "location": {
         "latitude": 12.4394,
         "longitude": 98.6003
-        }
+      }
     },
     {
-        "id": 12,
-        "name": "Hpa-An",
-        "location": {
+      "id": 12,
+      "name": "Hpa-An",
+      "location": {
         "latitude": 16.8895,
         "longitude": 97.634
-        }
+      }
     },
     {
-        "id": 13,
-        "name": "Myitkyina",
-        "location": {
+      "id": 13,
+      "name": "Myitkyina",
+      "location": {
         "latitude": 25.3848,
         "longitude": 97.3934
-        }
+      }
     },
     {
-        "id": 14,
-        "name": "Lashio",
-        "location": {
+      "id": 14,
+      "name": "Lashio",
+      "location": {
         "latitude": 22.935,
         "longitude": 97.7499
-        }
+      }
     },
     {
-        "id": 15,
-        "name": "Magway",
-        "location": {
+      "id": 15,
+      "name": "Magway",
+      "location": {
         "latitude": 20.152,
         "longitude": 94.9324
-        }
+      }
     },
     {
-        "id": 16,
-        "name": "Sittwe",
-        "location": {
+      "id": 16,
+      "name": "Sittwe",
+      "location": {
         "latitude": 20.1462,
         "longitude": 92.8984
-        }
+      }
     },
     {
-        "id": 17,
-        "name": "Kyaiktiyo",
-        "location": {
+      "id": 17,
+      "name": "Kyaiktiyo",
+      "location": {
         "latitude": 17.4813,
         "longitude": 97.0951
-        }
+      }
     },
     {
-        "id": 18,
-        "name": "Thanlyin",
-        "location": {
+      "id": 18,
+      "name": "Thanlyin",
+      "location": {
         "latitude": 16.7383,
         "longitude": 96.2433
-        }
+      }
     },
     {
-        "id": 19,
-        "name": "Kalaw",
-        "location": {
+      "id": 19,
+      "name": "Kalaw",
+      "location": {
         "latitude": 20.629,
         "longitude": 96.561
-        }
+      }
     },
     {
-        "id": 20,
-        "name": "Loikaw",
-        "location": {
+      "id": 20,
+      "name": "Loikaw",
+      "location": {
         "latitude": 19.6673,
         "longitude": 97.2113
-        }
+      }
     }
-    ]
+  ],
+  "points": [
+    {
+      "id": 1,
+      "user_id": 4,
+      "points": 1200
+    }
+  ],
+  "faqs": [
+    {
+      "id": 1,
+      "question": "How do I book a ticket for Flyway Bus Express?",
+      "answer": "You can book a ticket via our website or mobile app using a credit card or mobile money.",
+      "icon": "bus"
+    },
+    {
+      "id": 2,
+      "question": "Can I change my travel date after booking?",
+      "answer": "Yes, date changes are allowed up to 24 hours before departure via the 'My Bookings' section.",
+      "icon": "calendar"
+    },
+    {
+      "id": 3,
+      "question": "Where can I find the pick-up points?",
+      "answer": "Pickup locations are listed during checkout and in your booking confirmation email.",
+      "icon": "location"
+    },
+    {
+      "id": 4,
+      "question": "What should I do if I miss my bus?",
+      "answer": "Please contact our support team immediately. Rebooking may be possible depending on availability.",
+      "icon": "alert-circle"
+    },
+    {
+      "id": 5,
+      "question": "How do I redeem a promo code?",
+      "answer": "Enter the promo code during checkout to apply your discount.",
+      "icon": "gift"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1,
+      "issueTypes": [
+        "Inquiry"
+      ],
+      "message": "Internet ma kg bu",
+      "email": "the nextl"
+    },
+    {
+      "id": 2,
+      "issueTypes": [
+        "Bug report"
+      ],
+      "message": "The app is not good",
+      "email": "thenextlevelplayer2021@gmail.com"
+    },
+    {
+      "id": 3,
+      "issueTypes": [
+        "Inquiry"
+      ],
+      "message": "Tugyin",
+      "email": "ykhgj"
+    },
+    {
+      "id": 4,
+      "issueTypes": [
+        "Inquiry"
+      ],
+      "message": "Ma kg bu ြါကြဘကငုသဩ",
+      "email": "thenrct"
+    },
+    {
+      "id": 5,
+      "issueTypes": [
+        "Bug report"
+      ],
+      "message": "Blah Blah",
+      "email": "Hello"
+    }
+  ]
 }

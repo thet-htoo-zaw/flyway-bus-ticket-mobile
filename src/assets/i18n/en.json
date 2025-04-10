@@ -1,3 +1,63 @@
 {
-    "APP_TITLE": "Flyway"
+    "APP_TITLE": {
+        "TITLE": "FlyWay"
+    },
+    "TRACKING": {
+        "PHONE_NUMBER": "Phone Number",
+        "BOOKING_ID": "Booking ID",
+        "TRACKING_BOOKING": "Track Booking",
+        "FROM": "From",
+        "TO": "To",
+        "NAME": "Name",
+        "SEAT_NUMBER": "Seat Number",
+        "VIEW_DETAILS": "View Details",
+        "TITLE": "To track your booking status, please type your phone number and booking ID"
+    },
+    "VIEW_DETAILS": {
+        "BOOKING_COMFRIMATION": "Booking Confirmation",
+        "YOUR_BOOKING_FROM": "Your booking from",
+        "TO": "to",
+        "IS": "is",
+        "BOOKING_REFERENCE": "Booking Reference",
+        "BUS_OPERATOR": "Bus Operator",
+        "DEPARTURE_DATE": "Departure Date",
+        "ROUTE": "Route",
+        "SEAT_INFO": "Seat Info",
+        "NOTICES": "Notices from FlyWay Express",
+        "NOTICE1": "Foreigner Not Allow",
+        "NOTICE2": "NRC + Letter of Endorsement from ward + Letter of Endorsement from Police",
+        "TRAVEL_INFORMATION": "Travel Information",
+        "NAME": "Name",
+        "PHONE": "Phone",
+        "SUMMARY_OF_CHARGES": "Summary of Charges",
+        "SUBTOTAL": "Subtotal",
+        "CONVENIENCE_FEE": "Convenience Fee",
+        "TOTAL_AMOUNT": "Total Amount",
+        "TERM_CONDITIONS": "Terms & Conditions",
+        "REFUNDS": "Refunds are unavailable after purchase.",
+        "PASSENGERS": "Passengers must arrive at the gate 45 minutes before the bus departs.",
+        "ALLOW": "Allow one carry-on luggage for one passenger.",
+        "KEEP": "Keep your belongings together with you. We will not be held responsible for lost items.",
+        "NEED_HELP": "Need Help",
+        "PLEASE_CONTACT": "Please contact the FlyWay Express Hotline Number",
+        "09777111811": "09 777 111 811",
+        "THANK_YOU": "Thank You For Your Booking.",
+        "TRANSACTIONA_LETTER": "This is a transactional letter from",
+        "MMK": "MMK"
+    },
+    "TRIP_LIST": {
+        "TRACK_BOOKING": "Track Booking",
+        "ALL": "All",
+        "BOOKED": "Booked",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled",
+        "UPCOMING_BOOKINGS": "You do not have any upcoming bookings.",
+        "START_PLANNING": "Start planning your next trip!",
+        "BOOKED_BUS_TICKET": "Booked Bus Ticket",
+        "SEAT_NO": "Seat No",
+        "TICKET_NO": "Ticket No",
+        "BOOKED_DATE": "Booked Date",
+        "STATUS": "Status",
+        "DETAILS": "Details"
+    }
 }

@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ToastController } from '@ionic/angular';
+import { Ticket } from 'src/app/core/models/ticket.model';
+import { TrackingService } from 'src/app/core/services/tracking.service';
+import { TicketData } from './ticket-data.model';
+import { Router } from '@angular/router';
+import { ToastService } from 'src/app/core/services/toast.service';
 
 @Component({
   selector: 'app-tracking',
@@ -8,9 +15,71 @@ import { Component, OnInit } from '@angular/core';
 })
 export class TrackingPage implements OnInit {
 
-  constructor() { }
+  trackForm !: FormGroup;
+  ticket: TicketData | null = null;
+
+  constructor(
+    private _trackingService: TrackingService,
+    private _fb: FormBuilder,
+    private _router: Router,
+    private _toastService: ToastService
+  ) {
+    this.trackForm = this._fb.group({
+      phone: ['', [Validators.required]],
+      bookingId: ['', [Validators.required]],
+    });
+  }
 
   ngOnInit() {
+
+  }
+
+  async trackBooking() {
+    const { phone, bookingId } = this.trackForm.value;
+
+    this._trackingService.getTickets().subscribe({
+      next: async (tickets) => {
+        const foundTicket = tickets.find(
+          (t) => t.phone === phone && t.id === Number(bookingId)
+        );
+
+        if (foundTicket) {
+          this._trackingService.getRoutes().subscribe({
+            next: (routes) => {
+              const route = routes.find(r => r.id === foundTicket.route_id);
+              if (route) {
+                this._trackingService.getTerminals().subscribe({
+                  next: (terminals) => {
+                    const fromTerminal = terminals.find(t => t.id === route.from_terminal_id);
+                    const toTerminal = terminals.find(t => t.id === route.to_terminal_id);
+
+                    this.ticket = {
+                      ...foundTicket,
+                      from_Terminal_Name: fromTerminal ? fromTerminal.name : 'Unknown',
+                      to_Terminal_Name: toTerminal ? toTerminal.name : 'Unknown'
+                    };
+                  },
+                  error: () => this._toastService.error('Failed to load terminals. Please try again.')
+                });
+              } else {
+                this._toastService.error('Route information is missing.');
+              }
+            },
+            error: () => this._toastService.error('Failed to load routes. Please try again.')
+          });
+
+          this.trackForm.reset();
+        } else {
+          this.ticket = null;
+          this._toastService.error('No ticket found with provided details.');
+        }
+      },
+      error: () => this._toastService.error('Could not connect to server! Please wait patiently and try again.')
+    });
+  }
+
+  viewDetails(ticketId?: number) {
+    this._router.navigate(['/tabs/tracking/view-details', ticketId])
   }
 
 }

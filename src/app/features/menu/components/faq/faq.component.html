@@ -1,0 +1,41 @@
+<app-toolbar-header [heading]="'FAQ & FeedBack'"></app-toolbar-header>
+<ion-content class="ion-padding content-background">
+
+  <div class="faq-card">
+    <div class="question-item" *ngFor="let faq of faqs" (click)="toggleAnswer(faq)">
+      <div class="question-header">
+        <ion-icon [name]="faq.icon" color="primary"></ion-icon>
+        <span class="question-text">{{ faq.question }}</span>
+        <ion-icon
+          [name]="faq.showAnswer ? 'chevron-up-outline' : 'chevron-down-outline'"
+          class="chevron-icon"
+        ></ion-icon>
+      </div>
+
+      <div class="answer-box" *ngIf="faq.showAnswer">
+        <p [innerHTML]="faq.answer"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-section">
+    <h3>Category</h3>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3" *ngFor="let cat of categories">
+          <div class="category-icon">
+            <ion-icon [name]="cat.icon" color="primary"></ion-icon>
+          </div>
+          <div class="category-label">{{ cat.name }}</div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
+<ion-footer>
+  <div class="footer">
+    <p class="footer-hint">Still need help?</p>
+    <button class="submit-btn" (click)="goToFeedBack()">Submit feedback</button>
+  </div>
+</ion-footer>
+
