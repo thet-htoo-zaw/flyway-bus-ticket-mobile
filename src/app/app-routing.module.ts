@@ -15,10 +15,15 @@ const routes: Routes = [
     path: 'auth',
     loadChildren: () => import('./features/auth/auth.module').then(m => m.AuthModule)
   },
+  {
+    path: 'menu',
+    loadChildren: () => import('./features/menu/menu.module').then( m => m.MenuPageModule)
+  },
   { path: '**', 
     redirectTo: 'tabs',
     pathMatch: 'full' 
   }
+
 ];
 
 

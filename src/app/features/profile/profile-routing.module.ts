@@ -5,6 +5,7 @@ import { ProfilePage } from './profile.page';
 import { AuthGuard } from 'src/app/core/guards/auth.guard';
 import { UpdateProfileComponent } from './components/update-profile/update-profile.component';
 import { ChangePasswordComponent } from './components/change-password/change-password.component';
+import { TripListComponent } from './components/trip-list/trip-list.component';
 
 const routes: Routes = [
   {
@@ -18,6 +19,10 @@ const routes: Routes = [
   {
     path: 'change-password',
     component: ChangePasswordComponent
+  },
+  {
+    path: 'trip-list',
+    component:TripListComponent
   }
 ];
 

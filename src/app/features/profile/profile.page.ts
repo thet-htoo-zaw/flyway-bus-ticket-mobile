@@ -83,5 +83,9 @@ export class ProfilePage implements OnInit {
     await toast.present();
   }
 
+  goToTripList(){
+    this.errorFix();
+    this.router.navigate(['/tabs/profile/trip-list'])
+  }
 
 }

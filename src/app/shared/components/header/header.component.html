@@ -1,9 +1,29 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>{{ 'APP_TITLE' | translate }}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="changeLanguage('en')">🇬🇧 English</ion-button>
-      <ion-button (click)="changeLanguage('mm')">🇲🇲 မြန်မာ</ion-button>
-    </ion-buttons>
+  <ion-toolbar class="custom-toolbar">
+    <ion-row class="header-row" align-items-center>
+
+      <ion-col size="4" class="logo-col">
+        <ion-icon name="menu-outline" class="icon" (click)="openMenu()"></ion-icon>
+        <ion-text>{{'APP_TITLE'|translate}}</ion-text>
+      </ion-col>
+
+
+      <ion-col size="4" class="center-col" text-center>
+        <div class="lang-currency-box">
+          <span class="currency-text" [ngClass]="{'selected': selectedLanguage === 'en'}"
+            (click)="changeLanguage('en')">EN</span>
+          <span class="currency-text" [ngClass]="{'selected': selectedLanguage === 'mm'}"
+            (click)="changeLanguage('mm')">/ MM</span>
+          <div class="underline"
+            [ngClass]="{'move-en': selectedLanguage === 'en', 'move-mm': selectedLanguage === 'mm'}"></div>
+        </div>
+      </ion-col>
+
+
+      <ion-col size="4" class="icon-col" text-end>
+        <ion-icon name="notifications-outline" class="icon" (click)="tripList()"></ion-icon>
+        <ion-icon name="call-outline" class="icon" (click)="callNow()"></ion-icon>
+      </ion-col>
+    </ion-row>
   </ion-toolbar>
 </ion-header>

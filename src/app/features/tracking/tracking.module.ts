@@ -1,11 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
 import { TrackingPageRoutingModule } from './tracking-routing.module';
-
 import { TrackingPage } from './tracking.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 
@@ -13,6 +12,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
   imports: [
     CommonModule,
     FormsModule,
+    ReactiveFormsModule,
     IonicModule,
     TrackingPageRoutingModule,
     SharedModule

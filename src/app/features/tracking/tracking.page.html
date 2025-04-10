@@ -1,1 +1,41 @@
 <app-header></app-header>
+<ion-content class="ion-padding">
+  <div class="image-container">
+    <img src="assets/images/tracking-bg.png" alt="Tracking Illustration">
+  </div>
+
+  <p>{{'TRACKING.TITLE'|translate}}.</p>
+
+  <form [formGroup]="trackForm">
+    <ion-item>
+      <ion-label position="floating">{{'TRACKING.PHONE_NUMBER' | translate}}</ion-label>
+      <ion-input formControlName="phone" type="tel"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">{{'TRACKING.BOOKING_ID' |translate}}</ion-label>
+      <ion-input formControlName="bookingId" type="number"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="trackBooking()" [disabled]="!trackForm.valid">
+      {{'TRACKING.TRACKING_BOOKING'|translate}}
+    </ion-button>
+  </form>
+
+  <div class="booking-information" *ngIf="ticket">
+    <div class="information">
+      <ion-thumbnail>
+        <img src="../../../../assets/images/transport.png" alt="Ticket Image" />
+      </ion-thumbnail>
+      <strong>Booking Information</strong>
+    </div>
+    <br>
+    <p>{{'TRACKING.FROM'|translate}}: <strong>{{ ticket.from_Terminal_Name | translate }}</strong></p>
+    <p>{{'TRACKING.TO'|translate}}: <strong>{{ ticket.to_Terminal_Name }}</strong></p>
+    <p>{{'TRACKING.NAME'|translate}}: <strong>{{ ticket.name }}</strong></p>
+    <p> {{'TRACKING.SEAT_NUMBER'|translate}}: <strong>{{ ticket.seat_number }}</strong></p>
+    <ion-button (click)="viewDetails(ticket.id)" expand="block">
+      {{'TRACKING.VIEW_DETAILS'|translate}}
+    </ion-button>
+  </div>
+</ion-content>

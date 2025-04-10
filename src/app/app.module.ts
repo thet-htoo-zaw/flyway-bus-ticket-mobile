@@ -12,6 +12,9 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { HeaderComponent } from "./shared/components/header/header.component";
+import { EmailComposer } from '@awesome-cordova-plugins/email-composer/ngx';
+import { LaunchNavigator } from '@awesome-cordova-plugins/launch-navigator/ngx';
+import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -33,7 +36,7 @@ export function createTranslateLoader(http: HttpClient) {
     }),
     HeaderComponent
 ],
-  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy },EmailComposer,LaunchNavigator,InAppBrowser],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

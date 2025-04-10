@@ -1,0 +1,68 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { Faq } from '../models/faq.model';
+import { catchError, Observable, retry, throwError } from 'rxjs';
+import { ToastService } from './toast.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class FaqService {
+
+  private __faqUrl = environment.apiUrl + '/faqs';
+
+  constructor(
+    private http: HttpClient,
+    private _toastService:ToastService
+  ) { }
+
+  getFaqs(): Observable<Faq[]> {
+    return this.http.get<Faq[]>(this.__faqUrl).pipe(
+      retry(2),
+      catchError(err=>this._handleError(err))
+    );
+  }
+
+  private _handleError(error: HttpErrorResponse) {
+    let userMessage = 'Something went wrong. Please try again.';
+    let logMessage = 'An unknown error occurred.';
+
+    if (error.error instanceof ErrorEvent) {
+      logMessage = `Client Error: ${error.error.message}`;
+      userMessage = 'There was a problem on your device. Please try again.';
+    } else {
+      logMessage = `Server Error: Code ${error.status}, Message: ${error.message}`;
+
+      switch (error.status) {
+        case 0:
+          userMessage = 'Unable to connect to Flyway Express. Please check your internet connection.';
+          break;
+        case 400:
+          userMessage = 'Invalid request. Please check the details you entered.';
+          break;
+        case 401:
+          userMessage = 'You are not authorized. Please log in again.';
+          break;
+        case 403:
+          userMessage = 'Access denied. You do not have permission to do this.';
+          break;
+        case 404:
+          userMessage = 'The requested resource was not found.';
+          break;
+        case 500:
+          userMessage = 'Something broke on our end. We’re fixing it.';
+          break;
+        case 503:
+          userMessage = 'Flyway Express is currently unavailable. Please try again later.';
+          break;
+        default:
+          userMessage = 'Unexpected error occurred. Please try again.';
+      }
+    }
+    console.error(logMessage, error);
+    this._toastService.error(userMessage);
+
+    return throwError(() => new Error(logMessage));
+  }
+}

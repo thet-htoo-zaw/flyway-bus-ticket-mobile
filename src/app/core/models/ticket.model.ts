@@ -1,0 +1,13 @@
+import { TicketStatus } from "./status.enum";
+
+export interface Ticket {
+    id?: number;
+    user_id?: number ;
+    route_id: number,
+    name?: string,
+    phone?: string,
+    bus_id: number;
+    seat_number: number;
+    status: TicketStatus;
+    booking_time: string;
+}
