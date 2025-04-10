@@ -1,0 +1,78 @@
+<app-header></app-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ 'LOGIN.TITLE' | translate }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-segment [(ngModel)]="loginMethod" (ionChange)="onSegmentChanged($event)">
+        <ion-segment-button value="email">
+          <ion-label>{{ 'LOGIN.EMAIL_LABEL' | translate }}</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="phone">
+          <ion-label>{{ 'LOGIN.PHONE_LABEL' | translate }}</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+      
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        
+        <ion-item>
+          <ion-label position="floating">
+            {{ loginMethod === 'email' ? ('LOGIN.EMAIL' | translate) : ('LOGIN.PHONE' | translate) }}
+          </ion-label>
+          <ion-input
+            type="text"
+            formControlName="identifier"
+            >
+          </ion-input>
+        </ion-item>
+        <ion-note color="danger" *ngIf="loginForm.get('identifier')?.invalid && (loginForm.get('identifier')?.touched || loginForm.get('identifier')?.dirty)">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span *ngIf="loginForm.get('identifier')?.errors?.['required']">
+            {{ 'LOGIN.REQUIRED' | translate }}
+          </span>
+          <span *ngIf="loginMethod === 'email' && loginForm.get('identifier')?.errors?.['email']">
+            {{ 'LOGIN.INVALID_EMAIL' | translate }}
+          </span>
+          <span *ngIf="loginMethod === 'phone' && loginForm.get('identifier')?.errors?.['pattern']">
+            {{ 'LOGIN.INVALID_PHONE' | translate }}
+          </span>
+          <span *ngIf="loginMethod === 'phone' && loginForm.get('identifier')?.errors?.['minlength']">
+            {{ 'LOGIN.PHONE_MIN' | translate }}
+          </span>
+          <span *ngIf="loginMethod === 'phone' && loginForm.get('identifier')?.errors?.['maxlength']">
+            {{ 'LOGIN.PHONE_MAX' | translate }}
+          </span>
+        </ion-note>
+
+        <ion-item>
+          <ion-label position="floating">{{ 'LOGIN.PASSWORD' | translate }}</ion-label>
+          <ion-input [type]="hidePassword ? 'password' : 'text'" formControlName="password"></ion-input>
+          <ion-button fill="clear" class="password-toggle" type="button" (click)="hidePassword = !hidePassword">
+            <ion-icon slot="icon-only" [name]="hidePassword ? 'eye-off' : 'eye'"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <ion-note color="danger" *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty)">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>{{ 'LOGIN.PASSWORD_REQUIRED' | translate }}</span>
+        </ion-note>
+
+        <ion-text color="danger" class="ion-margin-top" *ngIf="errorMessage">
+          <ion-icon name="alert-circle-outline"></ion-icon> {{ errorMessage }}
+        </ion-text>
+
+        <ion-button expand="block" type="submit" [disabled]="loginForm.invalid" class="ion-margin-top">
+          {{ 'LOGIN.LOGIN_BTN' | translate }}
+        </ion-button>
+      </form>
+
+      <ion-button fill="clear" routerLink="/auth/signup" class="ion-margin-top">
+        {{ 'LOGIN.NO_ACCOUNT' | translate }}
+      </ion-button>
+      <!-- <ion-button fill="clear" routerLink="/auth/forgot-password">
+        {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
+      </ion-button> -->
+      
+    </ion-card-content>
+  </ion-card>
+</ion-content>

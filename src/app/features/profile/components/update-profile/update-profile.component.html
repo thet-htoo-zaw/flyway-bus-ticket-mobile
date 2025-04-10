@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'PROFILE.MY_PROFILE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="changePassword()">
+        {{ 'PROFILE.CHANGE_PASSWORD' | translate }}
+        <ion-icon name="key-outline" slot="end"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="profile-header ion-text-center">
+    <!-- <ion-avatar>
+      <img src="" alt="Profile Picture">
+    </ion-avatar> -->
+    <ion-button *ngIf="!editEnabled" expand="block" (click)="onEdit()" class="ion-margin-top">
+      {{ 'PROFILE.EDIT_PROFILE' | translate }}
+    </ion-button>
+    <p class="subtext">{{ 'PROFILE.UPDATE_INFO' | translate }}</p>
+  </div>
+
+  <form [formGroup]="profileForm">
+    <ion-item>
+      <ion-label position="stacked">{{ 'PROFILE.NAME' | translate }}</ion-label>
+      <ion-input formControlName="name" type="text"></ion-input>
+    </ion-item>
+
+    <ion-radio-group formControlName="gender" class="ion-padding-start">
+      <ion-item lines="none">
+        <ion-label>{{ 'PROFILE.GENDER' | translate }}</ion-label>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>{{ 'PROFILE.MALE' | translate }}</ion-label>
+        <ion-radio slot="start" value="male"></ion-radio>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>{{ 'PROFILE.FEMALE' | translate }}</ion-label>
+        <ion-radio slot="start" value="female"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+    <ion-item>
+      <ion-label position="stacked">{{ 'PROFILE.PHONE' | translate }}</ion-label>
+      <ion-input formControlName="phone" type="tel"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">{{ 'PROFILE.EMAIL' | translate }}</ion-label>
+      <ion-input formControlName="email" type="email"></ion-input>
+    </ion-item>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>{{ 'PROFILE.NATIONALITY' | translate }}</mat-label>
+      <mat-select formControlName="nationality">
+        <mat-option *ngFor="let country of countries" [value]="country">
+          {{ country | translate }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="editEnabled" class="ion-padding-top">
+      <ion-button expand="block" color="primary" (click)="onUpdateProfile()">
+        {{ 'PROFILE.SAVE' | translate }}
+      </ion-button>
+      <ion-button expand="block" color="medium" (click)="onClose()">
+        {{ 'PROFILE.CANCEL' | translate }}
+      </ion-button>
+    </div>
+  </form>
+
+  <div *ngIf="successMessage" class="ion-padding ion-text-center">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ 'PROFILE.UPDATED_SUCCESS' | translate }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        {{ successMessage }}
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-button expand="block" color="danger" (click)="logout()" class="ion-margin-top">
+    {{ 'PROFILE.LOGOUT' | translate }}
+  </ion-button>
+</ion-content>

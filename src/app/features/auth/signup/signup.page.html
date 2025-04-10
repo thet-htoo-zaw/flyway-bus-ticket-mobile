@@ -1,0 +1,86 @@
+<app-header></app-header>
+<ion-content class="ion-padding">
+  <img src="../../../assets/images/profile-page-img.png" alt="Default Profile" class="ion-margin ion-image">
+
+  <ion-grid class="step-indicator">
+    <ion-row>
+      <ion-col size="6">
+        <div [class.active]="currentStep === 1">{{ 'SIGNUP.STEP1' | translate }}</div>
+        <div class="progress-line" [class.filled]="currentStep > 1"></div>
+      </ion-col>
+      <ion-col size="6">
+        <div [class.active]="currentStep === 2">{{ 'SIGNUP.STEP2' | translate }}</div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+    <div *ngIf="currentStep === 1">
+      <ion-item>
+        <ion-label position="floating">{{ 'SIGNUP.NAME' | translate }}</ion-label>
+        <ion-input formControlName="name" type="text" required></ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="signUpForm.get('name')?.invalid && signUpForm.get('name')?.touched">
+        {{ 'SIGNUP.NAME_REQUIRED' | translate }}
+      </ion-note>
+
+      <ion-item>
+        <ion-label position="floating">{{ 'SIGNUP.PHONE' | translate }}</ion-label>
+        <ion-input formControlName="phone" type="tel" required></ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="signUpForm.get('phone')?.invalid && signUpForm.get('phone')?.touched">
+        {{ 'SIGNUP.PHONE_REQUIRED' | translate }}
+      </ion-note>
+
+      <ion-button expand="block" color="primary" class="ion-margin-top"
+        [disabled]="signUpForm.get('name')?.invalid || signUpForm.get('phone')?.invalid"
+        (click)="nextStep()">
+        {{ 'SIGNUP.NEXT' | translate }}
+      </ion-button>
+    </div>
+
+    <div *ngIf="currentStep === 2">
+      <ion-item>
+        <ion-label position="floating">{{ 'SIGNUP.EMAIL' | translate }}</ion-label>
+        <ion-input formControlName="email" type="email" required></ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="signUpForm.get('email')?.invalid && signUpForm.get('email')?.touched">
+        {{ 'SIGNUP.EMAIL_VALID' | translate }}
+      </ion-note>
+
+      <ion-item>
+        <ion-label position="floating">{{ 'SIGNUP.PASSWORD' | translate }}</ion-label>
+        <ion-input [type]="hidePassword ? 'password' : 'text'" formControlName="password" required></ion-input>
+        <ion-icon slot="end" [name]="hidePassword ? 'eye-off' : 'eye'" (click)="togglePassword()"></ion-icon>
+      </ion-item>
+      <ion-note color="danger" *ngIf="signUpForm.get('password')?.errors?.['minlength']">
+        {{ 'SIGNUP.PASSWORD_MIN' | translate }}
+      </ion-note>
+      
+      <ion-item>
+        <ion-label position="floating">{{ 'SIGNUP.CONFIRM_PASSWORD' | translate }}</ion-label>
+        <ion-input [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword" required></ion-input>
+        <ion-icon slot="end" [name]="hideConfirmPassword ? 'eye-off' : 'eye'" (click)="toggleConfirmPassword()"></ion-icon>
+      </ion-item>
+      <ion-note color="danger" *ngIf="signUpForm.errors?.['passwordMismatch']">
+        {{ 'SIGNUP.PASSWORD_MISMATCH' | translate }}
+      </ion-note>
+
+      <ion-buttons class="ion-justify-content-between ion-margin-top">
+        <ion-button color="medium" (click)="previousStep()">{{ 'SIGNUP.BACK' | translate }}</ion-button>
+        <ion-button color="success" type="submit" [disabled]="signUpForm.invalid">{{ 'SIGNUP.REGISTER' | translate }}</ion-button>
+      </ion-buttons>
+    </div>
+  </form>
+
+  <ion-text color="danger" class="ion-padding-top" *ngIf="errorMessage && currentStep !== 3">
+    {{ errorMessage }}
+  </ion-text>
+
+  <div *ngIf="currentStep === 3" class="ion-padding ion-text-center">
+    <ion-icon name="checkmark-circle" color="success" size="large"></ion-icon>
+    <h2>{{ 'SIGNUP.SUCCESS_TITLE' | translate }}</h2>
+    <p>{{ successMessage }}</p>
+    <ion-button expand="block" routerLink="/profile">{{ 'SIGNUP.GO_TO_PROFILE' | translate }}</ion-button>
+  </div>
+</ion-content>

@@ -10,7 +10,7 @@ const routes: Routes = [
     children: [
       {
         path: 'booking',
-        loadChildren: () => import('../booking/booking.module').then( m => m.BookingPageModule)
+        loadChildren: () => import('../booking/booking.module').then(m => m.BookingPageModule)
       },
       {
         path: 'tracking',
@@ -19,14 +19,11 @@ const routes: Routes = [
       {
         path: 'profile',
         loadChildren: () => import('../profile/profile.module').then(m => m.ProfilePageModule)
-      }
+      },
+      { path: '', redirectTo: 'booking', pathMatch: 'full' },
     ]
   },
-  {
-    path: '',
-    redirectTo: 'tabs/booking',
-    pathMatch: 'full'
-  }
+  { path: '**', redirectTo: '/tabs/booking', pathMatch: 'full' }
 ];
 
 @NgModule({

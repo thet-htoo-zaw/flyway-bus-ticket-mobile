@@ -1,1 +1,66 @@
 <app-header></app-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="!(user$ | async); else loggedInContent" class="ion-text-center">
+    <img src="../../../assets/images/profile-page-img.png" alt="Default Profile" class="ion-margin">
+    <h2>{{ 'PROFILE.SIGN_IN_TITLE' | translate }}</h2>
+    <p>{{ 'PROFILE.SIGN_IN_SUBTITLE' | translate }}</p>
+
+    <ion-button expand="block" (click)="goToLogin()" color="primary" class="ion-margin-top">
+      <ion-icon name="log-in-outline"></ion-icon>
+      {{ 'PROFILE.LOGIN' | translate }}
+    </ion-button>
+    <ion-button expand="block" (click)="goToSignup()" color="secondary" class="ion-mar">
+      <ion-icon name="person-add-outline"></ion-icon>
+      {{ 'PROFILE.REGISTER' | translate }}
+    </ion-button>
+
+    <ion-button fill="clear" routerLink="/">{{ 'PROFILE.CONTINUE_AS_GUEST' | translate }}</ion-button>
+  </div>
+
+  <ng-template #loggedInContent>
+    <div class="profile-header">
+      <ion-avatar class="avatar">
+        <ion-icon name="person" class="icon"></ion-icon>
+      </ion-avatar>
+      <h2>{{ (user$ | async)?.name }}</h2>
+      <p>{{ (user$ | async)?.email }}</p>
+    </div>
+
+    <ion-list lines="full">
+      <ion-item button (click)="goToUpdateProfile()">
+        <ion-icon slot="start" name="person-outline"></ion-icon>
+        <ion-label>{{ 'PROFILE.UPDATE_PROFILE' | translate }}</ion-label>
+      </ion-item>
+
+      <ion-item button>
+        <ion-icon slot="start" name="ticket-outline"></ion-icon>
+        <ion-label>{{ 'PROFILE.MY_TRIP' | translate }}</ion-label>
+      </ion-item>
+      <ion-item button>
+        <ion-icon slot="start" name="list-outline"></ion-icon>
+        <ion-label>{{ 'PROFILE.TRAVELER_LIST' | translate }}</ion-label>
+      </ion-item>
+      <ion-item button>
+        <ion-icon slot="start" name="wallet-outline"></ion-icon>
+        <ion-label>{{ 'PROFILE.MY_WALLET' | translate }}</ion-label>
+      </ion-item>
+      <ion-item button>
+        <ion-icon slot="start" name="notifications-outline"></ion-icon>
+        <ion-label>{{ 'PROFILE.NOTIFICATIONS' | translate }}</ion-label>
+      </ion-item>
+      <ion-item button (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        <ion-label>{{ 'PROFILE.LOGOUT' | translate }}</ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div class="delete-account-section">
+      <h3>{{ 'PROFILE.DELETE_WARNING_TITLE' | translate }}</h3>
+      <p>{{ 'PROFILE.DELETE_WARNING_DESC' | translate }}</p>
+      <ion-button expand="block" color="danger" class="delete-btn" (click)="confirmDeleteAccount()">
+        {{ 'PROFILE.DELETE_ACCOUNT' | translate }}
+      </ion-button>
+    </div>
+  </ng-template>
+</ion-content>

@@ -4,14 +4,23 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'tabs',
+    redirectTo: 'tabs', 
     pathMatch: 'full'
   },
   {
     path: 'tabs',
     loadChildren: () => import('./features/tabs/tabs.module').then(m => m.TabsPageModule)
+  },
+  {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.module').then(m => m.AuthModule)
+  },
+  { path: '**', 
+    redirectTo: 'tabs',
+    pathMatch: 'full' 
   }
 ];
+
 
 @NgModule({
   imports: [

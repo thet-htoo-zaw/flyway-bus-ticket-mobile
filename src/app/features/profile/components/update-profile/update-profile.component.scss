@@ -1,0 +1,25 @@
+.full-width {
+    width: 100%;
+}
+
+.profile-header {
+    ion-avatar {
+        margin: 0 auto;
+        width: 100px;
+        height: 100px;
+    }
+
+    .subtext {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+}
+
+ion-radio-group {
+    margin: 0 16px;
+}
+
+ion-select {
+    margin: 0 16px;
+}

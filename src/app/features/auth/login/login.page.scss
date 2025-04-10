@@ -1,0 +1,23 @@
+ion-card {
+    margin: 0 auto;
+    max-width: 500px;
+}
+
+.password-toggle {
+    margin-top: 8px;
+    --padding-start: 0;
+    --padding-end: 0;
+}
+
+ion-text {
+    display: flex;
+    align-items: center;
+
+    ion-icon {
+        margin-right: 5px;
+    }
+}
+
+ion-segment {
+    margin-bottom: 16px;
+}
