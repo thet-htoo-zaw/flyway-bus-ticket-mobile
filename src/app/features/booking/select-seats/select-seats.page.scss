@@ -1,0 +1,105 @@
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1rem;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.legend-color.taken {
+  background-color: #FF7961;
+}
+
+.legend-color.available {
+  background-color: #81C784;
+}
+
+.legend-color.selected {
+  background-color: #64B5F6;
+}
+
+
+.seats-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  
+  .left-seats {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .right-seats {
+    display: flex;
+    flex-direction: column;
+    margin-left: 30px; /* aisle spacing */
+  }
+  
+  .seat-row {
+    display: flex;
+    margin-bottom: 8px;
+  }
+  
+  .seat {
+    margin-right: 10px;
+    position: relative;
+  }
+  
+  .seat img {
+    width: 60px;
+    filter: invert(78%) sepia(15%) saturate(917%) hue-rotate(73deg) brightness(90%) contrast(90%);
+  }
+
+  .seat.disabled img {
+    filter: invert(58%) sepia(99%) saturate(525%) hue-rotate(315deg) brightness(94%) contrast(116%);
+  }
+
+  .seat.selected img {
+    filter: invert(64%) sepia(86%) saturate(915%) hue-rotate(179deg) brightness(97%) contrast(99%);
+  }
+
+  
+  .seat span {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white; 
+    font-size: 1.2rem;
+    font-weight: bold;
+    user-select: none;
+  }
+
+  .seat:not(.disabled):active {
+    img {
+      transition: ease 0.3s;
+      transform: scale(1.1); 
+      filter: brightness(30);
+      filter: invert(64%) sepia(86%) saturate(915%) hue-rotate(179deg) brightness(97%) contrast(99%);
+    }
+
+    span {
+      transition: ease 0.3s;
+      font-size: 1.3rem;
+    }
+  }
+
+ 
+
+  

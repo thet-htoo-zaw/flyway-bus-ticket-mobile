@@ -146,11 +146,11 @@
         "DEPARTURE_DATE": "Departure Date",
         "SEAT_COUNT": "Seat",
         "SEARCH": "Search",
-        "NO_BUS_FOUND" : "Sorry, no results found",
-        "TRY_DIFFERENT" : "Try different route or dates",
-        "SEARCH_AGAIN" : "Search again",
-        "ORIGIN_REQUIRED" : "Origin is required",
-        "DESTINATION_REQUIRED" : "Destination is required"
+        "NO_BUS_FOUND": "Sorry, no results found",
+        "TRY_DIFFERENT": "Try different route or dates",
+        "SEARCH_AGAIN": "Search again",
+        "ORIGIN_REQUIRED": "Origin is required",
+        "DESTINATION_REQUIRED": "Destination is required"
     },
     "TERMINALS": {
         "Yangon": "Yangon",
@@ -173,5 +173,14 @@
         "Thanlyin": "Thanlyin",
         "Kalaw": "Kalaw",
         "Loikaw": "Loikaw"
+    },
+    "PAYMENT_PAGE": {
+        "SELECT_SEAT": "Select Seat",
+        "ENTER_INFO": "Enter Info",
+        "CHECKOUT": "Checkout",
+        "SELECT_SEAT_PAGE": {},
+        "ENTER_INFO_PAGE": {
+            "LOGIN_NOTICE": "You can sign in or make an account to make the process smoother and earn points for discounts as well"
+        }
     }
 }

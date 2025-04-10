@@ -1,7 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+<<<<<<< HEAD
     <string name="app_name">flyway-bus-ticket</string>
     <string name="title_activity_main">flyway-bus-ticket</string>
+=======
+    <string name="app_name">Flyway</string>
+    <string name="title_activity_main">Flyway</string>
+>>>>>>> origin/naylinhtet
     <string name="package_name">com.blueStone.flywayBusTicket</string>
     <string name="custom_url_scheme">com.blueStone.flywayBusTicket</string>
 </resources>

@@ -1,0 +1,64 @@
+
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Seatmap } from 'src/app/core/models/seatmap.models';
+import { Ticket } from 'src/app/core/models/ticket.models';
+import { BookingService } from 'src/app/core/services/booking.service';
+import { PaymentService } from 'src/app/core/services/payment.service';
+import { SharedModule } from 'src/app/shared/shared.module';
+
+@Component({
+  selector: 'app-payment-done',
+  templateUrl: './payment-done.component.html',
+  styleUrls: ['./payment-done.component.scss'],
+  imports: [SharedModule]
+})
+export class PaymentDoneComponent  implements OnInit {
+
+  
+  tickets!: Ticket[];
+  seatmap!: Seatmap;
+
+  constructor(private paymentService: PaymentService, private activatedRouter: ActivatedRoute, private router: Router,
+              private bookingService: BookingService) { }
+  
+  
+  ngOnInit() {
+    //TODO: fix these
+
+    this.activatedRouter.queryParams.subscribe(params => {
+      const paymentToken = history.state.paymentToken;
+      // this.tickets = history.state.tickets;
+      // this.seatmap = history.state.seatmap;
+
+      if (paymentToken) {
+        
+        this.checkPaymentStatus(paymentToken);
+      }
+    });
+  }
+
+  checkPaymentStatus(paymentToken: string) {
+    this.paymentService.getPaymentStatus(paymentToken).subscribe((response) => {
+      console.log("this is status response code", response.respCode);
+      if(response.respCode == "0000") {
+        // this.bookTicketandUpdateSeatMap(this.tickets, this.seatmap);
+        this.router.navigate(['/tabs/booking/book-ticket/payment-successful']);
+      } else {
+        this.router.navigate(['/tabs/booking/book-ticket/payment-failed']);
+      }
+    })
+  }
+
+  bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap: Seatmap) {
+    tickets.forEach((ticket) => {
+      this.bookingService.bookTicket(ticket).subscribe((response) => {
+
+      })
+    })
+
+    this.bookingService.updateSeatmap(seatmap).subscribe((response) => {
+
+    })
+  }
+}

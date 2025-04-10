@@ -3,11 +3,9 @@ import { LanguageService } from './core/services/language.service';
 import { register } from 'swiper/element/bundle';
 import { Platform } from '@ionic/angular';
 import { StatusBar, Style } from '@capacitor/status-bar';
-
+import { Router } from '@angular/router';
 
 register();
-
-
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -15,12 +13,13 @@ register();
   standalone: false,
 })
 export class AppComponent {
-  constructor(private languageService: LanguageService, private platForm: Platform) {
+  constructor(private languageService: LanguageService, private platform: Platform, private router: Router) {
     const defaultLang = this.languageService.getLanguage();
     this.languageService.setLanguage(defaultLang);
-    this.platForm.ready().then(() => {
-      this.setStatusBar();
-    });
+    StatusBar.setOverlaysWebView({ overlay: false });
+    StatusBar.setBackgroundColor({ color: '#ffffff' });
+
+    
   }
 
   async setStatusBar() {

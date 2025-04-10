@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { tick } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { Bus } from 'src/app/core/models/bus.model';
+import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.model';
 import { Terminal } from 'src/app/core/models/terminal.model';
 import { Ticket } from 'src/app/core/models/ticket.model';

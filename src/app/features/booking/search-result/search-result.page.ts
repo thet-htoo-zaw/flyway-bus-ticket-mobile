@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { min } from 'rxjs';
-import { Bus } from 'src/app/core/models/bus.model';
+import { Bus } from 'src/app/core/models/bus.models';
+
 import { Route } from 'src/app/core/models/route.model';
 import { Terminal } from 'src/app/core/models/terminal.model';
 import { BookingService } from 'src/app/core/services/booking.service';
@@ -94,7 +95,7 @@ export class SearchResultPage implements OnInit {
   }
 
   goToBooking(routeId : number) {
-    this.router.navigate(['/tabs/book-ticket'], {
+    this.router.navigate(['/tabs/booking/book-ticket'], {
       queryParams: {
         routeId: routeId 
       }

@@ -15,8 +15,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { PopularDestinationsComponent } from "../../shared/components/popular-destinations/popular-destinations.component";
-
-
+import { PaymentPageModule } from './payment/payment.module';
 
 @NgModule({
   imports: [
@@ -36,6 +35,8 @@ import { PopularDestinationsComponent } from "../../shared/components/popular-de
   providers: [
     MatDatepickerModule,
     
+    SharedModule,
+    PaymentPageModule
   ],
   declarations: [BookingPage]
 })

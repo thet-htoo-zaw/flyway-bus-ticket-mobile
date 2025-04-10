@@ -16,6 +16,7 @@ import { EmailComposer } from '@awesome-cordova-plugins/email-composer/ngx';
 import { LaunchNavigator } from '@awesome-cordova-plugins/launch-navigator/ngx';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
+
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
