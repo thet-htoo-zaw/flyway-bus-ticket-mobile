@@ -14,15 +14,9 @@ import { BookingService } from 'src/app/core/services/booking.service';
 })
 export class SelectSeatsPage implements OnInit {
 
-  routeId: number = 1; // driver for thar zaw's branch
-  constructor(
-    private bookingService: BookingService,
-    private atr : ActivatedRoute) {
-      this.atr.queryParams.subscribe((param) => {
-        this.routeId = param['routeId'];
-      })
-     }
+  constructor(private bookingService: BookingService, private router: ActivatedRoute) { }
 
+  routeId: number = 0;
 
   //TODO: FIX THE BINDINGS INTO 2 WAY AND 1 WAY ACCORDINGLY WITH PAYMENT PAGE AND OTHER PAGES
   seatmap!: Seatmap;
@@ -41,8 +35,13 @@ export class SelectSeatsPage implements OnInit {
   @Output() busChange = new EventEmitter<Bus>();
 
   ngOnInit() {
-    
-    this.loadData();
+    this.router.queryParams.subscribe(params => {
+      this.routeId = params['routeId'];
+      
+      if (this.routeId) {
+        this.loadData();
+      }
+    });
   }
 
   loadData() {
@@ -55,12 +54,11 @@ export class SelectSeatsPage implements OnInit {
           
           this.fillSeats();
 
-          //this is just quick easy impl for demo, fix this asap
+          //TODO: this is just quick easy impl for demo, fix this asap
           this.routeChange.emit(this.route);
           this.busChange.emit(bus);
         })
       })
-     
     });
   }
 
