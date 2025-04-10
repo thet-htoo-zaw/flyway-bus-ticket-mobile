@@ -1,3 +1,37 @@
 {
-    "APP_TITLE": "Flyway"
+    "APP_TITLE": "Flyway",
+    "BOOKING": {
+        "ORIGIN_INPUT": "မှ",
+        "DESTINATION_INPUT": "သို့",
+        "DEPARTURE_DATE": "ထွက်မည့်ရက်",
+        "SEAT_COUNT": "ခုံ",
+        "SEARCH": "ရှာရန်",
+        "NO_BUS_FOUND" : "လမ်းကြောင်း ရှာမတွေ့ပါ",
+        "TRY_DIFFERENT" : "လမ်းအကြောင်း အသစ် သို့မဟုတ် ရက်စွဲ အသစ်ဖြင့် ရှာကြည့်ပါ",
+        "SEARCH_AGAIN" : "ပြန်ရှာရန်",
+        "ORIGIN_REQUIRED" : "မူလ တည်နေရာ ထည့်ရန် လိုအပ်ပါသည်",
+        "DESTINATION_REQUIRED" : "ခရီး ပန်းတိုင် ထည့်ရန် လိုအပ်ပါသည်"
+    },
+    "TERMINALS": {
+        "Yangon": "ရန်ကုန်",
+        "Mandalay": "မန္တလေး",
+        "Naypyidaw": "နေပြည်တော်",
+        "Bago": "ပဲခူး",
+        "Taunggyi": "တောင်ကြီး",
+        "Mawlamyine": "မော်လမြိုင်",
+        "Pyin Oo Lwin": "ပြင်ဦးလွင်",
+        "Pathein": "ပုသိမ်",
+        "Meiktila": "မိတ္ထီလာ",
+        "Dawei": "ထားဝယ်",
+        "Myeik": "မြိတ်",
+        "Hpa-An": "ဘားအံ",
+        "Myitkyina": "မြစ်ကြီးနား",
+        "Lashio": "လားရှိုး",
+        "Magway": "မကွေး",
+        "Sittwe": "စစ်တွေ",
+        "Kyaiktiyo": "ကျိုက်ထီးရိုး",
+        "Thanlyin": "သန်လျင်",
+        "Kalaw": "ကလော",
+        "Loikaw": "လွိုင်ကော်"
+    }
 }

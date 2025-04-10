@@ -1,0 +1,24 @@
+<div class="pop-destinations">
+  <ion-text>Popular Destinations</ion-text>
+  <div *ngIf="slidesImages.length > 0">
+    <swiper-container 
+    [modules]="swiperModules"
+    [initialSlide]="1"
+    [centerSlide]="true"
+    [autoPaly]="true"
+    [slidesPerView]="1"
+    [spaceBetween]="20"
+   
+    [pagination]="{ clickable : true, dynamicBullets : true}"
+    class="custom-swiper">
+    <swiper-slide *ngFor="let route of slidesImages"  (click)="selectDestination(route)">
+      <div class="destination-card">
+        <img [src]="route.image" alt="" class="route-image">
+        <div class="destination-text">
+          <ion-text>{{route.originName}} <ion-icon name="arrow-forward-outline"></ion-icon> {{route.destinationName}}</ion-text>
+        </div>
+      </div>
+    </swiper-slide>
+    </swiper-container>
+  </div>
+</div>
