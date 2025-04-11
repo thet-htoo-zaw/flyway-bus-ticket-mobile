@@ -1,6 +1,14 @@
 {
   "users": [
-    
+    {
+      "email": "thethtoozaw@gmail.com",
+      "password": "$2a$10$YR7ox2TmuElz8aqN4/4X3ujVQkqNj/iRdSw/v/wH.0hQzDQ56NNUC",
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "id": 1,
+      "gender": "male",
+      "nationality": "United States"
+    }
   ],
   "buses": [
     {

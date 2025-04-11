@@ -127,7 +127,7 @@ export class AuthService {
         email: decoded.email,
         name: decoded.name || '',
         phone: decoded.phone || '',
-        // gender: decoded.gender || 'male',
+        gender: decoded.gender || 'male',
         nationality: decoded.nationality,
         password: decoded.password
       };
@@ -150,6 +150,9 @@ export class AuthService {
       this.logout();
     }
   }
+  
+
+
 
   private isTokenExpired(decoded: JwtPayload): boolean {
     return decoded.exp * 1000 < Date.now();

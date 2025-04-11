@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { UserService } from 'src/app/core/services/user.service';
@@ -13,7 +12,7 @@ import { User } from 'src/app/core/models/user.models';
   standalone: false
 })
 export class UpdateProfileComponent implements OnInit {
-  profileForm !: FormGroup;
+  profileForm!: FormGroup;
   successMessage: string = '';
   errorMessage: string = '';
   editEnabled: boolean = false;
@@ -24,7 +23,6 @@ export class UpdateProfileComponent implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private userService: UserService,
-    private navCtrl: NavController,
     private router: Router
   ) {}
 
@@ -40,16 +38,32 @@ export class UpdateProfileComponent implements OnInit {
   }
 
   loadProfileData(): void {
-    this.user = this.authService.getCurrentUser();
-    console.log("User from authService getCurrent User : ", this.user);
-    console.log("User Password", this.user?.password);
-    if (this.user) {
-      this.profileForm.patchValue({
-        name: this.user.name,
-        gender: this.user.gender || 'male',
-        phone: this.user.phone,
-        email: this.user.email,
-        nationality: this.user.nationality || ''
+    const currentUser = this.authService.getCurrentUser();
+    if (currentUser && currentUser.id) {
+      this.userService.getUserById(currentUser.id).subscribe({
+        next: (fullUser: User | null) => {
+          if (fullUser) {
+            this.user = fullUser;
+            this.profileForm.patchValue({
+              name: fullUser.name,
+              gender: fullUser.gender || 'male',
+              phone: fullUser.phone,
+              email: fullUser.email,
+              nationality: fullUser.nationality || ''
+            });
+          }
+        },
+        error: (err) => {
+          console.error("Error fetching full user data", err);
+          this.user = currentUser;
+          this.profileForm.patchValue({
+            name: currentUser.name,
+            gender: currentUser.gender || 'male',
+            phone: currentUser.phone,
+            email: currentUser.email,
+            nationality: currentUser.nationality || ''
+          });
+        }
       });
     }
   }
@@ -67,9 +81,8 @@ export class UpdateProfileComponent implements OnInit {
       this.errorMessage = 'Please correct errors and try again.';
       return;
     }
-    const updatedUser: User = {
-      ...this.user,
-      id: this.user?.id || 0,
+    
+    const updatedFields: Partial<User> = {
       name: this.profileForm.value.name,
       gender: this.profileForm.value.gender,
       phone: this.profileForm.value.phone,
@@ -77,7 +90,9 @@ export class UpdateProfileComponent implements OnInit {
       nationality: this.profileForm.value.nationality
     };
 
-    this.userService.updateUser(updatedUser).subscribe({
+    const payload = { id: this.user?.id || 0, ...updatedFields };
+
+    this.userService.updateUser(payload).subscribe({
       next: (user) => {
         this.successMessage = 'Your profile has been updated successfully!';
         this.errorMessage = '';
@@ -85,9 +100,11 @@ export class UpdateProfileComponent implements OnInit {
         Object.keys(this.profileForm.controls).forEach(controlName => {
           this.profileForm.get(controlName)?.disable();
         });
+        this.authService.refreshUser().subscribe();
       },
       error: (err) => {
         this.errorMessage = err.error?.message || 'Profile update failed. Please try again.';
+        console.error('Error updating user:', err);
       }
     });
   }
@@ -101,19 +118,17 @@ export class UpdateProfileComponent implements OnInit {
   }
 
   changePassword(): void {
-    this.errorFix();
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     this.router.navigate(['/tabs/profile/change-password']);
   }
 
   logout(): void {
     this.authService.logout();
-    this.errorFix();
-    this.router.navigate(['/auth/login']);
-  }
-
-  errorFix(){
-    if(document.activeElement instanceof HTMLElement){
+    if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
+    this.router.navigate(['/auth/login']);
   }
 }
