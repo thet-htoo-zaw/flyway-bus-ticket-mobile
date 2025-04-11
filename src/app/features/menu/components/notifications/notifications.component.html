@@ -1,0 +1,33 @@
+<ion-header mode="ios">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tracking" text="" icon="arrow-back-outline"></ion-back-button>
+      <ion-text class="custom-title">Notifications</ion-text>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="ellipsis-horizontal" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <div class="notification-container">
+    <div *ngFor="let notification of notifications" class="notification-card">
+
+      <div class="notification-title-row">
+        <div class="notification-title">{{ notification.title }}</div>
+        <ion-icon [name]="notification.isExpanded ? 'remove-circle-outline' : 'add-circle-outline'" class="icon-toggle"
+          (click)="toggleExpand(notification)">
+        </ion-icon>
+      </div>
+
+      <div *ngIf="notification.isExpanded" class="notification-details">
+        <div class="notification-message">{{ notification.message }}</div>
+        <img *ngIf="notification.image" [src]="notification.image" class="notification-image" />
+        <div class="notification-date">{{ notification.date }}</div>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

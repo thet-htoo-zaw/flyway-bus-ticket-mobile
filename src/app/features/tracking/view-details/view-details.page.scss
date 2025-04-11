@@ -1,162 +1,204 @@
+ion-header {
+  --min-height: 56px;
+
+  ion-toolbar {
+    --background: var(--ion-color-light);
+    --min-height: 56px;
+    padding: 0 8px;
+
+    ion-buttons {
+      display: flex;
+      align-items: center;
+    }
+
+    ion-back-button {
+      --color: var(--ion-color-dark);
+      --icon-font-size: 20px;
+      margin-right: 6px;
+    }
+
+    .custom-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ion-color-dark);
+      margin-left: 4px;
+    }
+
+    ion-button {
+      --padding-start: 0;
+      --padding-end: 0;
+
+      ion-icon {
+        font-size: 22px;
+        color: var(--ion-color-primary);
+      }
+    }
+  }
+}
+
 .details-container {
-    max-width: 600px;
-    margin: 20px auto;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+
+  .header {
+    background: #1A237E;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+
+  .details-card {
     padding: 15px;
-    font-family: Arial, sans-serif;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  
-    .header {
-      background: #1A237E;
-      color: white;
-      padding: 12px;
-      text-align: center;
-      border-radius: 8px 8px 0 0;
-  
-      h2 {
-        margin: 0;
-        font-size: 16px; 
-      }
-    }
-  
-    .details-card {
-      padding: 15px;
-      background: #f9f9f9;
-      border-bottom: 1px solid #ddd;
-  
-      .details-row {
-        display: flex;
-        justify-content: space-between;
-        padding: 8px 0;
-        font-size: 14px; 
-  
-        .label {
-          font-weight: bold;
-          color: #333;
-        }
-  
-        .value {
-          color: #555;
-        }
-      }
-    }
-  
-    .traveller-info,
-    .summary {
-      padding: 15px;
-  
-      h3 {
-        font-size: 14px; 
-        margin-bottom: 8px;
-        color: #1A237E;
-      }
-  
-      p {
-        display: flex;
-        justify-content: space-between;
-        font-size: 14px;
-      }
-    }
-  
-    .summary {
-      background: #f1f1f1;
-      border-radius: 0 0 8px 8px;
-  
-      .charge-row:last-child {
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+
+      .label {
         font-weight: bold;
-        color: #000;
-        border-top: 2px solid #ddd;
-        padding-top: 8px;
+        color: #333;
+      }
+
+      .value {
+        color: #555;
       }
     }
-  
-    .notice-container {
-      background-color: #e7f1ff;
-      padding: 12px;
-      border-radius: 5px;
+  }
+
+  .traveller-info,
+  .summary {
+    padding: 15px;
+
+    h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #1A237E;
+    }
+
+    p {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+  }
+
+  .summary {
+    background: #f1f1f1;
+    border-radius: 0 0 8px 8px;
+
+    .charge-row:last-child {
+      font-weight: bold;
+      color: #000;
+      border-top: 2px solid #ddd;
+      padding-top: 8px;
+    }
+  }
+
+  .notice-container {
+    background-color: #e7f1ff;
+    padding: 12px;
+    border-radius: 5px;
+    color: #10106a;
+    margin: 8px 0;
+    font-size: 13px;
+
+    strong {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 18px;
+
+      li {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .terms-container,
+  .hotline-container {
+    background-color: #f5f5f5;
+    padding: 12px;
+    border-radius: 5px;
+    margin: 8px 0 12px 0;
+    font-size: 13px;
+
+    strong {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
       color: #10106a;
-      margin: 8px 0;
-      font-size: 13px; 
-  
-      strong {
-        display: block;
-        font-weight: bold;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 18px;
+      color: #333;
+
+      li {
         margin-bottom: 4px;
       }
-  
-      ul {
-        list-style-type: disc;
-        padding-left: 18px;
-  
-        li {
-          margin-bottom: 4px;
-        }
-      }
     }
-  
-    .terms-container,
-    .hotline-container {
-      background-color: #f5f5f5;
-      padding: 12px;
-      border-radius: 5px;
-      margin: 8px 0 12px 0;
-      font-size: 13px; 
-  
-      strong {
-        display: block;
-        font-weight: bold;
-        margin-bottom: 6px;
-        color: #10106a;
-      }
-  
-      ul {
-        list-style-type: disc;
-        padding-left: 18px;
-        color: #333;
-  
-        li {
-          margin-bottom: 4px;
-        }
-      }
+  }
+
+  .help-section {
+    text-align: center;
+    margin: 15px 0;
+
+    strong {
+      font-size: 14px;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
     }
-  
-    .help-section {
-      text-align: center;
-      margin: 15px 0;
-  
-      strong {
-        font-size: 14px;
-        font-weight: bold;
-        display: block;
-        margin-bottom: 4px;
-      }
-  
-      p {
-        margin: 4px 0;
-        color: #333;
-        font-size: 13px; 
-      }
-  
-      .hotline-number {
-        font-size: 16px;
-        font-weight: bold;
-        color: #10106a;
-      }
+
+    p {
+      margin: 4px 0;
+      color: #333;
+      font-size: 13px;
     }
-  
-    .footer {
-      background-color: #0b1e53;
-      color: white;
-      text-align: center;
-      padding: 8px;
-      border-radius: 5px;
-      font-size: 13px; 
-  
-      a {
-        color: #a7c7ff;
-        text-decoration: none;
-      }
+
+    .hotline-number {
+      font-size: 16px;
+      font-weight: bold;
+      color: #10106a;
     }
+  }
+
+  .footer {
+    background-color: #0b1e53;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 13px;
+
+    a {
+      color: #a7c7ff;
+      text-decoration: none;
+    }
+  }
+}
+
+.hide-for-screenshot {
+  display: none;
 }

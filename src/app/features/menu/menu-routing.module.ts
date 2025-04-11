@@ -9,6 +9,7 @@ import { ContactUsComponent } from './components/contact-us/contact-us.component
 import { PrivacyPolicyComponent } from './components/privacy-policy/privacy-policy.component';
 import { OnlineRefundComponent } from './components/online-refund/online-refund.component';
 import { TermsConditionsComponent } from './components/terms-conditions/terms-conditions.component';
+import { NotificationsComponent } from './components/notifications/notifications.component';
 
 const routes: Routes = [
   {
@@ -42,6 +43,10 @@ const routes: Routes = [
   {
     path:'terms-conditions',
     component:TermsConditionsComponent
+  },
+  {
+    path:'notifications',
+    component:NotificationsComponent
   }
 ];
 

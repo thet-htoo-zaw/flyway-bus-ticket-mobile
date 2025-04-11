@@ -45,11 +45,11 @@ export class FaqComponent implements OnInit {
 
   categories = [
     { name: 'Account', icon: 'person' },
-    { name: 'Widgets', icon: 'apps' },
-    { name: 'Pet', icon: 'paw' },
-    { name: 'Garden', icon: 'leaf' },
-    { name: 'Wallpaper', icon: 'image' },
-    { name: 'Redemption', icon: 'gift' },
+    { name: 'Tickets', icon: 'apps' },
+    { name: 'Payment', icon: 'paw' },
+    { name: 'Pick-up', icon: 'leaf' },
+    { name: 'Service', icon: 'image' },
+    { name: 'Coupon', icon: 'gift' },
     { name: 'Other', icon: 'help-circle' },
     { name: 'Community', icon: 'people' }
   ];

@@ -42,13 +42,22 @@ export class FileDownloadService {
     const elementToDownload = element.nativeElement;
 
     html2canvas(elementToDownload).then(async (canvas) => {
-      const imageBase64 = canvas.toDataURL('image/png');
+      const imageBase64 = canvas.toDataURL('image/jpeg');
       const base64Data = imageBase64.split(',')[1];
+      const folderPath = 'Download/flywayPaySlip';
+
+      await Filesystem.mkdir({
+        path: folderPath,
+        directory: Directory.ExternalStorage,
+        recursive: true
+      })
+
+      const fileName = `${folderPath}/payslip-${new Date().getTime()}.jpeg`;
 
       const result = await Filesystem.writeFile({
-        path: 'save.png',
-        data: imageBase64,
-        directory: Directory.Documents
+        path: fileName,
+        data: base64Data,
+        directory: Directory.ExternalStorage
       })
     })
   }

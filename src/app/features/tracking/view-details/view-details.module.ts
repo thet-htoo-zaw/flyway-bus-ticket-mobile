@@ -9,6 +9,7 @@ import { ViewDetailsPageRoutingModule } from './view-details-routing.module';
 import { ViewDetailsPage } from './view-details.page';
 import { HeaderComponent } from "../../../shared/components/header/header.component";
 import { SharedModule } from 'src/app/shared/shared.module';
+import { PopoverComponent } from 'src/app/shared/components/popover/popover.component';
 
 @NgModule({
   imports: [
@@ -17,7 +18,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     IonicModule,
     ViewDetailsPageRoutingModule,
     HeaderComponent,
-    SharedModule
+    SharedModule,
+    PopoverComponent
 ],
   declarations: [ViewDetailsPage]
 })

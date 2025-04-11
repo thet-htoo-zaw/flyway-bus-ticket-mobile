@@ -1,6 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { tick } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { PopoverController } from '@ionic/angular';
 import { Bus } from 'src/app/core/models/bus.model';
 import { Route } from 'src/app/core/models/route.model';
 import { Terminal } from 'src/app/core/models/terminal.model';
@@ -8,6 +9,7 @@ import { Ticket } from 'src/app/core/models/ticket.model';
 import { FileDownloadService } from 'src/app/core/services/file-download.service';
 import { ToastService } from 'src/app/core/services/toast.service';
 import { TrackingService } from 'src/app/core/services/tracking.service';
+import { PopoverComponent } from 'src/app/shared/components/popover/popover.component';
 
 @Component({
   selector: 'app-view-details',
@@ -24,12 +26,16 @@ export class ViewDetailsPage implements OnInit {
   route: Route | null = null;
   fromTerminal: Terminal | null = null;
   toTerminal: Terminal | null = null;
+  isPopoverOpen: boolean = false;
+  popoverEvent: any = null;
 
   constructor(
     private _activatedRoute: ActivatedRoute,
     private _trackingService: TrackingService,
     private _fileDownloadServie: FileDownloadService,
-    private _toastService: ToastService
+    private _toastService: ToastService,
+    private _popoverCrl: PopoverController,
+    private _router: Router
   ) { }
 
   ngOnInit() {
@@ -81,9 +87,46 @@ export class ViewDetailsPage implements OnInit {
     });
   }
 
-  saveScreenShot() {
-    const elementToDownload = this.saveElement;
-    this._fileDownloadServie.downloadElement(elementToDownload);
+  async saveScreenShot() {
+    try {
+      await this._toastService.success('Saving image...');
+
+      const elementToDownload = this.saveElement;
+
+      this._fileDownloadServie.downloadElement(elementToDownload);
+
+      await this._toastService.success('Image saved successfully!');
+    } catch (error) {
+      await this._toastService.error('Failed to save image.');
+      console.error('Screenshot error:', error);
+    }
   }
+
+  callNow() {
+    window.open('tel:09751939730', '_system');
+  }
+
+  async presentPopover(ev: any) {
+    ev.target.blur();
+    const popover = await this._popoverCrl.create({
+      component: PopoverComponent,
+      event: ev,
+      translucent: true
+    });
+    await popover.present();
+
+    const { data } = await popover.onDidDismiss();
+
+    if (data?.action === 'Save Image') {
+      this.saveScreenShot();
+    } else if (data?.action === 'About') {
+      this._router.navigate(['/menu/aboutus']);
+    } else if (data?.action === 'Tracking') {
+      this._router.navigate(['/tabs/tracking']);
+    }
+  }
+
+
+
 
 }
