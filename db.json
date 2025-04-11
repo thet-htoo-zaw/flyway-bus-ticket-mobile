@@ -1,12 +1,6 @@
 {
   "users": [
-    {
-      "email": "thethtoozaw@gmail.com",
-      "password": "$2a$10$fgJD6587NKuQrUGnXonxnOS558ruJbkLs2TAEMUiPdDTxZnpUQfi6",
-      "name": "Thet Htoo ",
-      "phone": "09402591482",
-      "id": 1
-    }
+    
   ],
   "buses": [
     {
