@@ -7,7 +7,7 @@ import { Bus } from '../models/bus.models';
 import { Terminal } from '../models/terminal.models';
 import { Seat } from '../models/seat.models';
 import { SeatMap } from '../models/seat-map.model';
-import { Ticket } from '../models/ticket.model';
+import { Ticket } from '../models/ticket.models';
 
 @Injectable({
   providedIn: 'root'

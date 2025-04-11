@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.models';
+import { SeatMap } from 'src/app/core/models/seat-map.model';
 import { Seat } from 'src/app/core/models/seat.models';
-import { Seatmap } from 'src/app/core/models/seatmap.models';
 import { BookingService } from 'src/app/core/services/booking.service';
 
 @Component({
@@ -33,8 +33,8 @@ export class SelectSeatsPage implements OnInit {
   @Output() routeChange = new EventEmitter<Route>();
   @Input() bus!: Bus;
   @Output() busChange = new EventEmitter<Bus>();
-  @Input() seatmap!: Seatmap;
-  @Output() seatmapChange = new EventEmitter<Seatmap>();
+  @Input() seatmap!: SeatMap;
+  @Output() seatmapChange = new EventEmitter<SeatMap>();
 
   ngOnInit() {
     this.router.queryParams.subscribe(params => {
@@ -51,7 +51,7 @@ export class SelectSeatsPage implements OnInit {
       this.route = route;
       this.bookingService.getBusById(route.bus_id).subscribe((bus: Bus) => {
         this.bus = bus;
-        this.bookingService.getSeatmapByRouteId(this.routeId).subscribe((seatmap: Seatmap[]) => {
+        this.bookingService.getSeatmapByRouteId(this.routeId).subscribe((seatmap: SeatMap[]) => {
           this.seatmap = seatmap[0];
           this.seatmapChange.emit(this.seatmap);
           this.fillSeats();

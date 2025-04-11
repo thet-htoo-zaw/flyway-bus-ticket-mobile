@@ -1,7 +1,8 @@
 
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Seatmap } from 'src/app/core/models/seatmap.models';
+import { SeatMap } from 'src/app/core/models/seat-map.model';
+
 import { Ticket } from 'src/app/core/models/ticket.models';
 import { BookingService } from 'src/app/core/services/booking.service';
 import { PaymentService } from 'src/app/core/services/payment.service';
@@ -17,7 +18,7 @@ export class PaymentDoneComponent  implements OnInit {
 
   
   tickets!: Ticket[];
-  seatmap?: Seatmap;
+  seatmap?: SeatMap;
 
   constructor(private paymentService: PaymentService, private activatedRouter: ActivatedRoute, private router: Router,
               private bookingService: BookingService) { }
@@ -53,15 +54,15 @@ export class PaymentDoneComponent  implements OnInit {
     })
   }
 
-  bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap?: Seatmap) {
+  bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap?: SeatMap) {
     tickets.forEach((ticket) => {
       this.bookingService.bookTicket(ticket).subscribe((response) => {
 
       })
     })
 
-    this.bookingService.updateSeatmap(seatmap).subscribe((response) => {
+    // this.bookingService.updateSeatmap(seatmap).subscribe((response) => {
 
-    })
+    // })
   }
 }

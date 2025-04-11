@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, of, retry, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { Ticket } from '../models/ticket.model';
+import { Ticket } from '../models/ticket.models';
 import { ToastController } from '@ionic/angular';
 import { ToastService } from './toast.service';
 import { Bus } from '../models/bus.models';

@@ -1,5 +1,5 @@
 import { TicketStatus } from "./status.enum";
-
+ 
 export interface Ticket {
     id?: number;
     user_id?: number ;

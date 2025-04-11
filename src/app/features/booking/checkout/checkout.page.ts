@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.models';
-import { Seatmap } from 'src/app/core/models/seatmap.models';
+import { SeatMap } from 'src/app/core/models/seat-map.model';
 import { Terminal } from 'src/app/core/models/terminal.models';
 import { BookingService } from 'src/app/core/services/booking.service';
 
@@ -28,8 +28,8 @@ export class CheckoutPage implements OnInit {
   @Output() nameChange = new EventEmitter<string>();
   @Input() phone!: string;
   @Output() phoneChange = new EventEmitter<string>();
-  @Input() seatmap!: Seatmap;
-  @Output() seatmapChange = new EventEmitter<Seatmap>();
+  @Input() seatmap!: SeatMap;
+  @Output() seatmapChange = new EventEmitter<SeatMap>();
 
   from_terminal!: Terminal;
   to_terminal!: Terminal;

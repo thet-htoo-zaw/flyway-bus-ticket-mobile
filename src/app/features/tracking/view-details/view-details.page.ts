@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.models';
 import { Terminal } from 'src/app/core/models/terminal.models';
-import { Ticket } from 'src/app/core/models/ticket.model';
+import { Ticket } from 'src/app/core/models/ticket.models';
 import { FileDownloadService } from 'src/app/core/services/file-download.service';
 import { ToastService } from 'src/app/core/services/toast.service';
 import { TrackingService } from 'src/app/core/services/tracking.service';

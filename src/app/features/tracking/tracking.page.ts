@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ToastController } from '@ionic/angular';
-import { Ticket } from 'src/app/core/models/ticket.model';
 import { TrackingService } from 'src/app/core/services/tracking.service';
 import { TicketData } from './ticket-data.model';
 import { Router } from '@angular/router';
