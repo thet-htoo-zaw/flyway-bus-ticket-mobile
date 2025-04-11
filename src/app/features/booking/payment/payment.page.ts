@@ -11,6 +11,7 @@ import { User } from 'src/app/core/models/user.models';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { LanguageService } from 'src/app/core/services/language.service';
 import { PaymentService } from 'src/app/core/services/payment.service';
+import { TicketStatus } from 'src/app/core/models/status.enum';
 
 @Component({
   selector: 'app-payment',
@@ -29,7 +30,7 @@ export class PaymentPage implements OnInit {
   paymentToken!: string;
   tickets: Ticket[] = [];
   seatmap!: Seatmap;
-  userId!: number | null;
+  userId?: number;
   name: string = '';
   phone: string = '';
 
@@ -37,7 +38,7 @@ export class PaymentPage implements OnInit {
     private languageService: LanguageService, private router: Router, private authService: AuthService) { }
 
   ngOnInit() {
-    this.userId = this.authService.getCurrentUserId();
+    this.userId = undefined
   }
 
   changeStep(step: number) {
@@ -61,14 +62,13 @@ export class PaymentPage implements OnInit {
       this.selectedSeats.forEach((seat) => {
         this.tickets.push({
           user_id: this.userId,
-          route_id: this.route.id.toString(),
+          route_id: this.route.id,
           bus_id: this.bus.id,
           name: this.name,
           phone: this.phone,
           seat_number: seat,
-          status: 'booked',
+          status: TicketStatus.Booked,
           booking_time: new Date().toISOString(),
-          confirmed_by_staff: false
         });
 
         this.seatmap.available_seats -= 1;

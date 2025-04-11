@@ -13,6 +13,7 @@ export class PaymentService {
   private paymentToken = '';
   private ticketsData: Ticket[] = [];
   private seatmapData?: Seatmap;
+  private invoiceNumber: string = '';
 
   doPayment(amount: number, description: string, paymentMethod: string[], frontendReturnUrl: string, locale: string): Observable<any> {
     return this.http.post<any>(`https://music-app-api-test.vercel.app/api/payment/`, { amount, description, paymentMethod, frontendReturnUrl, locale})
@@ -56,6 +57,18 @@ export class PaymentService {
   }
 
   clearSeatmapData(): void {
-    this.seatmapData;
+    this.seatmapData = undefined;
+  }
+
+  setInvoiceNumber(invoiceNumber: string): void {
+    this.invoiceNumber = invoiceNumber;
+  }
+
+  getInvoiceNumber(): string {
+    return this.invoiceNumber;
+  }
+
+  clearInvoiceNumber(): void {
+    this.invoiceNumber = '';
   }
 }
