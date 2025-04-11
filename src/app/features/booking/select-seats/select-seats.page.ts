@@ -19,7 +19,7 @@ export class SelectSeatsPage implements OnInit {
   routeId: number = 0;
 
   //TODO: FIX THE BINDINGS INTO 2 WAY AND 1 WAY ACCORDINGLY WITH PAYMENT PAGE AND OTHER PAGES
-  seatmap!: Seatmap;
+
   seats: Seat[] = [];
   leftSeatRows: Seat[][] = [];
   rightSeats: Seat[] = [];
@@ -33,6 +33,8 @@ export class SelectSeatsPage implements OnInit {
   @Output() routeChange = new EventEmitter<Route>();
   @Input() bus!: Bus;
   @Output() busChange = new EventEmitter<Bus>();
+  @Input() seatmap!: Seatmap;
+  @Output() seatmapChange = new EventEmitter<Seatmap>();
 
   ngOnInit() {
     this.router.queryParams.subscribe(params => {
@@ -51,7 +53,7 @@ export class SelectSeatsPage implements OnInit {
         this.bus = bus;
         this.bookingService.getSeatmapByRouteId(this.routeId).subscribe((seatmap: Seatmap[]) => {
           this.seatmap = seatmap[0];
-          
+          this.seatmapChange.emit(this.seatmap);
           this.fillSeats();
 
           //TODO: this is just quick easy impl for demo, fix this asap

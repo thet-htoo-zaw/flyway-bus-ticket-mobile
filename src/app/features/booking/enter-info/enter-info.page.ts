@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { Seat } from 'src/app/core/models/seat.models';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Seatmap } from 'src/app/core/models/seatmap.models';
 
 @Component({
   selector: 'app-enter-info',
@@ -23,6 +24,8 @@ export class EnterInfoPage implements OnInit {
   @Output() nameChange = new EventEmitter<string>();
   @Input() phone: string = '';
   @Output() phoneChange = new EventEmitter<string>();
+  @Input() seatmap!: Seatmap;
+  @Output() seatmapChange = new EventEmitter<Seatmap>();
 
   form!: FormGroup;
 

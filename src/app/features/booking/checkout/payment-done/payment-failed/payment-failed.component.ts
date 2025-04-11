@@ -15,7 +15,7 @@ export class PaymentFailedComponent  implements OnInit {
 
   ngOnInit() {
     setTimeout(() => {
-      this.router.navigate(['/tabs/booking']); // or any fallback page
+      this.router.navigate(['/tabs/booking/book-ticket']); // or any fallback page
     }, 3000);
   }
 

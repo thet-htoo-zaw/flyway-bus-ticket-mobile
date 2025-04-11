@@ -53,46 +53,48 @@ export class PaymentPage implements OnInit {
         location: 'no'
       });
       
-      // this.selectedSeats.forEach((seat) => {
-      //   this.tickets.push({
-      //     user_id: this.userId,
-      //     route_id: this.route.id.toString(),
-      //     bus_id: this.bus.id,
-      //     name: this.name,
-      //     phone: this.phone,
-      //     seat_number: seat,
-      //     status: 'booked',
-      //     booking_time: new Date().toISOString(),
-      //     confirmed_by_staff: false
-      //   });
 
-      //   this.seatmap.available_seats -= 1;
-      //   this.seatmap.seats_taken.push(seat);
-      // })
+      console.log(this.selectedSeats);
+      console.log(this.userId)
+      console.log(this.seatmap);
+
+      this.selectedSeats.forEach((seat) => {
+        this.tickets.push({
+          user_id: this.userId,
+          route_id: this.route.id.toString(),
+          bus_id: this.bus.id,
+          name: this.name,
+          phone: this.phone,
+          seat_number: seat,
+          status: 'booked',
+          booking_time: new Date().toISOString(),
+          confirmed_by_staff: false
+        });
+
+        this.seatmap.available_seats -= 1;
+        this.seatmap.seats_taken.push(seat);
+      })
 
       browser.on('loadstart').subscribe((event) => {
         if (event.url.includes('https://www.youtube.com/')) {
           browser.close();
-          
-          this.router.navigate(['/tabs/booking/book-ticket/payment-done'], {
-            state: { paymentToken: this.paymentToken,
-                     ticket: this.tickets,
-                     seatmap: this.seatmap
-             }
-          });
+          this.paymentService.setPaymentToken(this.paymentToken);
+          this.paymentService.setTicketsData(this.tickets);
+          this.paymentService.setSeatmapData(this.seatmap);
+
+          this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
         }
       });
 
       browser.on('exit').subscribe(() => {
-        this.router.navigate(['/tabs/booking/book-ticket/payment-done'], {
-          state: { paymentToken: this.paymentToken,
-                   ticket: this.tickets,
-                   seatmap: this.seatmap
-           }
-        });
-      });
+        
+        this.paymentService.setPaymentToken(this.paymentToken);
+        this.paymentService.setTicketsData(this.tickets);
+        this.paymentService.setSeatmapData(this.seatmap);
 
-      
+        this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
+
+      });
     });
   }
 }

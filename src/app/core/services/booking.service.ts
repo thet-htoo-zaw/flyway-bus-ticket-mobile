@@ -38,7 +38,7 @@ export class BookingService {
     return this.http.post<Ticket>(`${this.baseApiUrl}tickets`, ticket)
   }
 
-  updateSeatmap(seatmap: Seatmap): Observable<Seatmap> {
-    return this.http.put<Seatmap>(`${this.baseApiUrl}seat_maps/${seatmap.id}`, seatmap)
+  updateSeatmap(seatmap?: Seatmap): Observable<Seatmap> {
+    return this.http.put<Seatmap>(`${this.baseApiUrl}seat_map/${seatmap?.id}`, seatmap)
   }
 }
