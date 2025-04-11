@@ -3,6 +3,7 @@ import { AuthService } from 'src/app/core/services/auth.service';
 import { Seat } from 'src/app/core/models/seat.models';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Seatmap } from 'src/app/core/models/seatmap.models';
+import { User } from 'src/app/core/models/user.models'; 
 
 @Component({
   selector: 'app-enter-info',
@@ -19,7 +20,7 @@ export class EnterInfoPage implements OnInit {
   @Output() totalAmountChange = new EventEmitter<number>();
   @Input() selectedPaymentMethod: string[] = [];
   @Output() selectedPaymentMethodChange = new EventEmitter<string[]>();
-  currentUser!: any;
+  currentUser!: User;
   @Input() name: string = '';
   @Output() nameChange = new EventEmitter<string>();
   @Input() phone: string = '';

@@ -38,7 +38,7 @@ export class PaymentPage implements OnInit {
     private languageService: LanguageService, private router: Router, private authService: AuthService) { }
 
   ngOnInit() {
-    this.userId = undefined
+    this.userId = this.authService.getCurrentUser()?.id;
   }
 
   changeStep(step: number) {
