@@ -3,12 +3,11 @@ import { Injectable } from '@angular/core';
 import { catchError, Observable, of, retry, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { Ticket } from '../models/ticket.model';
-
-import { Route } from '../models/route.model';
-import { Terminal } from '../models/terminal.model';
 import { ToastController } from '@ionic/angular';
 import { ToastService } from './toast.service';
 import { Bus } from '../models/bus.models';
+import { Route } from '../models/route.models';
+import { Terminal } from '../models/terminal.models';
 
 @Injectable({
   providedIn: 'root'

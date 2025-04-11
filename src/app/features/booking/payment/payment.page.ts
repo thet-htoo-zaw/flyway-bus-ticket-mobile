@@ -4,9 +4,9 @@ import { Router } from '@angular/router';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.models';
+import { SeatMap } from 'src/app/core/models/seat-map.model';
 import { Seat } from 'src/app/core/models/seat.models';
-import { Seatmap } from 'src/app/core/models/seatmap.models';
-import { Ticket } from 'src/app/core/models/ticket.models';
+import { Ticket } from 'src/app/core/models/ticket.model';
 import { User } from 'src/app/core/models/user.models';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { LanguageService } from 'src/app/core/services/language.service';
@@ -28,7 +28,7 @@ export class PaymentPage implements OnInit {
   route!: Route;
   paymentToken!: string;
   tickets: Ticket[] = [];
-  seatmap!: Seatmap;
+  seatmap!: SeatMap;
   userId: number | undefined = 0;
   name: string = '';
   phone: string = '';
@@ -53,6 +53,11 @@ export class PaymentPage implements OnInit {
         location: 'no'
       });
       
+
+      console.log(this.selectedSeats);
+      console.log(this.userId)
+      console.log(this.seatmap);
+
       // this.selectedSeats.forEach((seat) => {
       //   this.tickets.push({
       //     user_id: this.userId,
@@ -61,38 +66,35 @@ export class PaymentPage implements OnInit {
       //     name: this.name,
       //     phone: this.phone,
       //     seat_number: seat,
-      //     status: 'booked',
+      //     status: 'booked' ,
       //     booking_time: new Date().toISOString(),
       //     confirmed_by_staff: false
       //   });
 
-      //   this.seatmap.available_seats -= 1;
-      //   this.seatmap.seats_taken.push(seat);
-      // })
+        this.seatmap.available_seats -= 1;
+        this.seatmap.seats_taken.push(seat);
+      })
 
       browser.on('loadstart').subscribe((event) => {
         if (event.url.includes('https://www.youtube.com/')) {
           browser.close();
-          
-          this.router.navigate(['/tabs/booking/book-ticket/payment-done'], {
-            state: { paymentToken: this.paymentToken,
-                     ticket: this.tickets,
-                     seatmap: this.seatmap
-             }
-          });
+          this.paymentService.setPaymentToken(this.paymentToken);
+          this.paymentService.setTicketsData(this.tickets);
+          this.paymentService.setSeatmapData(this.seatmap);
+
+          this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
         }
       });
 
       browser.on('exit').subscribe(() => {
-        this.router.navigate(['/tabs/booking/book-ticket/payment-done'], {
-          state: { paymentToken: this.paymentToken,
-                   ticket: this.tickets,
-                   seatmap: this.seatmap
-           }
-        });
-      });
+        
+        this.paymentService.setPaymentToken(this.paymentToken);
+        this.paymentService.setTicketsData(this.tickets);
+        this.paymentService.setSeatmapData(this.seatmap);
 
-      
+        this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
+
+      });
     });
   }
 }

@@ -3,12 +3,11 @@ import { Injectable } from '@angular/core';
 import { catchError, map, Observable, of, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { Route } from '../models/route.models';
-import { Seatmap } from '../models/seatmap.models';
 import { Bus } from '../models/bus.models';
 import { Terminal } from '../models/terminal.models';
-import { Ticket } from '../models/ticket.models';
 import { Seat } from '../models/seat.models';
 import { SeatMap } from '../models/seat-map.model';
+import { Ticket } from '../models/ticket.model';
 
 @Injectable({
   providedIn: 'root'
@@ -56,12 +55,12 @@ export class BookingService {
   }
   
 
-  getSeatmapByRouteId(routeId: number): Observable<Seatmap[]> {
-    return this.http.get<Seatmap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`)
+  getSeatmapByRouteId(routeId: number): Observable<SeatMap[]> {
+    return this.http.get<SeatMap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`)
   }
 
   getBusById(busId: number): Observable<Bus> {
-    return this.http.get<Bus>(`${this.baseApiUrl}buses/${busId}`)
+    return this.http.get<Bus>(`${this.baseApiUrl}/buses/${busId}`)
   }
 
   getTerminalById(terminalId: number): Observable<Terminal> {
@@ -72,7 +71,7 @@ export class BookingService {
     return this.http.post<Ticket>(`${this.baseApiUrl}/tickets`, ticket)
   }
 
-  updateSeatmap(seatmap: Seatmap): Observable<Seatmap> {
-    return this.http.put<Seatmap>(`${this.baseApiUrl}/seat_maps/${seatmap.id}`, seatmap)
+  updateSeatmap(seatmap: SeatMap): Observable<SeatMap> {
+    return this.http.put<SeatMap>(`${this.baseApiUrl}/seat_maps/${seatmap.id}`, seatmap)
   }
 }

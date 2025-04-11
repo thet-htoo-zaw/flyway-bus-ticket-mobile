@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Route, Router } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
-import { Terminal } from 'src/app/core/models/terminal.model';
+import { Terminal } from 'src/app/core/models/terminal.models';
 import { BookingService } from 'src/app/core/services/booking.service';
 import { TerminalService } from 'src/app/core/services/terminal.service';
 

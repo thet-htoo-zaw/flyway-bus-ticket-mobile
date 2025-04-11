@@ -17,7 +17,7 @@ export class PaymentDoneComponent  implements OnInit {
 
   
   tickets!: Ticket[];
-  seatmap!: Seatmap;
+  seatmap?: Seatmap;
 
   constructor(private paymentService: PaymentService, private activatedRouter: ActivatedRoute, private router: Router,
               private bookingService: BookingService) { }
@@ -26,23 +26,26 @@ export class PaymentDoneComponent  implements OnInit {
   ngOnInit() {
     //TODO: fix these
 
-    this.activatedRouter.queryParams.subscribe(params => {
-      const paymentToken = history.state.paymentToken;
-      // this.tickets = history.state.tickets;
-      // this.seatmap = history.state.seatmap;
+    this.tickets = this.paymentService.getTicketsData();
+    this.seatmap = this.paymentService.getSeatmapData();
+
+    const paymentToken = this.paymentService.getPaymentToken();
+
+    this.paymentService.clearTicketsData();
+    this.paymentService.clearSeatmapData();
+    this.paymentService.clearTicketsData();
 
       if (paymentToken) {
         
         this.checkPaymentStatus(paymentToken);
       }
-    });
   }
 
   checkPaymentStatus(paymentToken: string) {
     this.paymentService.getPaymentStatus(paymentToken).subscribe((response) => {
       console.log("this is status response code", response.respCode);
       if(response.respCode == "0000") {
-        // this.bookTicketandUpdateSeatMap(this.tickets, this.seatmap);
+        this.bookTicketandUpdateSeatMap(this.tickets, this.seatmap);
         this.router.navigate(['/tabs/booking/book-ticket/payment-successful']);
       } else {
         this.router.navigate(['/tabs/booking/book-ticket/payment-failed']);
@@ -50,7 +53,7 @@ export class PaymentDoneComponent  implements OnInit {
     })
   }
 
-  bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap: Seatmap) {
+  bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap?: Seatmap) {
     tickets.forEach((ticket) => {
       this.bookingService.bookTicket(ticket).subscribe((response) => {
 

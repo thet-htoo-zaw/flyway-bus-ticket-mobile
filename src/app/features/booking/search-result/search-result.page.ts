@@ -2,9 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { min } from 'rxjs';
 import { Bus } from 'src/app/core/models/bus.models';
-
-import { Route } from 'src/app/core/models/route.model';
-import { Terminal } from 'src/app/core/models/terminal.model';
+import { Route } from 'src/app/core/models/route.models';
+import { Terminal } from 'src/app/core/models/terminal.models';
 import { BookingService } from 'src/app/core/services/booking.service';
 import { TerminalService } from 'src/app/core/services/terminal.service';
 
@@ -27,9 +26,10 @@ export class SearchResultPage implements OnInit {
   filteredRoutes: Route[] = [];
 
   constructor(private route: ActivatedRoute,
-     private bookingService: BookingService,
+    private bookingService: BookingService,
     private terminalService: TerminalService,
-  private router : Router) { }
+    private router : Router) 
+    { }
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {

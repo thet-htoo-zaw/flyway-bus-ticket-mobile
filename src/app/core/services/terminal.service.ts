@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { Terminal } from '../models/terminal.model';
+import { Terminal } from '../models/terminal.models';
 
 @Injectable({
   providedIn: 'root'
