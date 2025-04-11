@@ -6,6 +6,7 @@ import { switchMap } from 'rxjs/operators';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { User } from 'src/app/core/models/user.models';
 import { UserService } from 'src/app/core/services/user.service';
+import { NavController } from '@ionic/angular';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +24,8 @@ export class LoginPage implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private userService: UserService
+    private userService: UserService,
+    private navCtrl: NavController
   ) { }
 
   ngOnInit(): void {
@@ -105,6 +107,10 @@ export class LoginPage implements OnInit {
         }
       });
     }
+  }
+
+  closeButton(): void{
+    this.navCtrl.back();
   }
   errorFix(){
     if(document.activeElement instanceof HTMLElement){

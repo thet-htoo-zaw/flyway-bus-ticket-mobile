@@ -4,6 +4,6 @@ export interface User {
     name: string;
     phone: string;
     password?: string;
-    gender?: 'male' | 'female';
+    gender?: 'male' | 'female' | undefined;
     nationality?: string;
 }

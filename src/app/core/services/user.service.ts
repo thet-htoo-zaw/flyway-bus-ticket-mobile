@@ -43,14 +43,24 @@ export class UserService {
     );
   }
 
-  updateUser(user: User): Observable<User> {
-    return this.http.put<User>(`${this.API_URL}/users/${user.id}`, user).pipe(
-      catchError((error) => {
-        console.error('Error updating user:', error);
-        throw error;
-      })
-    );
+  // updateUser(user: User): Observable<User> {
+  //   return this.http.put<User>(`${this.API_URL}/users/${user.id}`, user).pipe(
+  //     catchError((error) => {
+  //       console.error('Error updating user:', error);
+  //       throw error;
+  //     })
+  //   );
+  // }
+  updateUser(user: Partial<User> & { id: number }): Observable<User> {
+    return this.http.patch<User>(`${this.API_URL}/users/${user.id}`, user)
+      .pipe(
+        catchError(error => {
+          console.error('Error updating user:', error);
+          throw error;
+        })
+      );
   }
+
 
   deleteUser(id: number): Observable<any> {
     return this.http.delete(`${this.API_URL}/users/${id}`)

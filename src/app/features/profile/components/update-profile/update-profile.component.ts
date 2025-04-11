@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { UserService } from 'src/app/core/services/user.service';
@@ -24,12 +23,10 @@ export class UpdateProfileComponent implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private userService: UserService,
-    private navCtrl: NavController,
     private router: Router
   ) {}
 
   ngOnInit(): void {
-    // Create the form with controls disabled initially.
     this.profileForm = this.fb.group({
       name: [{ value: '', disabled: true }, Validators.required],
       gender: [{ value: 'male', disabled: true }, Validators.required],
@@ -41,8 +38,6 @@ export class UpdateProfileComponent implements OnInit {
   }
 
   loadProfileData(): void {
-    // Use AuthService.getCurrentUser() to retrieve a basic user,
-    // then call UserService.getUserById() to fetch the full record (including the hashed password)
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.id) {
       this.userService.getUserById(currentUser.id).subscribe({
@@ -55,16 +50,6 @@ export class UpdateProfileComponent implements OnInit {
               phone: fullUser.phone,
               email: fullUser.email,
               nationality: fullUser.nationality || ''
-            });
-          } else {
-            // Fallback if not found
-            this.user = currentUser;
-            this.profileForm.patchValue({
-              name: currentUser.name,
-              gender: currentUser.gender || 'male',
-              phone: currentUser.phone,
-              email: currentUser.email,
-              nationality: currentUser.nationality || ''
             });
           }
         },
@@ -83,7 +68,6 @@ export class UpdateProfileComponent implements OnInit {
     }
   }
 
-  // Enable edit mode by enabling all form controls.
   onEdit(): void {
     this.editEnabled = true;
     Object.keys(this.profileForm.controls).forEach(controlName => {
@@ -91,7 +75,6 @@ export class UpdateProfileComponent implements OnInit {
     });
   }
 
-  // Submit the updated profile, preserving the original encrypted password.
   onUpdateProfile(): void {
     if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
@@ -99,20 +82,17 @@ export class UpdateProfileComponent implements OnInit {
       return;
     }
     
-    // Preserve the original password (encrypted) from the full user record.
-    const preservedPassword = this.user?.password || '';
-    
-    const updatedUser: User = {
-      id: this.user?.id || 0,
+    const updatedFields: Partial<User> = {
       name: this.profileForm.value.name,
       gender: this.profileForm.value.gender,
       phone: this.profileForm.value.phone,
       email: this.profileForm.value.email,
       nationality: this.profileForm.value.nationality,
-      password: preservedPassword
     };
 
-    this.userService.updateUser(updatedUser).subscribe({
+    const payload = { id: this.user?.id || 0, ...updatedFields };
+
+    this.userService.updateUser(payload).subscribe({
       next: (user) => {
         this.successMessage = 'Your profile has been updated successfully!';
         this.errorMessage = '';
@@ -120,7 +100,6 @@ export class UpdateProfileComponent implements OnInit {
         Object.keys(this.profileForm.controls).forEach(controlName => {
           this.profileForm.get(controlName)?.disable();
         });
-        // Optionally, refresh the AuthService state:
         this.authService.refreshUser().subscribe();
       },
       error: (err) => {
@@ -130,7 +109,6 @@ export class UpdateProfileComponent implements OnInit {
     });
   }
 
-  // Cancel editing and revert changes by reloading the profile data.
   onClose(): void {
     this.editEnabled = false;
     Object.keys(this.profileForm.controls).forEach(controlName => {

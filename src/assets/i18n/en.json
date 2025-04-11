@@ -18,7 +18,8 @@
         "PHONE_MAX": "Maximum 15 digits allowed.",
         "PASSWORD_REQUIRED": "Password is required.",
         "NO_ACCOUNT": "Don't have an account? Register",
-        "FORGOT_PASSWORD": "Forgot Password?"
+        "FORGOT_PASSWORD": "Forgot Password?",
+        "CLOSE" : "Close"
     },
     "SIGNUP": {
         "STEP1": "1. Info",
