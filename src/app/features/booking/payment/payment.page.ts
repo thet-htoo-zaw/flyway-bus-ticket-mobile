@@ -29,7 +29,7 @@ export class PaymentPage implements OnInit {
   paymentToken!: string;
   tickets: Ticket[] = [];
   seatmap!: Seatmap;
-  userId!: string | null;
+  userId!: number | null;
   name: string = '';
   phone: string = '';
 

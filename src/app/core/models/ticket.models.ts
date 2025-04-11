@@ -1,6 +1,6 @@
 export interface Ticket {
     id?: number,
-    user_id: string | null,
+    user_id: number | null,
     route_id: string,
     name: string,
     phone: string,
