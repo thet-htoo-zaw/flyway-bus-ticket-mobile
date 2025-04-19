@@ -55,7 +55,9 @@
     "swiper": "^11.2.6",
     "tslib": "^2.3.0",
     "uk.co.workingedge.phonegap.plugin.launchnavigator": "^5.0.7",
-    "zone.js": "~0.15.0"
+    "zone.js": "~0.15.0",
+    "cordova-plugin-actionsheet": "^2.3.3",
+    "cordova-plugin-dialogs": "^2.0.2"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.0.0",

@@ -37,7 +37,7 @@ export class SignupPage implements OnInit {
       phone: ['', [Validators.required, Validators.pattern(/^\+?\d{1,15}$/)]],
 
       name: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required]
     });
   }

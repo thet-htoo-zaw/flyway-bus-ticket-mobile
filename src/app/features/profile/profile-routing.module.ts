@@ -20,6 +20,10 @@ const routes: Routes = [
     path: 'change-password',
     component: ChangePasswordComponent,
     canActivate: [AuthGuard]
+  },{
+    path: 'trip-list',
+    component: TripListComponent,
+    canActivate: [AuthGuard]
   }
 ];
 

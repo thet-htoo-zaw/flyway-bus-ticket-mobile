@@ -816,5 +816,42 @@
       "message": "Blah Blah",
       "email": "Hello"
     }
+  ],
+  "notifications":[
+    {
+      "id": 1,
+      "title": "🚌 Special Promo for Riders!",
+      "message": "Get 15% off for trips from Yangon to Mandalay starting today. Limited time offer!",
+      "date": "10 Apr 2025 at 9:00 AM",
+      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 2,
+      "title": "📢 Schedule Update Notice",
+      "message": "The trip from Yangon to Naypyitaw on April 11, 2025 has been rescheduled from 9:00 AM to 10:30 AM.",
+      "date": "09 Apr 2025 at 6:00 PM",
+      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 3,
+      "title": "🎉 Member Points Triple Day!",
+      "message": "Today only, members will earn 3x points for every ride. Points will be credited automatically.",
+      "date": "08 Apr 2025 at 8:00 AM",
+      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 4,
+      "title": "🚐 New VIP Express Buses Arrived!",
+      "message": "Enjoy your journey with our newly upgraded VIP express buses offering enhanced comfort and safety.",
+      "date": "07 Apr 2025 at 3:00 PM",
+      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 5,
+      "title": "❗ Road Block Due to Heavy Rain",
+      "message": "The road between Bago and Taungoo is currently blocked due to flooding. Some trips may be canceled or delayed.",
+      "date": "07 Apr 2025 at 7:00 AM",
+      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+    }
   ]
 }

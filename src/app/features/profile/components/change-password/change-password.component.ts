@@ -13,10 +13,12 @@ import { TranslateService } from '@ngx-translate/core';
   standalone: false
 })
 export class ChangePasswordComponent implements OnInit {
-  passwordForm: FormGroup;
+
+  passwordForm !: FormGroup;
   showOld: boolean = false;
   showNew: boolean = false;
   showConfirm: boolean = false;
+  errorMessage : string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -25,17 +27,38 @@ export class ChangePasswordComponent implements OnInit {
     private router: Router,
     private translate: TranslateService
   ) {
-    this.passwordForm = this.fb.group({
-      oldPassword: ['', Validators.required],
-      newPassword: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', Validators.required]
-    });
+    
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.initPasswordForm();
+  }
 
+  initPasswordForm(){
+    this.passwordForm = this.fb.group({
+      oldPassword: ['', Validators.required],
+      newPassword: ['', [Validators.required, Validators.minLength(8)]],
+      confirmPassword: ['', Validators.required]
+    },{
+      validators : this.passwordMatchValidator
+    }
+  );
+  }
+
+  passwordMatchValidator(form: FormGroup){
+    const newPw = form.get('newPassword')?.value;
+    const confirmPw = form.get('confirmPassword')?.value;
+
+    return newPw && confirmPw && newPw !== confirmPw ? { passwordMismatch : true} : null;
+  }
   async onSubmit() {
+
+    this.errorMessage = '';
+
     if (this.passwordForm.invalid) {
+      this.passwordForm.markAllAsTouched();
+
+      
       const message = await firstValueFrom(this.translate.get('CHANGE_PASSWORD.FILL_REQUIRED'));
       await this.showToast(message);
       return;

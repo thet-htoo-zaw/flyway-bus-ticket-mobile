@@ -36,8 +36,8 @@ export class HeaderComponent  {
     this._router.navigate(['/menu'])
   }
 
-  tripList(){
-    this._router.navigate(['/tabs/tracking/trip-list'])
+  notifications(){
+    this._router.navigate(['/menu/notifications'])
   }
 
 
