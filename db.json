@@ -348,7 +348,7 @@
       "phone": "098765432",
       "bus_id": 4,
       "seat_number": 22,
-      "status": "cancelled",
+      "status": "booked",
       "booking_time": "2025-03-07T03:54:06.049Z",
       "confirmed_by_staff": false,
       "id": 18
@@ -805,9 +805,17 @@
       ],
       "message": "Blah Blah",
       "email": "Hello"
+    },
+    {
+      "id": 6,
+      "issueTypes": [
+        "Inquiry"
+      ],
+      "message": "eryr",
+      "email": "wyw"
     }
   ],
-  "notifications":[
+  "notifications": [
     {
       "id": 1,
       "title": "🚌 Special Promo for Riders!",

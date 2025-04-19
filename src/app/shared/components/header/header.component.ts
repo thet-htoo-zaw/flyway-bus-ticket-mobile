@@ -40,5 +40,4 @@ export class HeaderComponent  {
     this._router.navigate(['/menu/notifications'])
   }
 
-
 }
