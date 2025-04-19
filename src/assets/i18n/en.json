@@ -187,5 +187,10 @@
         "ENTER_INFO_PAGE": {
             "LOGIN_NOTICE": "You can sign in or make an account to make the process smoother and earn points for discounts as well"
         }
+    },
+    "COMING_SOON": {
+        "TITLE": "Coming Soon",
+        "DESCRIPTION" : "This features is currently under development, stay tuned",
+        "BACK_HOME": "Back To Home"
     }
 }

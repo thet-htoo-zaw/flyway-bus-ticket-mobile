@@ -13,7 +13,7 @@ import { ChangePasswordComponent } from './components/change-password/change-pas
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatSelectModule} from '@angular/material/select'
 
-import { TripListComponent } from './components/trip-list/trip-list.component';
+import { ComingSoonComponent } from './components/coming-soon/coming-soon.component';
 
 @NgModule({
   imports: [
@@ -30,7 +30,8 @@ import { TripListComponent } from './components/trip-list/trip-list.component';
   declarations: [
     ProfilePage,
     ChangePasswordComponent,
-    UpdateProfileComponent
+    UpdateProfileComponent,
+    ComingSoonComponent
   ]
 })
 export class ProfilePageModule {}

@@ -5,6 +5,7 @@ import { AuthGuard } from 'src/app/core/guards/auth.guard';
 import { UpdateProfileComponent } from './components/update-profile/update-profile.component';
 import { ChangePasswordComponent } from './components/change-password/change-password.component';
 import { TripListComponent } from './components/trip-list/trip-list.component';
+import { ComingSoonComponent } from './components/coming-soon/coming-soon.component';
 
 const routes: Routes = [
   {
@@ -20,9 +21,15 @@ const routes: Routes = [
     path: 'change-password',
     component: ChangePasswordComponent,
     canActivate: [AuthGuard]
-  },{
+  },
+  {
     path: 'trip-list',
     component: TripListComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'coming-soon',
+    component: ComingSoonComponent,
     canActivate: [AuthGuard]
   }
 ];

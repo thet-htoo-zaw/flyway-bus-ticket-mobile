@@ -42,6 +42,11 @@ export class ProfilePage implements OnInit {
     this.router.navigate(['/tabs/profile/update']);
   }
 
+  goToComingSoon(){
+    this.errorFix();
+    this.router.navigate(['/tabs/profile/coming-soon']);
+  }
+
   errorFix(){
     if(document.activeElement instanceof HTMLElement){
       document.activeElement.blur();

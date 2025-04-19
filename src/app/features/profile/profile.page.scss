@@ -91,27 +91,27 @@ ion-item {
     --color: var(--ion-color-light);
 }
 
-ion-footer {
-    --ion-background-color: var(--ion-color-light);
-}
+// ion-footer {
+//     --ion-background-color: var(--ion-color-light);
+// }
 
-ion-segment {
-    display: flex;
-    justify-content: space-around;
-    padding: 10px 0;
-}
+// ion-segment {
+//     display: flex;
+//     justify-content: space-around;
+//     padding: 10px 0;
+// }
 
-ion-segment-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: var(--ion-color-medium);
-}
+// ion-segment-button {
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     color: var(--ion-color-medium);
+// }
 
-ion-segment-button.checked {
-    color: var(--ion-color-primary);
-}
+// ion-segment-button.checked {
+//     color: var(--ion-color-primary);
+// }
 
-ion-segment-button ion-icon {
-    font-size: 22px;
-}
+// ion-segment-button ion-icon {
+//     font-size: 22px;
+// }
