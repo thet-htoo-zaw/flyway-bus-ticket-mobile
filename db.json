@@ -56,8 +56,8 @@
       "id": 1,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-03-04T08:00:00Z",
-      "arrival_time": "2025-03-04T12:00:00Z",
+      "departure_time": "2025-04-23T08:00:00Z",
+      "arrival_time": "2025-04-23T12:00:00Z",
       "ticket_price": 40000,
       "bus_id": 1
     },
@@ -65,8 +65,8 @@
       "id": 2,
       "from_terminal_id": 2,
       "to_terminal_id": 3,
-      "departure_time": "2025-03-06T08:00:00Z",
-      "arrival_time": "2025-03-07T12:00:00Z",
+      "departure_time": "2025-04-23T08:00:00Z",
+      "arrival_time": "2025-04-23T12:00:00Z",
       "ticket_price": 50000,
       "bus_id": 1
     },
@@ -155,8 +155,8 @@
       "id": 12,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-04-10T04:01",
-      "arrival_time": "2025-04-10T17:14",
+      "departure_time": "2025-04-23T04:01",
+      "arrival_time": "2025-04-23T17:14",
       "ticket_price": 40000,
       "bus_id": 3
     },
@@ -191,8 +191,8 @@
       "id": 16,
       "from_terminal_id": 1,
       "to_terminal_id": 15,
-      "departure_time": "2025-04-11T02:30:00.000Z",
-      "arrival_time": "2025-04-11T18:46",
+      "departure_time": "2025-04-23T02:30:00.000Z",
+      "arrival_time": "2025-04-23T18:46",
       "ticket_price": 40000,
       "bus_id": 4
     },
@@ -213,6 +213,24 @@
       "arrival_time": "2025-04-10T21:13",
       "ticket_price": 50000,
       "bus_id": 6
+    },
+    {
+      "id": 19,
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-04-23T01:00:00.000Z",
+      "arrival_time": "2025-04-23T20:43",
+      "ticket_price": 40000,
+      "bus_id": 6
+    },
+    {
+      "id": 20,
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-04-23T00:30:00.000Z",
+      "arrival_time": "2025-04-23T20:13",
+      "ticket_price": 40000,
+      "bus_id": 2
     }
   ],
   "tickets": [
@@ -1900,6 +1918,20 @@
       "route_id": 18,
       "seats_taken": [],
       "available_seats": 300
+    },
+    {
+      "id": 18,
+      "bus_id": 6,
+      "route_id": 19,
+      "seats_taken": [],
+      "available_seats": 300
+    },
+    {
+      "id": 19,
+      "bus_id": 2,
+      "route_id": 20,
+      "seats_taken": [],
+      "available_seats": 36
     }
   ],
   "terminals": [
