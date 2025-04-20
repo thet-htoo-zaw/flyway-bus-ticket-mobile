@@ -21,9 +21,11 @@ export class ProfilePage implements OnInit {
     private toastController: ToastController
   ) { 
     this.user$ = this.authService.user$;
+    
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+  }
   
   logout() {
     this.authService.logout();

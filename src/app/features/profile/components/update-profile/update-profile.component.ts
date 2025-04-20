@@ -24,7 +24,11 @@ export class UpdateProfileComponent implements OnInit {
     private authService: AuthService,
     private userService: UserService,
     private router: Router
-  ) {}
+  ) {
+    console.log("This is Reactive user:",this.authService.user$);
+    console.log("This is Get Current User : ",this.authService.getCurrentUser()?.name);
+    console.log("This is refresh User : ", this.authService.refreshUser());
+  }
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({

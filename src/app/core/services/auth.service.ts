@@ -68,7 +68,7 @@ export class AuthService {
   //   }
   //   const updatedUser: User = { ...currentUser, password: newPassword };
   //   return this.userService.updateUser(updatedUser).pipe(
-  //     tap((user: User) => {
+//     tap((user: User) => {
   //       this.userSubject.next(user);
   //     }),
   //     switchMap(() => of({ success: true }))
@@ -81,14 +81,12 @@ export class AuthService {
       return of(null);
     }
 
-    // Call your backend to change the password
     return this.http.post(`${this.API_URL}/change-password`, {
       email: currentUser.email,
       currentPassword: currentPassword,
       newPassword: newPassword
     }).pipe(
       tap(() => {
-        // After changing the password, refresh the user data
         this.refreshUser().subscribe();
       }),
       catchError((error) => {
@@ -158,7 +156,7 @@ export class AuthService {
     return decoded.exp * 1000 < Date.now();
   }
 
-  public getCurrentUser(): User | null {
+  public getCurrentUser(): User | null {  
     return this.userSubject.value;
   }
 
