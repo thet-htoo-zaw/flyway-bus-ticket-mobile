@@ -104,7 +104,9 @@ export class SearchResultPage implements OnInit {
         );
   
         Promise.all(checkObservables).then(() => {
-          this.loading = false;
+          setTimeout(() => {
+            this.loading = false;
+          }, 1000);
         });
       },
       (error) => {

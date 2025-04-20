@@ -10,7 +10,9 @@
         "TRY_DIFFERENT" : "Try different route or dates",
         "SEARCH_AGAIN" : "Search again",
         "ORIGIN_REQUIRED" : "Origin is required",
-        "DESTINATION_REQUIRED" : "Destination is required"
+        "DESTINATION_REQUIRED" : "Destination is required",
+        "LOADING" : "Loading...",
+        "FETCHING_ROUTES" : "Fetching routes..."
     },
     "TERMINALS": {
         "Yangon": "Yangon",
