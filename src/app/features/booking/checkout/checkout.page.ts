@@ -38,12 +38,10 @@ export class CheckoutPage implements OnInit {
     console.log(this.name, this.phone)
     this.bookingService.getTerminalById(this.route.from_terminal_id).subscribe((terminal) => {
       this.from_terminal = terminal;
-      console.log(this.from_terminal);
     })
 
     this.bookingService.getTerminalById(this.route.to_terminal_id).subscribe((terminal) => {
       this.to_terminal = terminal;
-      console.log(this.to_terminal);
     })
   }
 

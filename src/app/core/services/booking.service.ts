@@ -7,7 +7,6 @@ import { Seatmap } from '../models/seatmap.models';
 import { Bus } from '../models/bus.models';
 import { Terminal } from '../models/terminal.models';
 import { Ticket } from '../models/ticket.models';
-import { Seat } from '../models/seat.models';
 
 @Injectable({
   providedIn: 'root'
@@ -32,6 +31,10 @@ export class BookingService {
 
   getTerminalById(terminalId: number): Observable<Terminal> {
     return this.http.get<Terminal>(`${this.baseApiUrl}terminals/${terminalId}`)
+  }
+
+  getTicketById(ticketId:number) {
+    return this.http.get<Ticket>(`${this.baseApiUrl}tickets/${ticketId}`);
   }
 
   bookTicket(ticket: Ticket): Observable<Ticket> {

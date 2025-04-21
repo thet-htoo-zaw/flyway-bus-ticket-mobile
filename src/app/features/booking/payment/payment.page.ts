@@ -39,6 +39,8 @@ export class PaymentPage implements OnInit {
 
   ngOnInit() {
     this.userId = this.authService.getCurrentUser()?.id;
+    this.name = this.authService.getCurrentUser().name;
+    this.phone = this.authService.getCurrentUser().phone;
   }
 
   changeStep(step: number) {
@@ -46,18 +48,9 @@ export class PaymentPage implements OnInit {
   }
 
   doPayment() {
-    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://www.youtube.com/", this.languageService.getLanguage()).subscribe((response) => {
+    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://payment-success.flyway.com/", this.languageService.getLanguage()).subscribe((response) => {
       this.paymentToken = response.paymentToken;
-      const browser = this.iab.create(response.webPaymentUrl, '_blank', {
-        hideurlbar: 'yes',
-        toolbar: 'no',
-        location: 'no'
-      });
       
-
-      console.log(this.selectedSeats);
-      console.log(this.userId)
-      console.log(this.seatmap);
 
       this.selectedSeats.forEach((seat) => {
         this.tickets.push({
@@ -75,14 +68,22 @@ export class PaymentPage implements OnInit {
         this.seatmap.seats_taken.push(seat);
       })
 
-      browser.on('loadstart').subscribe((event) => {
-        if (event.url.includes('https://www.youtube.com/')) {
-          browser.close();
-          this.paymentService.setPaymentToken(this.paymentToken);
-          this.paymentService.setTicketsData(this.tickets);
-          this.paymentService.setSeatmapData(this.seatmap);
 
-          this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
+      const browser = this.iab.create(response.webPaymentUrl, '_blank', {
+        hideurlbar: 'yes',
+        toolbar: 'no',
+        location: 'no',
+        zoom: 'no'
+      });
+
+      browser.on('loadstart').subscribe((event) => {
+        if (event.url.includes('payment-success')) {
+          browser.close();
+          // this.paymentService.setPaymentToken(this.paymentToken);
+          // this.paymentService.setTicketsData(this.tickets);
+          // this.paymentService.setSeatmapData(this.seatmap);
+          // console.log("being rerouted from loadstart event");
+          // this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
         }
       });
 
@@ -91,7 +92,8 @@ export class PaymentPage implements OnInit {
         this.paymentService.setPaymentToken(this.paymentToken);
         this.paymentService.setTicketsData(this.tickets);
         this.paymentService.setSeatmapData(this.seatmap);
-
+        this.paymentService.setTotalAmount(this.totalAmount);
+        console.log("being rerouted from exit event");
         this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
 
       });

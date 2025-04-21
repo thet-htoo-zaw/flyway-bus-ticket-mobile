@@ -1,0 +1,135 @@
+<div id="receipt" class="receipt-page">
+
+  <div class="summary-container">
+    <div class="header">
+      <h1 class="title">FlyWay</h1>
+      <h2 class="subtitle">Ticket Receipt</h2>
+    </div>
+    <div class="route-name">
+      <div class="route-name-and-time">
+        <span class="name">{{ from_terminal?.name}}</span>
+        <span class="time">{{route?.departure_time | date:'shortTime'}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+      <div class="route-name-and-time">
+        <span class="name">{{to_terminal?.name}}</span>
+        <span class="time">{{route?.arrival_time | date:'shortTime'}}</span>
+      </div>
+    </div>
+
+    <ion-grid>
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Bus Name</ion-col>
+        <ion-col size="6" class="value">{{ bus?.name }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Bus Model</ion-col>
+        <ion-col size="6" class="value">{{ bus?.model }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Departure Date</ion-col>
+        <ion-col size="6" class="value">{{ route?.departure_time | date:'mediumDate' }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Chosen Seats:</ion-col>
+        <ion-col size="6" class="value">
+          <ng-container *ngFor="let ticket of tickets; let isLast = last">
+            {{ ticket?.seat_number }}<span *ngIf="!isLast">, </span>
+          </ng-container>
+        </ion-col>
+      </ion-row>
+
+
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Total Cost:</ion-col>
+        <ion-col size="6" class="value">{{ totalAmount | currency: 'MMK ' }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Invoice Number:</ion-col>
+        <ion-col size="6" class="value">{{ invoiceNumber }}</ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+
+  <div id="attention" class="attention-msg">
+    Please save the ticket receipt. You will need it when checking in.
+  </div>
+
+  <div id="buttons" class="button-group">
+    <ion-button expand="block" color="light" (click)="saveReceipt()">Save Receipt</ion-button>
+    <ion-button expand="block" color="secondary" (click)="routeToBooking()">Done</ion-button>
+  </div>
+
+</div>
+
+
+<!-- view of image capture -->
+
+<div id="receipt-capture" class="receipt-page">
+
+  
+
+  <div class="summary-container">
+    <div class="header">
+      <h1 class="title">FlyWay</h1>
+      <h2 class="subtitle">Ticket Receipt</h2>
+    </div>
+    <div class="route-name">
+      <div class="route-name-and-time">
+        <span class="name">{{ from_terminal?.name}}</span>
+        <span class="time">{{route?.departure_time | date:'shortTime'}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+      <div class="route-name-and-time">
+        <span class="name">{{to_terminal?.name}}</span>
+        <span class="time">{{route?.arrival_time | date:'shortTime'}}</span>
+      </div>
+    </div>
+
+    <ion-grid>
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Bus Name</ion-col>
+        <ion-col size="6" class="value">{{ bus?.name }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Bus Model</ion-col>
+        <ion-col size="6" class="value">{{ bus?.model }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Departure Date</ion-col>
+        <ion-col size="6" class="value">{{ route?.departure_time | date:'mediumDate' }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Chosen Seats:</ion-col>
+        <ion-col size="6" class="value">
+          <ng-container *ngFor="let ticket of tickets; let isLast = last">
+            {{ ticket?.seat_number }}<span *ngIf="!isLast">, </span>
+          </ng-container>
+        </ion-col>
+      </ion-row>
+
+
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Total Cost:</ion-col>
+        <ion-col size="6" class="value">{{ totalAmount | currency: 'MMK ' }}</ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Invoice Number:</ion-col>
+        <ion-col size="6" class="value">{{ invoiceNumber }}</ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+
+</div>
