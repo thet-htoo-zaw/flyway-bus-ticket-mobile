@@ -66,7 +66,7 @@ export class SelectSeatsPage implements OnInit {
   }
 
   fillSeats() {
-  
+    this.seats = [];
     for (let i = 1; i <= this.bus.totalSeats; i++) {
       const isTaken = this.seatmap.seats_taken.includes(i);
       this.seats.push({ seatNumber: i, isAvailable: !isTaken });
@@ -101,6 +101,16 @@ export class SelectSeatsPage implements OnInit {
     }
     this.selectedSeatsChange.emit([...this.selectedSeats]); 
     this.totalAmountChange.emit(this.totalAmount);
+  }
+
+  async refreshSeats(event: any) {
+    try {
+      this.loadData();
+    } catch (error) {
+      
+    } finally {
+      event.target.complete();
+    }
   }
   
 }

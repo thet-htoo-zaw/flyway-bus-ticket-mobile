@@ -1,3 +1,10 @@
+<div class="seats-wrapper">
+    <div class="seat" *ngFor="let seat of selectedSeats">
+        <img src="../../../../assets/images/bus-seat.svg" />
+        <span>{{ seat }}</span>
+    </div>
+</div>
+
 <div class="notice" *ngIf="!currentUser">
     <span>{{'PAYMENT_PAGE.ENTER_INFO_PAGE.LOGIN_NOTICE' | translate}}</span>
 </div>
@@ -5,10 +12,12 @@
 <form [formGroup]="form" class="info-form">
     <ion-item>
         <ion-label position="floating">Name</ion-label>
-        <ion-input type="text" formControlName="name" [(ngModel)]="name" (ngModelChange)="onNameChange($event)"></ion-input>
+        <ion-input type="text" formControlName="name" [(ngModel)]="name"
+            (ngModelChange)="onNameChange($event)"></ion-input>
     </ion-item>
     <ion-item>
         <ion-label position="floating">Phone</ion-label>
-        <ion-input type="tel" formControlName="phone" [(ngModel)]="phone" (ngModelChange)="onPhoneChange($event)"></ion-input>
+        <ion-input type="tel" formControlName="phone" [(ngModel)]="phone"
+            (ngModelChange)="onPhoneChange($event)"></ion-input>
     </ion-item>
 </form>

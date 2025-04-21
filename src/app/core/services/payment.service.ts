@@ -29,7 +29,7 @@ export class PaymentService {
   }
 
   saveInvoice(ticketId: (number | undefined)[], invoiceNumber: string): Observable<any> {
-    return this.http.post<any>(`${this.baseApiUrl}invoice`, { ticketId, invoiceNumber });
+    return this.http.post<any>(`${this.baseApiUrl}/invoice`, { ticketId, invoiceNumber });
   }
 
   setPaymentToken(paymentToken: string): void {

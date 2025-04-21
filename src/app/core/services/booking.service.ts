@@ -18,30 +18,30 @@ export class BookingService {
   constructor(private http: HttpClient) { }
 
   getRoutebyId(routeId: number): Observable<Route> {
-    return this.http.get<Route>(`${this.baseApiUrl}routes/${routeId}`);
+    return this.http.get<Route>(`${this.baseApiUrl}/routes/${routeId}`);
   }
 
   getSeatmapByRouteId(routeId: number): Observable<Seatmap[]> {
-    return this.http.get<Seatmap[]>(`${this.baseApiUrl}seat_map?route_id=${routeId}`)
+    return this.http.get<Seatmap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`)
   }
 
   getBusById(busId: number): Observable<Bus> {
-    return this.http.get<Bus>(`${this.baseApiUrl}buses/${busId}`)
+    return this.http.get<Bus>(`${this.baseApiUrl}/buses/${busId}`)
   }
 
   getTerminalById(terminalId: number): Observable<Terminal> {
-    return this.http.get<Terminal>(`${this.baseApiUrl}terminals/${terminalId}`)
+    return this.http.get<Terminal>(`${this.baseApiUrl}/terminals/${terminalId}`)
   }
 
   getTicketById(ticketId:number) {
-    return this.http.get<Ticket>(`${this.baseApiUrl}tickets/${ticketId}`);
+    return this.http.get<Ticket>(`${this.baseApiUrl}/tickets/${ticketId}`);
   }
 
   bookTicket(ticket: Ticket): Observable<Ticket> {
-    return this.http.post<Ticket>(`${this.baseApiUrl}tickets`, ticket)
+    return this.http.post<Ticket>(`${this.baseApiUrl}/tickets`, ticket)
   }
 
   updateSeatmap(seatmap?: Seatmap): Observable<Seatmap> {
-    return this.http.put<Seatmap>(`${this.baseApiUrl}seat_map/${seatmap?.id}`, seatmap)
+    return this.http.put<Seatmap>(`${this.baseApiUrl}/seat_map/${seatmap?.id}`, seatmap)
   }
 }
