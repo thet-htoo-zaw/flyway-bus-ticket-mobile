@@ -1,0 +1,28 @@
+h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+p {
+    font-size: 14px;
+    color: #444;
+}
+
+ion-card-header {
+    ion-card-title {
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+ion-card {
+    ion-list {
+        margin: 10px;
+        ion-item {
+            --background: var(--ion-color-light);
+            margin: 10px;
+            border-radius: 10px;
+            width: 100%;
+        }
+    }
+}

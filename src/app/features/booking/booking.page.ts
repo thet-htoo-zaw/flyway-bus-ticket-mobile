@@ -18,9 +18,6 @@ export class BookingPage implements OnInit {
 
 
   cities : Terminal[] = [];
-  
- 
-
   component = "BookingPage";
 
   seats = 1;

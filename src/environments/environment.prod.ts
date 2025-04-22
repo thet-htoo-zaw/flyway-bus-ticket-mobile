@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  // apiUrl: 'http://10.243.0.148:3000',
+  apiUrl: 'http://172.20.10.3:3000',
 };

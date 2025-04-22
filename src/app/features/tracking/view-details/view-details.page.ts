@@ -19,7 +19,7 @@ import { PopoverComponent } from 'src/app/shared/components/popover/popover.comp
 })
 export class ViewDetailsPage implements OnInit {
 
-  @ViewChild('savePhoto', { static: false }) saveElement!: ElementRef;
+  @ViewChild('saveImage', { static: false }) saveElement!: ElementRef;
 
   ticket: Ticket | null = null;
   bus: Bus | null = null;

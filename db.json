@@ -52,8 +52,8 @@
       "id": 1,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-04-11T08:00:00Z",
-      "arrival_time": "2025-04-11T12:00:00Z",
+      "departure_time": "2025-04-20T08:00:00Z",
+      "arrival_time": "2025-04-21T12:00:00Z",
       "ticket_price": 40000,
       "bus_id": 1
     },
@@ -146,6 +146,24 @@
       "arrival_time": "2025-03-09T11:13",
       "ticket_price": 40000,
       "bus_id": 2
+    },
+    {
+      "id": 12,
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-04-20T08:00:00Z",
+      "arrival_time": "2025-04-21T12:00:00Z",
+      "ticket_price": 40000,
+      "bus_id": 1
+    },
+    {
+      "id": 13,
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-04-22T08:00:00Z",
+      "arrival_time": "2025-04-23T12:00:00Z",
+      "ticket_price": 40000,
+      "bus_id": 4
     }
   ],
   "tickets": [
@@ -572,6 +590,13 @@
       "route_id": 11,
       "seats_taken": [],
       "available_seats": 36
+    },
+    {
+      "id": 10,
+      "bus_id": 4,
+      "route_id": 13,
+      "seats_taken": [],
+      "available_seats": 36
     }
   ],
   "terminals": [
@@ -823,6 +848,14 @@
       ],
       "message": "eryr",
       "email": "wyw"
+    },
+    {
+      "id": 7,
+      "issueTypes": [
+        "Bug report"
+      ],
+      "message": "Nice",
+      "email": "ytyb"
     }
   ],
   "notifications": [
