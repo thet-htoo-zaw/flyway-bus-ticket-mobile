@@ -19,7 +19,7 @@
         "PASSWORD_REQUIRED": "Password is required.",
         "NO_ACCOUNT": "Don't have an account? Register",
         "FORGOT_PASSWORD": "Forgot Password?",
-        "CLOSE" : "Close"
+        "CLOSE": "Close"
     },
     "SIGNUP": {
         "STEP1": "1. Info",
@@ -151,14 +151,13 @@
         "DEPARTURE_DATE": "Departure Date",
         "SEAT_COUNT": "Seat",
         "SEARCH": "Search",
-        "NO_BUS_FOUND" : "Sorry, no results found",
-        "TRY_DIFFERENT" : "Try different route or dates",
-        "SEARCH_AGAIN" : "Search again",
-        "ORIGIN_REQUIRED" : "Origin is required",
-        "DESTINATION_REQUIRED" : "Destination is required",
-        "LOADING" : "Loading...",
-        "FETCHING_ROUTES" : "Fetching routes..."
-        
+        "NO_BUS_FOUND": "Sorry, no results found",
+        "TRY_DIFFERENT": "Try different route or dates",
+        "SEARCH_AGAIN": "Search again",
+        "ORIGIN_REQUIRED": "Origin is required",
+        "DESTINATION_REQUIRED": "Destination is required",
+        "LOADING": "Loading...",
+        "FETCHING_ROUTES": "Fetching routes..."
     },
     "TERMINALS": {
         "Yangon": "Yangon",
@@ -181,7 +180,7 @@
         "Thanlyin": "Thanlyin",
         "Kalaw": "Kalaw",
         "Loikaw": "Loikaw",
-        "Unknown" : "Unkown"
+        "Unknown": "Unkown"
     },
     "PAYMENT_PAGE": {
         "SELECT_SEAT": "Select Seat",
@@ -189,12 +188,38 @@
         "CHECKOUT": "Checkout",
         "SELECT_SEAT_PAGE": {},
         "ENTER_INFO_PAGE": {
-            "LOGIN_NOTICE": "You can sign in or make an account to make the process smoother and earn points for discounts as well"
-        }
+            "LOGIN_NOTICE": "You can sign in or make an account to make the process smoother"
+        },
+        "PHONE" : "Phone",
+        
+        "NAME" : "Name",
+        "BUS_NAME" : "Bus Name",
+        "BUS_MODEL" : "Bus Model",
+        "DEPARTURE_DATE": "Departure Date",
+        "CHOOSEN_SEATS": "Chosen Seats",
+        "TOTAL_COST": "Total Cost",
+        "BOOKING_REFERENCE" :"Booking Reference",
+        "SELECT_PAYMENT_METHOD": "Select Payment Method",
+        "SAVE_RECEIPT_MSG": "Please save the ticket receipt. You will need it when checking in.",
+        "SAVE_RECEIPT" : "Save receipt",
+        "DONE" : "Done",
+        "SEAT": {
+            "TAKEN": "Taken",
+            "AVAILABLE": "Available",
+            "SELECTED": "Selected"
+           
+        },
+        "FAILED": "Payment Failed",
+        "SUCCESS": "Payment Successful",
+        "REDIRECTING": "Redirecting you shortly...",
+        "CONFIRMING": "Confirming Payment...",
+        "VERIFYING": "Please wait while we verify your payment.",
+        "TICKET_RECEIPT": "Ticket Receipt",
+        "INVOICE_NO": "Invoice No"
     },
     "COMING_SOON": {
         "TITLE": "Coming Soon",
-        "DESCRIPTION" : "This features is currently under development, stay tuned",
+        "DESCRIPTION": "This features is currently under development, stay tuned",
         "BACK_HOME": "Back To Home"
     }
 }

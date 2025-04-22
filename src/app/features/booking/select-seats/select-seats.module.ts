@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { SelectSeatsPageRoutingModule } from './select-seats-routing.module';
 
 import { SelectSeatsPage } from './select-seats.page';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    SelectSeatsPageRoutingModule
+    SelectSeatsPageRoutingModule,
+    SharedModule
   ],
   declarations: [SelectSeatsPage],
   exports: [SelectSeatsPage]
