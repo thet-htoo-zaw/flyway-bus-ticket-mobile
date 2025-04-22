@@ -177,7 +177,8 @@
         "Kyaiktiyo": "ကျိုက်ထီးရိုး",
         "Thanlyin": "သန်လျင်",
         "Kalaw": "ကလော",
-        "Loikaw": "လွိုင်ကော်"
+        "Loikaw": "လွိုင်ကော်",
+        "Unknown" : "မသိသောနေရာ"
     },
     "PAYMENT_PAGE": {
         "SELECT_SEAT": "ထိုင်ခုံရွေးပါ",

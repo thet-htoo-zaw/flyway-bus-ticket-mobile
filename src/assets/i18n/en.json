@@ -158,6 +158,7 @@
         "DESTINATION_REQUIRED" : "Destination is required",
         "LOADING" : "Loading...",
         "FETCHING_ROUTES" : "Fetching routes..."
+        
     },
     "TERMINALS": {
         "Yangon": "Yangon",
@@ -179,7 +180,8 @@
         "Kyaiktiyo": "Kyaiktiyo",
         "Thanlyin": "Thanlyin",
         "Kalaw": "Kalaw",
-        "Loikaw": "Loikaw"
+        "Loikaw": "Loikaw",
+        "Unknown" : "Unkown"
     },
     "PAYMENT_PAGE": {
         "SELECT_SEAT": "Select Seat",

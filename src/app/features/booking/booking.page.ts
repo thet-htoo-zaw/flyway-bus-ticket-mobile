@@ -49,13 +49,17 @@ export class BookingPage implements OnInit {
 
   ngOnInit() {
     this.initForm();
+    
+    
+  }
+
+  fetchRoutes() {
     this.terminalService.getAllTerminals().subscribe((data) => {
       this.cities = data;
       
     }, (error) => {
       console.error("Error fetching cities", error); 
     });
-    
   }
 
   initForm() {
@@ -133,6 +137,17 @@ export class BookingPage implements OnInit {
   //   }
   // }
 
+
+  reverseRoute() {
+    const origin = this.journeyForm.get('origin')?.value;
+    const destination = this.journeyForm.get('destination')?.value;
+  
+    this.journeyForm.patchValue({
+      origin: destination,
+      destination: origin
+    });
+  }
+  
 
   increaseSeat() {
     let currentValue = this.journeyForm.get('seatNumber')?.value || 1;
