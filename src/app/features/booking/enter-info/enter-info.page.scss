@@ -1,57 +1,130 @@
 form {
-    background: #fff;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    margin: 0 auto;
-    
+  background: #fff;
+  padding: 20px;
+  margin: 0 auto;
 
-    ion-item {
-      --background: transparent;
-      --border-radius: 8px;
-      --padding-start: 0;
-      --inner-padding-end: 0;
-      margin-top: 10px;
 
-      ion-label {
-        font-size: 14px;
-        color: var(--ion-color-medium);
-      }
+  ion-item {
+    --background: transparent;
+    --border-radius: 8px;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    margin-top: 10px;
 
-      ion-input {
-        font-size: 16px;
-        color: var(--ion-color-dark);
-        padding-left: 10px;
-      }
+    ion-label {
+      font-size: 14px;
+      color: var(--ion-color-medium);
     }
 
-    ion-button {
-      --background: var(--ion-color-primary); // Primary blue button
-      --color: var(--ion-color-primary-contrast);
-      --border-radius: 10px;
-      font-weight: bold;
-      text-transform: none;
-      margin-top: 20px;
-
-      &:disabled {
-        --background: var(--ion-color-medium); // Disabled button color
-      }
+    ion-input {
+      font-size: 16px;
+      color: var(--ion-color-dark);
+      padding-left: 10px;
     }
   }
 
-  .notice {
-    display: flex;
-    align-items: center;
-    background-color: #f0f9ff; 
-    border-left: 2px solid #3b82f6; 
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    color: #1e3a8a; 
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
+  ion-button {
+    --background: var(--ion-color-primary); // Primary blue button
+    --color: var(--ion-color-primary-contrast);
+    --border-radius: 10px;
+    font-weight: bold;
+    text-transform: none;
+    margin-top: 20px;
 
-  .notice span {
-    font-size: 1rem;
-    line-height: 1.5;
+    &:disabled {
+      --background: var(--ion-color-medium); // Disabled button color
+    }
   }
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  background-color: #f0f9ff;
+  border-left: 2px solid #3b82f6;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: #1e3a8a;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.notice span {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+.seats-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.seat {
+  margin-right: 10px;
+  position: relative;
+}
+
+.seat img {
+  width: 60px;
+  filter: invert(64%) sepia(86%) saturate(915%) hue-rotate(179deg) brightness(97%) contrast(99%);
+}
+
+.seat span {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white; 
+  font-size: 1.2rem;
+  font-weight: bold;
+  user-select: none;
+}
+
+
+
+
+
+
+
+
+
+
+// .seats-wrapper {
+//   display: flex;
+//   flex-wrap: wrap;
+//   gap: 10px;
+//   justify-content: center;
+//   align-items: center;
+//   margin-top: 16px;
+// }
+
+// .seat {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   padding: 8px;
+//   border-radius: 8px;
+//   background: #ffffff;
+//   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+//   width: 70px;
+//   height: 90px;
+//   text-align: center;
+
+//   img {
+//     width: 36px;
+//     height: 36px;
+//     margin-bottom: 6px;
+//     filter: invert(64%) sepia(86%) saturate(915%) hue-rotate(179deg) brightness(97%) contrast(99%);
+//   }
+
+//   span {
+//     font-size: 14px;
+//     color: #333;
+//     font-weight: 500;
+//   }
+// }

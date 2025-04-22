@@ -21,9 +21,9 @@ export class EnterInfoPage implements OnInit {
   @Input() selectedPaymentMethod: string[] = [];
   @Output() selectedPaymentMethodChange = new EventEmitter<string[]>();
   currentUser!: User | null;
-  @Input() name: string = '';
+  @Input() name?: string = '';
   @Output() nameChange = new EventEmitter<string>();
-  @Input() phone: string = '';
+  @Input() phone?: string = '';
   @Output() phoneChange = new EventEmitter<string>();
   @Input() seatmap!: SeatMap;
   @Output() seatmapChange = new EventEmitter<SeatMap>();

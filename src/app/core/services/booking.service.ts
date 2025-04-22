@@ -56,7 +56,7 @@ export class BookingService {
   
 
   getSeatmapByRouteId(routeId: number): Observable<SeatMap[]> {
-    return this.http.get<SeatMap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`)
+    return this.http.get<SeatMap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`);
   }
 
   getBusById(busId: number): Observable<Bus> {
@@ -67,11 +67,15 @@ export class BookingService {
     return this.http.get<Terminal>(`${this.baseApiUrl}/terminals/${terminalId}`)
   }
 
+  getTicketById(ticketId:number) {
+    return this.http.get<Ticket>(`${this.baseApiUrl}/tickets/${ticketId}`);
+  }
+
   bookTicket(ticket: Ticket): Observable<Ticket> {
     return this.http.post<Ticket>(`${this.baseApiUrl}/tickets`, ticket)
   }
 
-  updateSeatmap(seatmap: SeatMap): Observable<SeatMap> {
-    return this.http.put<SeatMap>(`${this.baseApiUrl}/seat_maps/${seatmap.id}`, seatmap)
+  updateSeatmap(seatmap: SeatMap | undefined): Observable<SeatMap> {
+    return this.http.put<SeatMap>(`${this.baseApiUrl}/seat_maps/${seatmap?.id}`, seatmap)
   }
 }

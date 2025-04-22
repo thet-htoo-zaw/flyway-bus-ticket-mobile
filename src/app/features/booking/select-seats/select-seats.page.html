@@ -15,6 +15,12 @@
   </div>
 </div>
 
+<ion-refresher slot="fixed" (ionRefresh)="refreshSeats($event)">
+  <ion-refresher-content
+    pullingText="Pull to refresh"
+    refreshingSpinner="circles">
+  </ion-refresher-content>
+</ion-refresher>
 
 
 <div class="seats-wrapper">

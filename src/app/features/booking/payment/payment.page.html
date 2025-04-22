@@ -38,14 +38,16 @@
                         *ngSwitchCase="2"></app-checkout>
       </ng-container>
 
-      <ion-button expand="block" (click)="changeStep(currentStep - 1)" [disabled]="currentStep === 0" class="ion-margin">
-          Previous
-      </ion-button>
-      <ion-button expand="block" *ngIf="currentStep < 2" (click)="changeStep(currentStep + 1)" [disabled]="selectedSeats.length <= 0" class="ion-margin">
-          Next
-      </ion-button>
-      <ion-button expand="block" *ngIf="currentStep == 2" (click)="doPayment()" class="ion-margin ion-color-success">
-        Proceed to Payment
-    </ion-button>
+      <div class="bottom-buttons">
+        <ion-button shape="round" expand="block" (click)="changeStep(currentStep - 1)" [disabled]="currentStep === 0" class="btn-left">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+        </ion-button>
+          <ion-button shape="round" expand="block" *ngIf="currentStep < 2" (click)="changeStep(currentStep + 1)" [disabled]="selectedSeats.length <= 0" class="btn-right">
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+          <ion-button shape="round" color="success" expand="block" *ngIf="currentStep == 2" (click)="doPayment()" [disabled]="selectedPaymentMethod.length <= 0" class="btn-right">
+            <ion-icon name="cash-outline"></ion-icon>
+          </ion-button>
+      </div>
 
 </ion-content>

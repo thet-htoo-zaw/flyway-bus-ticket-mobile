@@ -5,6 +5,7 @@ import { PaymentPage } from './payment.page';
 import { PaymentDoneComponent } from '../checkout/payment-done/payment-done.component';
 import { PaymentSuccessfulComponent } from '../checkout/payment-done/payment-successful/payment-successful.component';
 import { PaymentFailedComponent } from '../checkout/payment-done/payment-failed/payment-failed.component';
+import { ShowReceiptComponent } from '../checkout/payment-done/show-receipt/show-receipt.component';
 
 const routes: Routes = [
   {
@@ -19,6 +20,9 @@ const routes: Routes = [
   },
   {
     path: 'payment-failed', component: PaymentFailedComponent
+  },
+  {
+    path: 'show-receipt', component: ShowReceiptComponent
   }
 ];
 

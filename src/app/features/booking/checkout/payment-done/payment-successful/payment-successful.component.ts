@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonIcon } from "@ionic/angular/standalone";
+import { Ticket } from 'src/app/core/models/ticket.models';
+import { PaymentService } from 'src/app/core/services/payment.service';
 import { SharedModule } from 'src/app/shared/shared.module';
 
 @Component({
@@ -15,7 +17,7 @@ export class PaymentSuccessfulComponent  implements OnInit {
 
   ngOnInit() {
     setTimeout(() => {
-      this.router.navigate(['/tabs/booking']); 
+      this.router.navigate(['/tabs/booking/book-ticket/show-receipt']); 
     }, 3000);
   }
 

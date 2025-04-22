@@ -1,0 +1,119 @@
+.receipt-page {
+  background-color: var(--ion-color-light); 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  padding: 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+
+  .header {
+    text-align: center;
+    margin-top: 2rem;
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #d0e8ff;
+    }
+  }
+
+  .summary-container {
+    background-color: var(--ion-color-primary);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 2rem 0;
+
+    .route-name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+
+      .route-name-and-time {
+        display: flex;
+        flex-direction: column;
+
+        .name {
+          font-weight: bold;
+        }
+
+        .time {
+          font-size: 0.9rem;
+          color: #e0e0e0;
+        }
+      }
+
+      ion-icon {
+        font-size: 1.5rem;
+        color: white;
+      }
+    }
+
+    .summary-row {
+      .label {
+        font-weight: 500;
+        color: #cfdffb;
+      }
+
+      .value {
+        font-weight: 600;
+      }
+
+      .seat-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        ion-chip {
+          --color: white;
+          --background: #0056b3;
+        }
+      }
+    }
+  }
+
+  .attention-msg {
+    background: #ffdd57;
+    color: #222;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 2rem;
+  }
+
+  .button-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+
+    ion-button {
+      font-size: 1rem;
+    }
+  }
+}
+
+#receipt-capture {
+  display: none;
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 100vw;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+}

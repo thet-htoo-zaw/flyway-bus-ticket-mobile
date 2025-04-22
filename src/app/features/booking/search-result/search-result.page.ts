@@ -130,7 +130,6 @@ export class SearchResultPage implements OnInit {
         routeId: routeId 
       }
     });
-    console.log("Route ID", routeId);
   }
 
 
@@ -141,7 +140,6 @@ export class SearchResultPage implements OnInit {
     const diffMinutes = Math.floor(diffMs / (1000 * 60));
     let hours = Math.floor(diffMinutes / 60);
     let minutes = diffMinutes % 60;
-    console.log("Duration", hours, minutes);
     const extraMinutes = 30 - (minutes % 30);
     if (extraMinutes < 30) {
       minutes += extraMinutes;
