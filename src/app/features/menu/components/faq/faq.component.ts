@@ -19,7 +19,7 @@ export class FaqComponent implements OnInit {
   constructor(
     private _faqService: FaqService,
     private _router: Router,
-    private _toastService:ToastService
+    private _toastService: ToastService
   ) { }
 
   ngOnInit() {
@@ -41,20 +41,20 @@ export class FaqComponent implements OnInit {
   toggleAnswer(faq: Faq) {
     faq.showAnswer = !faq.showAnswer;
   }
-  
+
 
   categories = [
-    { name: 'Account', icon: 'person' },
-    { name: 'Tickets', icon: 'apps' },
-    { name: 'Payment', icon: 'paw' },
-    { name: 'Pick-up', icon: 'leaf' },
-    { name: 'Service', icon: 'image' },
-    { name: 'Coupon', icon: 'gift' },
-    { name: 'Other', icon: 'help-circle' },
-    { name: 'Community', icon: 'people' }
+    { name: 'Account', icon: 'person-circle' },
+    { name: 'Tickets', icon: 'ticket' },
+    { name: 'Payment', icon: 'card' },
+    { name: 'Pick-up', icon: 'car' },
+    { name: 'Service', icon: 'construct' },
+    { name: 'Coupon', icon: 'pricetag' },
+    { name: 'Other', icon: 'ellipsis-horizontal-circle' },
+    { name: 'Community', icon: 'people-circle' }
   ];
 
-  goToFeedBack(){
+  goToFeedBack() {
     this._router.navigate(['/menu/feedback']);
   }
 

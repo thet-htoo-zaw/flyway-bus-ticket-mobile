@@ -453,6 +453,71 @@
       "booking_time": "2025-03-07T06:58:31.133Z",
       "confirmed_by_staff": false,
       "id": 51
+    },
+    {
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Gues",
+      "phone": "0912345678",
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-04-22T02:23:17.565Z",
+      "id": 52
+    },
+    {
+      "user_id": 1,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-04-22T02:36:04.107Z",
+      "id": 53
+    },
+    {
+      "user_id": 1,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-04-22T02:36:04.770Z",
+      "id": 54
+    },
+    {
+      "user_id": 1,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T02:39:49.932Z",
+      "id": 55
+    },
+    {
+      "user_id": 1,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T02:39:50.334Z",
+      "id": 56
+    },
+    {
+      "user_id": 1,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T02:39:51.682Z",
+      "id": 57
     }
   ],
   "seat_map": [
@@ -460,8 +525,14 @@
       "id": 1,
       "bus_id": 1,
       "route_id": 1,
-      "seats_taken": [],
-      "available_seats": 30
+      "seats_taken": [
+        2,
+        2,
+        5,
+        5,
+        5
+      ],
+      "available_seats": 25
     },
     {
       "id": 2,
@@ -859,8 +930,25 @@
       "message": "The road between Bago and Taungoo is currently blocked due to flooding. Some trips may be canceled or delayed.",
       "date": "07 Apr 2025 at 7:00 AM",
       "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
-    }],
+    }
+  ],
   "invoice": [
-    
+    {
+      "ticketId": [
+        53,
+        54
+      ],
+      "invoiceNumber": "20250422-9904",
+      "id": 1
+    },
+    {
+      "ticketId": [
+        55,
+        56,
+        57
+      ],
+      "invoiceNumber": "20250422-3898",
+      "id": 2
+    }
   ]
 }

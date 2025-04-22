@@ -1,1 +1,18 @@
 <app-toolbar-header [heading]="'Online Refund Policy'"></app-toolbar-header>
+<ion-content >
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Online Refund Privacy</ion-card-title>
+      </ion-card-header>
+  
+      <ion-card-content>
+        <div *ngFor="let section of refundPolicy">
+          <h2>{{ section.title }}</h2>
+          <ul>
+            <li *ngFor="let point of section.points">{{ point }}</li>
+          </ul>
+        </div>
+        <br>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>

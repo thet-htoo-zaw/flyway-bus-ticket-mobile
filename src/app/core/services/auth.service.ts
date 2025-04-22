@@ -81,14 +81,12 @@ export class AuthService {
       return of(null);
     }
 
-    // Call your backend to change the password
     return this.http.post(`${this.API_URL}/change-password`, {
       email: currentUser.email,
       currentPassword: currentPassword,
       newPassword: newPassword
     }).pipe(
       tap(() => {
-        // After changing the password, refresh the user data
         this.refreshUser().subscribe();
       }),
       catchError((error) => {

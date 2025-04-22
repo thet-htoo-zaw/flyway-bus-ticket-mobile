@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:3000'
-  // apiUrl: 'http://192.168.100.167:3000',
+  // apiUrl: 'http://localhost:3000'
+  apiUrl: 'http://10.243.0.66:3000',
 };
 
 /*
