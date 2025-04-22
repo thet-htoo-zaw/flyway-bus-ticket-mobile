@@ -43,27 +43,32 @@ export class PaymentPage implements OnInit {
 
   changeStep(step: number) {
     this.currentStep = step;
+    this.userId = this.authService.getCurrentUser()?.id;
+    this.name = this.authService.getCurrentUser()?.name;
+    this.phone = this.authService.getCurrentUser()?.phone;
   }
 
   doPayment() {
-    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://payment-success.flyway.com/", this.languageService.getLanguage()).subscribe((response) => {
+    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://payment-success.flyway.com/", this.languageService.getLanguage() == 'mm' ? 'my': 'en').subscribe((response) => {
       this.paymentToken = response.paymentToken;
       
 
       this.selectedSeats.forEach((seat) => {
-        this.tickets.push({
-          user_id: this.userId,
-          route_id: this.route.id,
-          bus_id: this.bus.id,
-          name: this.name,
-          phone: this.phone,
-          seat_number: seat,
-          status: TicketStatus.Booked,
-          booking_time: new Date().toISOString(),
-        });
-
-        this.seatmap.available_seats -= 1;
-        this.seatmap.seats_taken.push(seat);
+        if(this.tickets.length != this.selectedSeats.length) {
+          this.tickets.push({
+            user_id: this.userId,
+            route_id: this.route.id,
+            bus_id: this.bus.id,
+            name: this.name,
+            phone: this.phone,
+            seat_number: seat,
+            status: TicketStatus.Booked,
+            booking_time: new Date().toISOString(),
+          });
+  
+          this.seatmap.available_seats -= 1;
+          this.seatmap.seats_taken.push(seat);
+        }
       })
 
 
@@ -91,7 +96,7 @@ export class PaymentPage implements OnInit {
         this.paymentService.setTicketsData(this.tickets);
         this.paymentService.setSeatmapData(this.seatmap);
         this.paymentService.setTotalAmount(this.totalAmount);
-        console.log("being rerouted from exit event");
+
         this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
 
       });

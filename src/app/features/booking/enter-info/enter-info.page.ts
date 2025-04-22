@@ -21,9 +21,9 @@ export class EnterInfoPage implements OnInit {
   @Input() selectedPaymentMethod: string[] = [];
   @Output() selectedPaymentMethodChange = new EventEmitter<string[]>();
   currentUser!: User | null;
-  @Input() name?: string = '';
+  @Input() name?: string;
   @Output() nameChange = new EventEmitter<string>();
-  @Input() phone?: string = '';
+  @Input() phone?: string;
   @Output() phoneChange = new EventEmitter<string>();
   @Input() seatmap!: SeatMap;
   @Output() seatmapChange = new EventEmitter<SeatMap>();
@@ -38,8 +38,8 @@ export class EnterInfoPage implements OnInit {
   buildForm() {
 
     this.form = this.fb.group({
-      name: ['', Validators.required],
-      phone: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
+      name: [this.currentUser?.name, Validators.required],
+      phone: [this.currentUser?.phone, [Validators.required, Validators.pattern('^[0-9]{10}$')]],
     });
 
     if(this.currentUser != null) {

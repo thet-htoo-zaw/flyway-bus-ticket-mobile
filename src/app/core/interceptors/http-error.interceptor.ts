@@ -25,15 +25,6 @@ export class HttpErrorInterceptor implements HttpInterceptor {
                 } else {
                     // server-side error
                     switch (error.status) {
-                        case 0:
-                            if (error.status === 0) {
-                                if (error.message.includes('Http failure response')) {
-                                    message = 'Cannot connect to the server. Please try again later.';
-                                } else {
-                                    message = 'No Internet connection.';
-                                }
-                            }
-                            break;
                         case 400:
                             message = error.error?.message || 'Bad Request.';
                             break;
@@ -48,6 +39,15 @@ export class HttpErrorInterceptor implements HttpInterceptor {
                             break;
                         case 500:
                             message = 'Server error. Please try again later.';
+                            break;
+                        case 0:
+                            if (error.status === 0) {
+                                if (error.message.includes('Http failure response')) {
+                                    message = 'Cannot connect to the server. Please try again later.';
+                                } else {
+                                    message = 'No Internet connection.';
+                                }
+                            }
                             break;
                         default:
                             message = `Error ${error.status}: ${error.statusText}`;

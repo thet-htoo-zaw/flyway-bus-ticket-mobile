@@ -7,6 +7,7 @@ import { Ticket } from 'src/app/core/models/ticket.models';
 import { BookingService } from 'src/app/core/services/booking.service';
 import { PaymentService } from 'src/app/core/services/payment.service';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { ToastService } from 'src/app/core/services/toast.service';
 
 @Component({
   selector: 'app-payment-done',
@@ -23,7 +24,7 @@ export class PaymentDoneComponent implements OnInit {
   ticketIds: (number | undefined)[] = [];
 
   constructor(private paymentService: PaymentService, private activatedRouter: ActivatedRoute, private router: Router,
-    private bookingService: BookingService) { }
+    private bookingService: BookingService, private toast: ToastService) { }
 
 
   ngOnInit() {
@@ -64,13 +65,11 @@ export class PaymentDoneComponent implements OnInit {
     );
 
     forkJoin(bookingRequests).subscribe((responses) => {
-      responses.forEach(res => {
-        console.log("test here", res.id);
-      })
       this.ticketIds = responses.map(res => res.id);
-
+      this.paymentService.setTicketIds(this.ticketIds);
       this.bookingService.updateSeatmap(seatmap).subscribe(() => {
         this.paymentService.saveInvoice(this.ticketIds, this.invoiceNumber).subscribe((response) => {
+          this.toast.success("Ticket booked");
         });
       });
     });

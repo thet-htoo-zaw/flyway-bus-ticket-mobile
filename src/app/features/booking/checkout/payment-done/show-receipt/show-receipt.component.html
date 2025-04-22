@@ -19,6 +19,15 @@
 
     <ion-grid>
       <ion-row class="summary-row">
+        <ion-col size="6" class="label">Booking References</ion-col>
+        <ion-col size="6" class="value">
+          <ng-container *ngFor="let ticketId of ticketIds; let isLast = last">
+            {{ ticketId }}<span *ngIf="!isLast">, </span>
+          </ng-container>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="summary-row">
         <ion-col size="6" class="label">Bus Name</ion-col>
         <ion-col size="6" class="value">{{ bus.name }}</ion-col>
       </ion-row>
@@ -93,6 +102,15 @@
     </div>
 
     <ion-grid>
+      <ion-row class="summary-row">
+        <ion-col size="6" class="label">Booking References</ion-col>
+        <ion-col size="6" class="value">
+          <ng-container *ngFor="let ticketId of ticketIds; let isLast = last">
+            {{ ticketId }}<span *ngIf="!isLast">, </span>
+          </ng-container>
+        </ion-col>
+      </ion-row>
+      
       <ion-row class="summary-row">
         <ion-col size="6" class="label">Bus Name</ion-col>
         <ion-col size="6" class="value">{{ bus.name }}</ion-col>

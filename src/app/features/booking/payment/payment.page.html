@@ -8,7 +8,7 @@
 
 
 <ion-content>
-      <ng-container [ngSwitch]="currentStep">
+      <ng-container class="stepper-pages-container" [ngSwitch]="currentStep">
           <app-select-seats [(selectedSeats)]="selectedSeats" 
                             [(totalAmount)]="totalAmount" 
                             [(selectedPaymentMethod)]="selectedPaymentMethod" 

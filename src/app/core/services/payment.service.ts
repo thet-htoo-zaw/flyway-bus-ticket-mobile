@@ -19,13 +19,14 @@ export class PaymentService {
   private SeatMapData?: SeatMap;
   private invoiceNumber: string = '';
   private totalAmount: number = 0;
+  private ticketIds: (number | undefined)[] = []; 
 
   doPayment(amount: number, description: string, paymentMethod: string[], frontendReturnUrl: string, locale: string): Observable<any> {
-    return this.http.post<any>(`https://music-app-api-test.vercel.app/api/payment/`, { amount, description, paymentMethod, frontendReturnUrl, locale})
+    return this.http.post<any>(`https://flyway-payment-api-test.vercel.app/api/payment/`, { amount, description, paymentMethod, frontendReturnUrl, locale})
   }
 
   getPaymentStatus(paymentToken: any): Observable<any> {
-    return this.http.post<any>(`https://music-app-api-test.vercel.app/api/paymentStatus/`, { paymentToken })
+    return this.http.post<any>(`https://flyway-payment-api-test.vercel.app/api/paymentStatus/`, { paymentToken })
   }
 
   saveInvoice(ticketId: (number | undefined)[], invoiceNumber: string): Observable<any> {
@@ -90,5 +91,17 @@ export class PaymentService {
 
   cleatTotalAmount(): void {
     this.totalAmount = 0;
+  }
+
+  setTicketIds(ticketIds: (number | undefined)[]): void {
+    this.ticketIds = ticketIds;
+  }
+
+  getTicketIds(): (number | undefined)[] {
+    return this.ticketIds;
+  }
+
+  clearTicketIds(): void {
+    this.ticketIds = [];
   }
 }

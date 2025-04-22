@@ -10,6 +10,7 @@ import { PaymentService } from 'src/app/core/services/payment.service';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import html2canvas from 'html2canvas';
+import { ToastService } from 'src/app/core/services/toast.service';
 
 @Component({
   selector: 'app-show-receipt',
@@ -26,13 +27,16 @@ export class ShowReceiptComponent  implements OnInit {
   route!: Route;
   bus!: Bus;
   totalAmount: number = 0;
+  ticketIds: (number | undefined)[] = [];
   
-  constructor(private paymentService: PaymentService, private bookingService: BookingService, private router: Router) { }
+  constructor(private paymentService: PaymentService, private bookingService: BookingService, private router: Router, 
+              private toast: ToastService) { }
 
   ngOnInit() {
     this.tickets = this.paymentService.getTicketsData();
     this.invoiceNumber = this.paymentService.getInvoiceNumber();
     this.totalAmount = this.paymentService.getTotalAmount();
+    this.ticketIds = this.paymentService.getTicketIds();
     this.getData();
   }
 
@@ -91,6 +95,6 @@ export class ShowReceiptComponent  implements OnInit {
       }
     }, 100); 
 
-    this.routeToBooking();
+    this.toast.success('Receipt saved');
   }
 }
