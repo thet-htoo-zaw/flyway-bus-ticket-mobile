@@ -8,6 +8,13 @@
       "id": 1,
       "gender": "male",
       "nationality": "United States"
+    },
+    {
+      "email": "test@gmail.com",
+      "password": "$2a$10$qjMLA2fW4ZiWRdiQajNPGu/NS0e/NbzhrxmZ17O0a469t74RlqS4.",
+      "name": "TEST",
+      "phone": "09123456789",
+      "id": 2
     }
   ],
   "buses": [
@@ -52,35 +59,35 @@
       "id": 1,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-04-11T08:00:00Z",
-      "arrival_time": "2025-04-11T12:00:00Z",
+      "departure_time": "2025-04-23T08:00:00Z",
+      "arrival_time": "2025-04-23T12:00:00Z",
       "ticket_price": 40000,
       "bus_id": 1
     },
     {
       "id": 2,
-      "from_terminal_id": 2,
-      "to_terminal_id": 3,
-      "departure_time": "2025-03-06T08:00:00Z",
-      "arrival_time": "2025-03-07T12:00:00Z",
+      "from_terminal_id": 1,
+      "to_terminal_id": 2,
+      "departure_time": "2025-04-24T08:00:00Z",
+      "arrival_time": "2025-04-24T12:00:00Z",
       "ticket_price": 50000,
       "bus_id": 1
     },
     {
       "id": 3,
       "from_terminal_id": 1,
-      "to_terminal_id": 5,
-      "departure_time": "2025-03-07T21:30",
-      "arrival_time": "2025-03-08T08:24",
+      "to_terminal_id": 2,
+      "departure_time": "2025-04-23T21:30",
+      "arrival_time": "2025-04-23T08:24",
       "ticket_price": 80000,
       "bus_id": 3
     },
     {
       "id": 4,
       "from_terminal_id": 1,
-      "to_terminal_id": 5,
-      "departure_time": "2025-03-07T02:30:00.000Z",
-      "arrival_time": "2025-03-07T19:54",
+      "to_terminal_id": 3,
+      "departure_time": "2025-04-23T02:30:00.000Z",
+      "arrival_time": "2025-04-23T19:54",
       "ticket_price": 70000,
       "bus_id": 4
     },
@@ -358,7 +365,7 @@
       "phone": "098765432",
       "bus_id": 4,
       "seat_number": 22,
-      "status": "booked",
+      "status": "cancelled",
       "booking_time": "2025-03-07T03:54:06.049Z",
       "confirmed_by_staff": false,
       "id": 18
@@ -815,14 +822,6 @@
       ],
       "message": "Blah Blah",
       "email": "Hello"
-    },
-    {
-      "id": 6,
-      "issueTypes": [
-        "Inquiry"
-      ],
-      "message": "eryr",
-      "email": "wyw"
     }
   ],
   "notifications": [

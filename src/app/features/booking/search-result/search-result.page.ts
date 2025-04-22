@@ -20,6 +20,8 @@ export class SearchResultPage implements OnInit {
   departureDate: string = '';
   seatNumber: number = 0;
   buses: Bus[] = [];
+  loading: boolean = true;
+
 
   terminals : Terminal[] = [];
 
@@ -67,26 +69,54 @@ export class SearchResultPage implements OnInit {
     return terminal ? terminal.name : 'Unknown';
   }
   
+  // searchRoutes(origin: number, destination: number, departureDate: string, seatNumber: number) {
+  //   this.bookingService.getFilterRouters(origin, destination, departureDate, ).subscribe(
+  //     (data) => {
+  //       for(let route of data) {
+  //         this.bookingService.checkSeatAvailability(route.id, seatNumber).subscribe(
+  //           (isAvailable) => {
+  //             if(isAvailable) {
+  //               this.filteredRoutes.push(route);
+  //             }else {
+  //               console.log("Not Available", route.id);
+  //             }
+  //           }
+  //         );
+          
+  //       }
+  //     },
+  //     (error) => {
+  //       console.error("Error fetching filtered routes", error);
+  //     }
+  //   );
+  // }
   searchRoutes(origin: number, destination: number, departureDate: string, seatNumber: number) {
-    this.bookingService.getFilterRouters(origin, destination, departureDate, ).subscribe(
+    this.filteredRoutes = [];
+    this.loading = true;
+  
+    this.bookingService.getFilterRouters(origin, destination, departureDate).subscribe(
       (data) => {
-        for(let route of data) {
-          this.bookingService.checkSeatAvailability(route.id, seatNumber).subscribe(
-            (isAvailable) => {
-              if(isAvailable) {
-                this.filteredRoutes.push(route);
-              }else {
-                console.log("Not Available", route.id);
-              }
+        const checkObservables = data.map(route =>
+          this.bookingService.checkSeatAvailability(route.id, seatNumber).toPromise().then(isAvailable => {
+            if (isAvailable) {
+              this.filteredRoutes.push(route);
             }
-          );
-        }
+          })
+        );
+  
+        Promise.all(checkObservables).then(() => {
+          setTimeout(() => {
+            this.loading = false;
+          }, 1000);
+        });
       },
       (error) => {
         console.error("Error fetching filtered routes", error);
+        this.loading = false;
       }
     );
   }
+  
 
 
   getBusNameById(id: number): string {
