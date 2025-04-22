@@ -72,7 +72,7 @@ export class ChangePasswordComponent implements OnInit {
     }
 
     this.authService.changePassword(oldPassword, newPassword).subscribe({
-      next: async () => {
+      next: async (res) => {
         const message = await firstValueFrom(this.translate.get('CHANGE_PASSWORD.UPDATED_SUCCESS'));
         await this.showToast(message, 'success');
         this.passwordForm.reset();

@@ -16,6 +16,7 @@ export class AuthService {
   private API_URL = environment.apiUrl;
   private loginUrl = `${this.API_URL}/login`;
   private registerUrl = `${this.API_URL}/register`;
+  private changePwdUrl = `${this.API_URL}/change-password`;
   public tokenKey: string = 'authToken';
 
   private userSubject = new BehaviorSubject<User | null>(null);
@@ -53,27 +54,9 @@ export class AuthService {
   }
   logout(): void {
     localStorage.removeItem(this.tokenKey);
+    localStorage.removeItem('currentUser');
     this.userSubject.next(null);
   }
-
-
-  // changePassword(oldPassword: string, newPassword: string): Observable<{ success: boolean; message?: string }> {
-  //   const currentUser = this.getCurrentUser();
-  //   console.log("Current User Password In auth Service",currentUser?.password);
-  //   if (!currentUser) {
-  //     return throwError({ error: 'User not logged in' });
-  //   }
-  //   if (currentUser.password !== oldPassword) {
-  //     return throwError({ error: 'Incorrect old password' });
-  //   }
-  //   const updatedUser: User = { ...currentUser, password: newPassword };
-  //   return this.userService.updateUser(updatedUser).pipe(
-  //     tap((user: User) => {
-  //       this.userSubject.next(user);
-  //     }),
-  //     switchMap(() => of({ success: true }))
-  //   );
-  // }
 
   public changePassword(currentPassword: string, newPassword: string): Observable<any> {
     const currentUser = this.getCurrentUser();
@@ -81,7 +64,7 @@ export class AuthService {
       return of(null);
     }
 
-    return this.http.post(`${this.API_URL}/change-password`, {
+    return this.http.post(this.changePwdUrl, {
       email: currentUser.email,
       currentPassword: currentPassword,
       newPassword: newPassword
@@ -98,6 +81,7 @@ export class AuthService {
 
 
 
+
   deleteAccount(userId: number): Observable<any>{
     return this.userService.deleteUser(userId).pipe(
       tap(() => {
@@ -109,6 +93,7 @@ export class AuthService {
 
   private setSession(authResponse: AuthResponse): void {
     localStorage.setItem(this.tokenKey, authResponse.accessToken);
+    localStorage.setItem('currentUser', JSON.stringify(authResponse.user));
     this.initUserFromToken(authResponse.accessToken);
   }
 
@@ -125,9 +110,9 @@ export class AuthService {
         email: decoded.email,
         name: decoded.name || '',
         phone: decoded.phone || '',
-        gender: decoded.gender || 'male',
-        nationality: decoded.nationality,
-        password: decoded.password
+        // gender: decoded.gender || 'male',
+        // nationality: decoded.nationality,
+        // password: decoded.password
       };
 
       this.userService.getUserById(basicUser.id).subscribe({
@@ -149,9 +134,6 @@ export class AuthService {
     }
   }
   
-
-
-
   private isTokenExpired(decoded: JwtPayload): boolean {
     return decoded.exp * 1000 < Date.now();
   }
