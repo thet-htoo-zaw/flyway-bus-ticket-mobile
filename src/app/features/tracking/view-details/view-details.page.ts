@@ -10,6 +10,8 @@ import { FileDownloadService } from 'src/app/core/services/file-download.service
 import { ToastService } from 'src/app/core/services/toast.service';
 import { TrackingService } from 'src/app/core/services/tracking.service';
 import { PopoverComponent } from 'src/app/shared/components/popover/popover.component';
+import { Directory, Filesystem } from '@capacitor/filesystem';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-view-details',
@@ -36,7 +38,7 @@ export class ViewDetailsPage implements OnInit {
     private _toastService: ToastService,
     private _popoverCrl: PopoverController,
     private _router: Router,
-    private navCtrl:NavController
+    private navCtrl: NavController
   ) { }
 
   ngOnInit() {
@@ -88,19 +90,41 @@ export class ViewDetailsPage implements OnInit {
     });
   }
 
-  async saveScreenShot() {
-    try {
-      await this._toastService.success('Saving image...');
-
-      const elementToDownload = this.saveElement;
-
-      this._fileDownloadServie.downloadElement(elementToDownload);
-
-      await this._toastService.success('Image saved successfully!');
-    } catch (error) {
-      await this._toastService.error('Failed to save image.');
-      console.error('Screenshot error:', error);
+  saveImage(): void {
+    const element = document.getElementById('saveImage');
+    if (!element) {
+      console.error('Image div not found');
+      return;
     }
+
+    element.style.display = 'block';
+
+    setTimeout(async () => {
+      try {
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+        });
+
+        const base64 = canvas.toDataURL('image/png').split(',')[1];
+        const fileName = `receipt_${new Date().getTime()}.png`;
+
+        await Filesystem.writeFile({
+          path: `FlyWay/${fileName}`,
+          data: base64,
+          directory: Directory.Documents,
+          recursive: true,
+        });
+
+      } catch (err) {
+
+      } finally {
+        element.style.display = 'none';
+      }
+    }, 100);
+
+    this._toastService.success('Image is saved successfully!');
   }
 
   callNow() {
@@ -119,7 +143,7 @@ export class ViewDetailsPage implements OnInit {
     const { data } = await popover.onDidDismiss();
 
     if (data?.action === 'Save Image') {
-      this.saveScreenShot();
+      this.saveImage();
     } else if (data?.action === 'About') {
       this._router.navigate(['/menu/aboutus']);
     } else if (data?.action === 'Tracking') {
@@ -127,11 +151,8 @@ export class ViewDetailsPage implements OnInit {
     }
   }
 
-  goBack(){
+  goBack() {
     this.navCtrl.back();
   }
-
-
-
 
 }

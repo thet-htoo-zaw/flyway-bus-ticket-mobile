@@ -14,6 +14,7 @@ register();
 })
 export class AppComponent {
   constructor(private languageService: LanguageService, private platform: Platform, private router: Router) {
+    this.languageService.initlanguage();
     const defaultLang = this.languageService.getLanguage();
     this.languageService.setLanguage(defaultLang);
     StatusBar.setOverlaysWebView({ overlay: false });

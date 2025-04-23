@@ -4,6 +4,7 @@ import { ToastController } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { User } from 'src/app/core/models/user.models';
 import { AuthService } from 'src/app/core/services/auth.service';
+import { LanguageService } from 'src/app/core/services/language.service';
 
 @Component({
   selector: 'app-profile',
@@ -12,60 +13,64 @@ import { AuthService } from 'src/app/core/services/auth.service';
   standalone: false
 })
 export class ProfilePage implements OnInit {
+  selectedLanguage!: string;
 
-  user$ : Observable<User | null>;
+  user$: Observable<User | null>;
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private toastController: ToastController
-  ) { 
+    private toastController: ToastController,
+    private _languageService: LanguageService
+  ) {
     this.user$ = this.authService.user$;
   }
 
-  ngOnInit() {}
-  
+  ngOnInit() {
+    this.selectedLanguage = this._languageService.getLanguage();
+  }
+
   logout() {
     this.authService.logout();
   }
-  goToSignup(){
+  goToSignup() {
     this.errorFix();
     this.router.navigate(['/auth/signup']);
   }
 
-  goToLogin(){
+  goToLogin() {
     this.errorFix();
     this.router.navigate(['/auth/login']);
   }
-  goToUpdateProfile(){
+  goToUpdateProfile() {
     this.errorFix();
     this.router.navigate(['/tabs/profile/update']);
   }
 
-  goToComingSoon(){
+  goToComingSoon() {
     this.errorFix();
     this.router.navigate(['/tabs/profile/coming-soon']);
   }
 
-  errorFix(){
-    if(document.activeElement instanceof HTMLElement){
+  errorFix() {
+    if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
   }
-  confirmDeleteAccount(){
-    if(confirm('Are your sure you want to delete your account? This action cannot be undone.')){
+  confirmDeleteAccount() {
+    if (confirm('Are your sure you want to delete your account? This action cannot be undone.')) {
       this.deleteAccount();
     }
   }
 
   deleteAccount() {
     const currentUser = this.authService.getCurrentUser();
-  
+
     if (!currentUser?.id) {
       this.presentToast('User not found.', 'danger');
       return;
     }
-  
+
     this.authService.deleteAccount(currentUser.id).subscribe({
       next: () => {
         this.presentToast('Account deleted successfully.', 'success');
@@ -88,7 +93,7 @@ export class ProfilePage implements OnInit {
     await toast.present();
   }
 
-  goToTripList(){
+  goToTripList() {
     this.errorFix();
     this.router.navigate(['/tabs/profile/trip-list'])
   }
