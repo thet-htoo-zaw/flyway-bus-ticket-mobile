@@ -50,7 +50,7 @@ export class BookingPage implements OnInit {
 
   ngOnInit() {
     this.initForm();
-    
+    this.fetchRoutes();
   }
 
   fetchRoutes() {
