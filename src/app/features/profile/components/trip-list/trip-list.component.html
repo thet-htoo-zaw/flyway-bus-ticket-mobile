@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/tracking"></ion-back-button>
+      <ion-back-button></ion-back-button>
     </ion-buttons>
     <ion-buttons slot="end">
       <ion-button routerLink="/tabs/tracking">
@@ -29,7 +29,7 @@
       </ion-segment-button>
     </ion-segment>
   </div>
-  
+
 
   <div *ngIf="filteredTickets.length === 0" class="empty-state">
     <ion-icon name="document-text-outline" class="empty-icon"></ion-icon>
@@ -43,29 +43,27 @@
   </div>
 
   <ion-list *ngIf="filteredTickets.length > 0">
-    <ion-item *ngFor="let ticket of filteredTickets" class="ticket-card" lines="none">
+    <ion-item *ngFor="let ticket of filteredTickets" class="ticket-card" lines="none" (click)="viewDetials(ticket.id)">
 
       <ion-label class="ticket-label">
         <div class="top-info">
           <h2 class="route">{{ ticket.from_Terminal_Name }} → {{ ticket.to_Terminal_Name }}</h2>
           <p class="location">
             <ion-icon name="calendar-outline"></ion-icon>
-              {{'TRIP_LIST.BOOKED_DATE'|translate}}: {{ ticket.booking_time | date:'medium' }}
+            {{'TRIP_LIST.BOOKED_DATE'|translate}}: {{ ticket.booking_time | date:'medium' }}
           </p>
           <p class="time">
             <ion-icon name="ticket-outline"></ion-icon>
-             {{'TRIP_LIST.TICKET_NO'|translate}}  : {{ ticket.id }}
+            {{'TRIP_LIST.TICKET_NO'|translate}} : {{ ticket.id }}
           </p>
         </div>
 
         <div class="bottom-info">
           <span class="badge seat">{{'TRIP_LIST.SEAT_NO'|translate}} :{{ ticket.seat_number }}</span>
-          <span class="badge status">{{'TRIP_LIST.STATUS'|translate}} :  {{ticket.status}}</span>
-          <span class="distance" (click)="viewDetials(ticket.id)">{{'TRIP_LIST.DETAILS'|translate}}</span>
+          <span class="badge status">{{'TRIP_LIST.STATUS'|translate}} : {{ticket.status}}</span>
         </div>
       </ion-label>
     </ion-item>
   </ion-list>
 
 </ion-content>
-
