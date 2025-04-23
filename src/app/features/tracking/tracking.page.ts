@@ -15,8 +15,6 @@ import { LanguageService } from 'src/app/core/services/language.service';
 })
 export class TrackingPage implements OnInit {
 
-  selectedLanguage!: string;
-
   @ViewChild(IonContent) content!: IonContent;
   @ViewChild('bookingInfo') bookingInfo!: ElementRef;
 
@@ -38,7 +36,6 @@ export class TrackingPage implements OnInit {
   }
 
   ngOnInit() {
-    this.selectedLanguage = this._languageService.getLanguage();
   }
 
   async trackBooking() {
