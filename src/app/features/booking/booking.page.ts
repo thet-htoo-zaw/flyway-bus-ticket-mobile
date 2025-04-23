@@ -17,8 +17,6 @@ import { TerminalService } from 'src/app/core/services/terminal.service';
 })
 export class BookingPage implements OnInit {
 
-  selectedLanguage!: string;
-
 
   cities: Terminal[] = [];
   component = "BookingPage";
@@ -51,7 +49,6 @@ export class BookingPage implements OnInit {
   }
 
   ngOnInit() {
-    this.selectedLanguage = this._languageService.getLanguage();
     this.initForm();
     this.terminalService.getAllTerminals().subscribe((data) => {
       this.cities = data;

@@ -13,7 +13,7 @@ import { LanguageService } from 'src/app/core/services/language.service';
   standalone: false
 })
 export class ProfilePage implements OnInit {
-  selectedLanguage!: string;
+
 
   user$: Observable<User | null>;
 
@@ -27,7 +27,6 @@ export class ProfilePage implements OnInit {
   }
 
   ngOnInit() {
-    this.selectedLanguage = this._languageService.getLanguage();
   }
 
   logout() {
