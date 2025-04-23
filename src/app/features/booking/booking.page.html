@@ -6,7 +6,7 @@
                 <mat-form-field appearance="outline" class="form-field" >
                     <mat-icon matSuffix>directions_bus</mat-icon>
                     <mat-label>{{ "BOOKING.ORIGIN_INPUT" | translate }}</mat-label>
-                    <mat-select formControlName="origin" (click)="fetchRoutes()">
+                    <mat-select formControlName="origin" (selectionChange)="fetchRoutes()">
                         <mat-option *ngFor="let city of filterFromTerminals" [value]="city.id">
                             {{ "TERMINALS." + city.name | translate }}
                         </mat-option>
@@ -30,7 +30,7 @@
                 <mat-icon matSuffix>location_on</mat-icon>
                 <mat-label>{{ 'BOOKING.DESTINATION_INPUT' | translate }}</mat-label>
 
-                <mat-select formControlName="destination" (click)="fetchRoutes()">
+                <mat-select formControlName="destination" (selectionChange)="fetchRoutes()">
                     <mat-option *ngFor="let city of filterToTerminals" [value]="city.id">
                         {{ 'TERMINALS.' + city.name | translate }}
                     </mat-option>
