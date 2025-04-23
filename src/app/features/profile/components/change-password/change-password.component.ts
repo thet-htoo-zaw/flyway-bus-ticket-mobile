@@ -87,6 +87,19 @@ export class ChangePasswordComponent implements OnInit {
     });
   }
 
+  // this.authService.changePassword(oldPwd, newPwd).subscribe({
+  //   next: async ({ message }) => {
+  //     // only runs on status 200
+  //     const toastMsg = await firstValueFrom(this.translate.get(message));
+  //     await this.showToast(toastMsg, 'success');
+  //   },
+  //   error: async (err: Error) => {
+  //     // runs on HTTP 400/other
+  //     const toastMsg = await firstValueFrom(this.translate.get(err.message));
+  //     await this.showToast(toastMsg, 'danger');
+  //   }
+  // });
+
 
 
   async showToast(message: string, color: string = 'primary') {
