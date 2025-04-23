@@ -4,7 +4,7 @@
       <ion-back-button></ion-back-button>
     </ion-buttons>
     <ion-buttons slot="end">
-      <ion-button routerLink="/tabs/tracking">
+      <ion-button (click)="goToTracking()">
         {{'TRIP_LIST.TRACK_BOOKING'|translate}}
         <ion-icon name="refresh-circle-outline" slot="end"></ion-icon>
       </ion-button>
@@ -36,7 +36,7 @@
     <p class="empty-text">{{ 'TRIP_LIST.UPCOMING_BOOKINGS' | translate }}</p>
     <p class="subtext">{{ 'TRIP_LIST.START_PLANNING' | translate }}</p>
     <div class="icon-options">
-      <ion-button fill="clear" routerLink="/tabs/booking">
+      <ion-button fill="clear" (click)="goToBooking()">
         <ion-icon name="bus-outline"></ion-icon>{{ 'TRIP_LIST.BOOKED_BUS_TICKET' | translate }}
       </ion-button>
     </div>

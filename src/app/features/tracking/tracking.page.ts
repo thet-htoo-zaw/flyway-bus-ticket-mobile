@@ -5,6 +5,7 @@ import { TrackingService } from 'src/app/core/services/tracking.service';
 import { TicketData } from './ticket-data.model';
 import { Router } from '@angular/router';
 import { ToastService } from 'src/app/core/services/toast.service';
+import { LanguageService } from 'src/app/core/services/language.service';
 
 @Component({
   selector: 'app-tracking',
@@ -13,6 +14,8 @@ import { ToastService } from 'src/app/core/services/toast.service';
   standalone: false
 })
 export class TrackingPage implements OnInit {
+
+  selectedLanguage!: string;
 
   @ViewChild(IonContent) content!: IonContent;
   @ViewChild('bookingInfo') bookingInfo!: ElementRef;
@@ -25,7 +28,8 @@ export class TrackingPage implements OnInit {
     private _trackingService: TrackingService,
     private _fb: FormBuilder,
     private _router: Router,
-    private _toastService: ToastService
+    private _toastService: ToastService,
+    private _languageService: LanguageService
   ) {
     this.trackForm = this._fb.group({
       phone: ['', [Validators.required]],
@@ -33,10 +37,8 @@ export class TrackingPage implements OnInit {
     });
   }
 
-
-
   ngOnInit() {
-
+    this.selectedLanguage = this._languageService.getLanguage();
   }
 
   async trackBooking() {
@@ -64,7 +66,7 @@ export class TrackingPage implements OnInit {
                       to_Terminal_Name: toTerminal ? toTerminal.name : 'Unknown'
                     };
 
-                    setTimeout(()=>{
+                    setTimeout(() => {
                       this.scrollToBookingInfo();
                     })
                   },

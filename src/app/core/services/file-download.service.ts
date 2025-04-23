@@ -1,13 +1,14 @@
 import { ElementRef, Injectable } from '@angular/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import html2canvas from 'html2canvas';
+import { ToastService } from './toast.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FileDownloadService {
 
-  constructor() { }
+  constructor(private _toastService: ToastService) { }
 
   async downloadFile(url: string, fileName: string) {
     try {
@@ -38,27 +39,4 @@ export class FileDownloadService {
     })
   }
 
-  downloadElement(element: ElementRef) {
-    const elementToDownload = element.nativeElement;
-
-    html2canvas(elementToDownload).then(async (canvas) => {
-      const imageBase64 = canvas.toDataURL('image/jpeg');
-      const base64Data = imageBase64.split(',')[1];
-      const folderPath = 'Download/flywayPaySlip';
-
-      await Filesystem.mkdir({
-        path: folderPath,
-        directory: Directory.ExternalStorage,
-        recursive: true
-      })
-
-      const fileName = `${folderPath}/payslip-${new Date().getTime()}.jpeg`;
-
-      const result = await Filesystem.writeFile({
-        path: fileName,
-        data: base64Data,
-        directory: Directory.ExternalStorage
-      })
-    })
-  }
 }

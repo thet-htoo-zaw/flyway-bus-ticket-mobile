@@ -1,27 +1,36 @@
 {
   "users": [
     {
-      "email": "thethtoozaw@gmail.com",
-      "password": "$2a$10$YR7ox2TmuElz8aqN4/4X3ujVQkqNj/iRdSw/v/wH.0hQzDQ56NNUC",
-      "name": "Thet Htoo Zaw",
-      "phone": "09402591482",
-      "id": 1,
-      "gender": "male",
-      "nationality": "United States"
+      "email": "abhi.kirra@gmail.com",
+      "password": "$2a$10$/05y39Yz1tPRd6OoC3v2IeIFeJq62WNZMlhJZL7obmDmYA9800nmG",
+      "name": "Kirra",
+      "phone": "09788112816",
+      "id": 3
+    },
+    {
+      "email": "tharzaw228@gmail.com",
+      "password": "$2a$10$M7xsh5MqJ8f5HWTwPbyIT.Ws1oTORWTMyY7mAhJ0dJyqQJxQyZ.Jq",
+      "name": "Elen Fanning",
+      "phone": "09446468613",
+      "id": 4,
+      "gender": "female",
+      "nationality": "Myanmar"
     },
     {
       "email": "test@gmail.com",
-      "password": "$2a$10$qjMLA2fW4ZiWRdiQajNPGu/NS0e/NbzhrxmZ17O0a469t74RlqS4.",
-      "name": "TEST",
-      "phone": "09123456789",
-      "id": 2
+      "password": "$2b$10$9AKDGscKpSRzh6sqI2WG9.bH2xB3aMpZEUnnkf7Ny4Wi4BPHD33U.",
+      "name": "Test",
+      "phone": "0912345678",
+      "id": 5,
+      "gender": "male",
+      "nationality": "Myanmar"
     },
     {
-      "email": "aungkokonaing118@gmail.com",
-      "password": "$2a$10$NXW5JhKO6nKf9eM2g0eGXuX4mQGFHtrNizV1Qx6oquUaxabrbgxl6",
-      "name": "AUNG KO KO NAING",
-      "phone": "09751939730",
-      "id": 3
+      "email": "thethtoozaw@gmail.com",
+      "password": "$2a$10$pclWge6BtxIExQiymf6bauKnCcygYJn/8VyxbH8/SEfMYwvq9.ei2",
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "id": 6
     }
   ],
   "buses": [
@@ -164,20 +173,10 @@
   ],
   "tickets": [
     {
-      "id": 1,
-      "user_id": 2,
-      "route_id": 1,
-      "bus_id": 1,
-      "seat_number": 3,
-      "status": "confirmed",
-      "booking_time": "2025-03-03T10:30:00Z",
-      "confirmed_by_staff": true
-    },
-    {
-      "user_id": "3",
+      "user_id": "1",
       "route_id": 3,
-      "name": "AUNG KO KO NAING",
-      "phone": "09751939730",
+      "name": "Thet Htoo Zaw",
+      "phone": "09 12345678",
       "bus_id": 3,
       "seat_number": 1,
       "status": "booked",
@@ -462,125 +461,357 @@
       "id": 51
     },
     {
+      "user_id": 3,
       "route_id": 1,
       "bus_id": 1,
-      "name": "Gues",
-      "phone": "0912345678",
-      "seat_number": 2,
+      "name": "aungko",
+      "phone": "09751939730",
+      "seat_number": 23,
       "status": "booked",
-      "booking_time": "2025-04-22T02:23:17.565Z",
+      "booking_time": "2025-04-22T04:20:30.924Z",
       "id": 52
     },
     {
-      "user_id": 1,
+      "user_id": 3,
       "route_id": 1,
       "bus_id": 1,
-      "name": "Thet Htoo Zaw",
-      "phone": "09402591482",
-      "seat_number": 2,
+      "name": "aungko",
+      "phone": "09751939730",
+      "seat_number": 22,
       "status": "booked",
-      "booking_time": "2025-04-22T02:36:04.107Z",
+      "booking_time": "2025-04-22T04:20:30.896Z",
       "id": 53
     },
     {
-      "user_id": 1,
       "route_id": 1,
       "bus_id": 1,
-      "name": "Thet Htoo Zaw",
-      "phone": "09402591482",
-      "seat_number": 2,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 1,
       "status": "booked",
-      "booking_time": "2025-04-22T02:36:04.770Z",
+      "booking_time": "2025-04-22T06:07:47.501Z",
       "id": 54
     },
     {
-      "user_id": 1,
-      "route_id": 1,
-      "bus_id": 1,
-      "name": "Thet Htoo Zaw",
-      "phone": "09402591482",
-      "seat_number": 5,
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
+      "seat_number": 7,
       "status": "booked",
-      "booking_time": "2025-04-22T02:39:49.932Z",
+      "booking_time": "2025-04-22T06:13:24.420Z",
       "id": 55
     },
     {
-      "user_id": 1,
-      "route_id": 1,
-      "bus_id": 1,
-      "name": "Thet Htoo Zaw",
-      "phone": "09402591482",
-      "seat_number": 5,
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
+      "seat_number": 8,
       "status": "booked",
-      "booking_time": "2025-04-22T02:39:50.334Z",
+      "booking_time": "2025-04-22T06:13:24.432Z",
       "id": 56
     },
     {
-      "user_id": 1,
-      "route_id": 1,
-      "bus_id": 1,
-      "name": "Thet Htoo Zaw",
-      "phone": "09402591482",
-      "seat_number": 5,
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
+      "seat_number": 10,
       "status": "booked",
-      "booking_time": "2025-04-22T02:39:51.682Z",
+      "booking_time": "2025-04-22T06:19:53.521Z",
       "id": 57
+    },
+    {
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
+      "seat_number": 11,
+      "status": "booked",
+      "booking_time": "2025-04-22T06:19:53.534Z",
+      "id": 58
     },
     {
       "route_id": 3,
       "bus_id": 3,
-      "seat_number": 6,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 14,
       "status": "booked",
-      "booking_time": "2025-04-22T15:10:02.859Z",
-      "id": 58
-    },
-    {
-      "route_id": 1,
-      "bus_id": 1,
-      "seat_number": 9,
-      "status": "booked",
-      "booking_time": "2025-04-22T15:20:18.187Z",
+      "booking_time": "2025-04-22T06:23:29.401Z",
       "id": 59
     },
     {
-      "route_id": 1,
-      "bus_id": 1,
-      "seat_number": 7,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 13,
       "status": "booked",
-      "booking_time": "2025-04-22T15:33:17.872Z",
+      "booking_time": "2025-04-22T06:23:29.390Z",
       "id": 60
     },
     {
-      "route_id": 1,
-      "bus_id": 1,
-      "seat_number": 8,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 16,
       "status": "booked",
-      "booking_time": "2025-04-22T15:33:17.876Z",
+      "booking_time": "2025-04-22T06:26:38.246Z",
       "id": 61
     },
     {
-      "route_id": 1,
-      "bus_id": 1,
-      "seat_number": 10,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 17,
       "status": "booked",
-      "booking_time": "2025-04-22T15:40:53.018Z",
+      "booking_time": "2025-04-22T06:26:38.252Z",
       "id": 62
     },
     {
-      "route_id": 1,
-      "bus_id": 1,
-      "seat_number": 11,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 19,
       "status": "booked",
-      "booking_time": "2025-04-22T15:40:53.020Z",
+      "booking_time": "2025-04-22T06:34:30.122Z",
       "id": 63
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 20,
+      "status": "booked",
+      "booking_time": "2025-04-22T06:34:30.130Z",
+      "id": 64
+    },
+    {
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
+      "seat_number": 22,
+      "status": "booked",
+      "booking_time": "2025-04-22T06:37:28.656Z",
+      "id": 65
+    },
+    {
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
+      "seat_number": 23,
+      "status": "booked",
+      "booking_time": "2025-04-22T06:37:28.669Z",
+      "id": 66
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 26,
+      "status": "booked",
+      "booking_time": "2025-04-22T06:55:17.602Z",
+      "id": 67
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 25,
+      "status": "booked",
+      "booking_time": "2025-04-22T06:55:17.586Z",
+      "id": 68
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-04-22T07:56:15.556Z",
+      "id": 69
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-04-22T07:56:49.975Z",
+      "id": 70
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 2,
+      "status": "booked",
+      "booking_time": "2025-04-22T07:58:23.626Z",
+      "id": 71
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:38.901Z",
+      "id": 72
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:16.887Z",
+      "id": 73
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:37.853Z",
+      "id": 74
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:39.091Z",
+      "id": 75
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:39.097Z",
+      "id": 76
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:39.149Z",
+      "id": 77
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:02:39.237Z",
+      "id": 78
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 28,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:10:54.345Z",
+      "id": 79
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 29,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:10:54.351Z",
+      "id": 80
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "TZ",
+      "phone": "096969693969",
+      "seat_number": 6,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:15:07.055Z",
+      "id": 81
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AP",
+      "phone": "09788112816",
+      "seat_number": 6,
+      "status": "booked",
+      "booking_time": "2025-04-22T08:15:05.879Z",
+      "id": 82
+    },
+    {
+      "route_id": 3,
+      "bus_id": 3,
+      "seat_number": 9,
+      "status": "booked",
+      "booking_time": "2025-04-23T02:34:23.045Z",
+      "id": 83
     },
     {
       "route_id": 1,
       "bus_id": 1,
+      "seat_number": 4,
+      "status": "booked",
+      "booking_time": "2025-04-23T02:38:08.326Z",
+      "id": 84
+    },
+    {
+      "route_id": 1,
+      "bus_id": 1,
+      "seat_number": 5,
+      "status": "booked",
+      "booking_time": "2025-04-23T02:38:08.340Z",
+      "id": 85
+    },
+    {
+      "user_id": 3,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "Kirra",
+      "phone": "09788112816",
       "seat_number": 12,
       "status": "booked",
-      "booking_time": "2025-04-22T15:40:53.020Z",
-      "id": 64
+      "booking_time": "2025-04-23T03:27:43.351Z",
+      "id": 86
     }
   ],
   "seat_map": [
@@ -589,19 +820,13 @@
       "bus_id": 1,
       "route_id": 1,
       "seats_taken": [
-        2,
-        2,
-        5,
-        5,
-        5,
-        9,
-        7,
-        8,
-        10,
-        11,
-        12
+        22,
+        23,
+        1,
+        4,
+        5
       ],
-      "available_seats": 19
+      "available_seats": 25
     },
     {
       "id": 2,
@@ -611,9 +836,37 @@
         1,
         3,
         4,
-        6
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        28,
+        29,
+        6,
+        9,
+        12
       ],
-      "available_seats": 44
+      "available_seats": 16
     },
     {
       "id": 3,
@@ -1006,50 +1259,139 @@
     {
       "ticketId": [
         53,
-        54
+        52
       ],
-      "invoiceNumber": "20250422-9904",
+      "invoiceNumber": "20250422-7607",
       "id": 1
     },
     {
       "ticketId": [
-        55,
-        56,
-        57
+        54
       ],
-      "invoiceNumber": "20250422-3898",
+      "invoiceNumber": "20250422-9551",
       "id": 2
     },
     {
       "ticketId": [
-        58
+        55,
+        56
       ],
-      "invoiceNumber": "20250422-5516",
+      "invoiceNumber": "20250422-2068",
       "id": 3
     },
     {
       "ticketId": [
-        59
+        57,
+        58
       ],
-      "invoiceNumber": "20250422-289",
+      "invoiceNumber": "20250422-2022",
       "id": 4
     },
     {
       "ticketId": [
         60,
-        61
+        59
       ],
-      "invoiceNumber": "20250422-8226",
+      "invoiceNumber": "20250422-3811",
       "id": 5
     },
     {
       "ticketId": [
-        62,
+        61,
+        62
+      ],
+      "invoiceNumber": "20250422-3853",
+      "id": 6
+    },
+    {
+      "ticketId": [
         63,
         64
       ],
-      "invoiceNumber": "20250422-3653",
-      "id": 6
+      "invoiceNumber": "20250422-912",
+      "id": 7
+    },
+    {
+      "ticketId": [
+        65,
+        66
+      ],
+      "invoiceNumber": "20250422-8343",
+      "id": 8
+    },
+    {
+      "ticketId": [
+        68,
+        67
+      ],
+      "invoiceNumber": "20250422-1704",
+      "id": 9
+    },
+    {
+      "ticketId": [
+        69,
+        70,
+        71
+      ],
+      "invoiceNumber": "20250422-3914",
+      "id": 10
+    },
+    {
+      "ticketId": [
+        73,
+        74,
+        72,
+        75,
+        76,
+        77,
+        78
+      ],
+      "invoiceNumber": "20250422-9733",
+      "id": 11
+    },
+    {
+      "ticketId": [
+        79,
+        80
+      ],
+      "invoiceNumber": "20250422-7349",
+      "id": 12
+    },
+    {
+      "ticketId": [
+        81
+      ],
+      "invoiceNumber": "20250422-1546",
+      "id": 13
+    },
+    {
+      "ticketId": [
+        82
+      ],
+      "invoiceNumber": "20250422-4866",
+      "id": 14
+    },
+    {
+      "ticketId": [
+        83
+      ],
+      "invoiceNumber": "20250423-1355",
+      "id": 15
+    },
+    {
+      "ticketId": [
+        84,
+        85
+      ],
+      "invoiceNumber": "20250423-4590",
+      "id": 16
+    },
+    {
+      "ticketId": [
+        86
+      ],
+      "invoiceNumber": "20250423-9154",
+      "id": 17
     }
   ]
 }
