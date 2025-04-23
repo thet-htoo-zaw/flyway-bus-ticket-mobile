@@ -1,6 +1,18 @@
 {
   "users": [
     {
+      "id": 1,
+      "email": "admin@gmail.com",
+      "password": "$2b$10$7Uypk.X0QgSKeTlp02yRCuEOaFZmdGmLCqiVq1WaRD8.9jNw6zQA.",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "email": "staff@gmail.com",
+      "password": "$2b$10$VxyciTvMVkEjjLhF/xb.LeewVzylMSYNRiQSW3yU98MzJ3tFLMn1C",
+      "role": "staff"
+    },
+    {
       "email": "abhi.kirra@gmail.com",
       "password": "$2b$10$eIIlVF83mzZ95.yc5GN1qOi7kNgStW6Q6NX92poVqlw9pqdLLMf6m",
       "name": "Kirra",
@@ -31,6 +43,15 @@
       "name": "Thet Htoo Zaw",
       "phone": "09402591482",
       "id": 6
+    },
+    {
+      "email": "thenextlevelplayer2021@gmail.com",
+      "password": "$2b$10$VnZMVbxqdG500U8Ll1XkWOwvemb0JpokU.jhigtH9MXUx6KutJkpS",
+      "name": "AdemonNaing",
+      "phone": "09751939730",
+      "id": 7,
+      "gender": "female",
+      "nationality": "Thailand"
     }
   ],
   "buses": [
@@ -68,6 +89,13 @@
       "licensePlate": "BBB-2223",
       "totalSeats": 36,
       "model": "Volvo B89"
+    },
+    {
+      "id": 6,
+      "name": "FlyWay-4",
+      "licensePlate": "NNN-1234",
+      "totalSeats": 36,
+      "model": "Volve B87"
     }
   ],
   "routes": [
@@ -75,8 +103,8 @@
       "id": 1,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-04-23T08:00:00Z",
-      "arrival_time": "2025-04-23T12:00:00Z",
+      "departure_time": "2025-04-23T10:30:00.000Z",
+      "arrival_time": "2025-04-24T06:13",
       "ticket_price": 40000,
       "bus_id": 1
     },
@@ -84,91 +112,64 @@
       "id": 2,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-04-24T08:00:00Z",
-      "arrival_time": "2025-04-24T12:00:00Z",
+      "departure_time": "2025-04-23T12:30:00.000Z",
+      "arrival_time": "2025-04-24T08:13",
       "ticket_price": 50000,
-      "bus_id": 1
+      "bus_id": 2
     },
     {
       "id": 3,
       "from_terminal_id": 1,
       "to_terminal_id": 2,
-      "departure_time": "2025-04-23T21:30",
-      "arrival_time": "2025-04-23T08:24",
-      "ticket_price": 80000,
+      "departure_time": "2025-04-23T12:30:00.000Z",
+      "arrival_time": "2025-04-24T08:13",
+      "ticket_price": 60000,
       "bus_id": 3
     },
     {
       "id": 4,
       "from_terminal_id": 1,
-      "to_terminal_id": 3,
-      "departure_time": "2025-04-23T02:30:00.000Z",
-      "arrival_time": "2025-04-23T19:54",
+      "to_terminal_id": 5,
+      "departure_time": "2025-04-23T12:30:00.000Z",
+      "arrival_time": "2025-04-24T05:54",
       "ticket_price": 70000,
       "bus_id": 4
     },
     {
       "id": 5,
-      "from_terminal_id": 1,
-      "to_terminal_id": 5,
-      "departure_time": "2025-03-07T02:30:00.000Z",
-      "arrival_time": "2025-03-07T19:54",
+      "from_terminal_id": 2,
+      "to_terminal_id": 1,
+      "departure_time": "2025-04-23T01:30:00.000Z",
+      "arrival_time": "2025-04-23T21:13",
       "ticket_price": 60000,
-      "bus_id": 2
+      "bus_id": 5
     },
     {
       "id": 6,
-      "from_terminal_id": 4,
-      "to_terminal_id": 5,
-      "departure_time": "2025-03-08T02:30:00.000Z",
-      "arrival_time": "2025-03-08T18:45",
-      "ticket_price": 60000,
-      "bus_id": 4
+      "from_terminal_id": 2,
+      "to_terminal_id": 1,
+      "departure_time": "2025-04-24T11:00:00.000Z",
+      "arrival_time": "2025-04-25T06:43",
+      "ticket_price": 50000,
+      "bus_id": 1
     },
     {
       "id": 7,
       "from_terminal_id": 1,
-      "to_terminal_id": 2,
-      "departure_time": "2025-03-08T10:30:00.000Z",
-      "arrival_time": "2025-03-09T06:13",
-      "ticket_price": 70000,
-      "bus_id": 5
+      "to_terminal_id": 3,
+      "departure_time": "2025-04-23T01:30:00.000Z",
+      "arrival_time": "2025-04-23T16:26",
+      "ticket_price": 30000,
+      "bus_id": 6
     },
     {
       "id": 8,
-      "from_terminal_id": 3,
-      "to_terminal_id": 2,
-      "departure_time": "2025-03-27T23:30:00.000Z",
-      "arrival_time": "2025-03-28T12:47",
-      "ticket_price": 40000,
-      "bus_id": 1
-    },
-    {
-      "id": 9,
-      "from_terminal_id": 2,
-      "to_terminal_id": 4,
-      "departure_time": "2025-03-29T01:00:00.000Z",
-      "arrival_time": "2025-03-29T19:42",
-      "ticket_price": 40000,
-      "bus_id": 1
-    },
-    {
-      "id": 10,
       "from_terminal_id": 1,
-      "to_terminal_id": 4,
-      "departure_time": "2025-03-08T00:30:00.000Z",
-      "arrival_time": "2025-03-08T10:12",
-      "ticket_price": 40000,
-      "bus_id": 2
-    },
-    {
-      "id": 11,
-      "from_terminal_id": 4,
-      "to_terminal_id": 1,
-      "departure_time": "2025-03-08T15:30:00.000Z",
-      "arrival_time": "2025-03-09T11:13",
-      "ticket_price": 40000,
-      "bus_id": 2
+      "to_terminal_id": 19,
+      "departure_time": "2025-04-24T12:30:00.000Z",
+      "arrival_time": "2025-04-25T05:24",
+      "ticket_price": 80000,
+      "bus_id": 6
     }
   ],
   "tickets": [
@@ -812,6 +813,61 @@
       "status": "booked",
       "booking_time": "2025-04-23T03:27:43.351Z",
       "id": 86
+    },
+    {
+      "user_id": 7,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Ademon",
+      "phone": "09751939730",
+      "seat_number": 7,
+      "status": "booked",
+      "booking_time": "2025-04-23T04:19:12.840Z",
+      "id": 87
+    },
+    {
+      "user_id": 7,
+      "route_id": 1,
+      "bus_id": 1,
+      "name": "Ademon",
+      "phone": "09751939730",
+      "seat_number": 8,
+      "status": "booked",
+      "booking_time": "2025-04-23T04:19:12.855Z",
+      "id": 88
+    },
+    {
+      "user_id": 7,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AdemonNaing",
+      "phone": "09751939730",
+      "seat_number": 46,
+      "status": "booked",
+      "booking_time": "2025-04-23T04:57:59.970Z",
+      "id": 89
+    },
+    {
+      "user_id": 7,
+      "route_id": 3,
+      "bus_id": 3,
+      "name": "AdemonNaing",
+      "phone": "09751939730",
+      "seat_number": 47,
+      "status": "booked",
+      "booking_time": "2025-04-23T04:57:59.988Z",
+      "id": 90
+    },
+    {
+      "user_id": 6,
+      "route_id": 2,
+      "bus_id": 2,
+      "name": "Thet Htoo Zaw",
+      "phone": "09402591482",
+      "seat_number": 21,
+      "status": "booked",
+      "booking_time": "2025-04-23T06:38:08.616Z",
+      "id": 91
     }
   ],
   "seat_map": [
@@ -819,158 +875,60 @@
       "id": 1,
       "bus_id": 1,
       "route_id": 1,
-      "seats_taken": [
-        22,
-        23,
-        1,
-        4,
-        5
-      ],
-      "available_seats": 25
+      "seats_taken": [],
+      "available_seats": 30
     },
     {
       "id": 2,
-      "bus_id": 3,
-      "route_id": 3,
+      "bus_id": 2,
+      "route_id": 2,
       "seats_taken": [
-        1,
-        3,
-        4,
-        7,
-        8,
-        10,
-        11,
-        13,
-        14,
-        16,
-        17,
-        19,
-        20,
-        22,
-        23,
-        25,
-        26,
-        2,
-        2,
-        2,
-        5,
-        5,
-        5,
-        5,
-        5,
-        5,
-        5,
-        28,
-        29,
-        6,
-        9,
-        12
+        21
       ],
-      "available_seats": 16
+      "available_seats": 35
     },
     {
       "id": 3,
-      "bus_id": 4,
-      "route_id": 4,
+      "bus_id": 3,
+      "route_id": 3,
       "seats_taken": [
-        1,
-        2,
-        16
+        46,
+        47
       ],
-      "available_seats": 33
+      "available_seats": 46
     },
     {
       "id": 4,
-      "bus_id": 2,
-      "route_id": 5,
-      "seats_taken": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        12,
-        11,
-        10,
-        9,
-        8,
-        7,
-        13,
-        14
-      ],
-      "available_seats": 22
+      "bus_id": 4,
+      "route_id": 4,
+      "seats_taken": [],
+      "available_seats": 36
     },
     {
       "id": 5,
-      "bus_id": 4,
-      "route_id": 6,
-      "seats_taken": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30
-      ],
-      "available_seats": 6
+      "bus_id": 5,
+      "route_id": 5,
+      "seats_taken": [],
+      "available_seats": 36
     },
     {
       "id": 6,
-      "bus_id": 5,
+      "bus_id": 1,
+      "route_id": 6,
+      "seats_taken": [],
+      "available_seats": 30
+    },
+    {
+      "id": 7,
+      "bus_id": 6,
       "route_id": 7,
       "seats_taken": [],
       "available_seats": 36
     },
     {
-      "id": 7,
-      "bus_id": 1,
-      "route_id": 8,
-      "seats_taken": [],
-      "available_seats": 30
-    },
-    {
       "id": 8,
-      "bus_id": 1,
-      "route_id": 9,
-      "seats_taken": [],
-      "available_seats": 30
-    },
-    {
-      "id": 9,
-      "bus_id": 2,
-      "route_id": 10,
-      "seats_taken": [],
-      "available_seats": 36
-    },
-    {
-      "id": 10,
-      "bus_id": 2,
-      "route_id": 11,
+      "bus_id": 6,
+      "route_id": 8,
       "seats_taken": [],
       "available_seats": 36
     }
@@ -1224,138 +1182,44 @@
       "title": "🚌 Special Promo for Riders!",
       "message": "Get 15% off for trips from Yangon to Mandalay starting today. Limited time offer!",
       "date": "10 Apr 2025 at 9:00 AM",
-      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+      "image": "https://img.freepik.com/premium-vector/special-promo-logo-symbol-icon-vector-illustration-design_757387-6005.jpg"
     },
     {
       "id": 2,
       "title": "📢 Schedule Update Notice",
       "message": "The trip from Yangon to Naypyitaw on April 11, 2025 has been rescheduled from 9:00 AM to 10:30 AM.",
       "date": "09 Apr 2025 at 6:00 PM",
-      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+      "image": "https://thepirateer.com/wp-content/uploads/2017/04/73bd2340749f4d5f-8589e64aca-schedulechange-600x338.jpg"
     },
     {
       "id": 3,
       "title": "🎉 Member Points Triple Day!",
       "message": "Today only, members will earn 3x points for every ride. Points will be credited automatically.",
       "date": "08 Apr 2025 at 8:00 AM",
-      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+      "image": "https://thumbs.dreamstime.com/b/illustration-triple-points-text-buffered-white-background-triple-points-text-buffered-107642639.jpg"
     },
     {
       "id": 4,
       "title": "🚐 New VIP Express Buses Arrived!",
       "message": "Enjoy your journey with our newly upgraded VIP express buses offering enhanced comfort and safety.",
       "date": "07 Apr 2025 at 3:00 PM",
-      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+      "image": "https://res.klook.com/image/upload/c_fill,w_750,h_563/q_80/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/oxhocrnm9onwupazvdjw.jpg"
     },
     {
       "id": 5,
       "title": "❗ Road Block Due to Heavy Rain",
       "message": "The road between Bago and Taungoo is currently blocked due to flooding. Some trips may be canceled or delayed.",
       "date": "07 Apr 2025 at 7:00 AM",
-      "image": "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=80"
+      "image": "https://globalnews.ca/wp-content/uploads/2019/07/gettyimages-157336168-e1563563337968.jpg?quality=85&strip=all"
     }
   ],
   "invoice": [
-    {
-      "ticketId": [
-        53,
-        52
-      ],
-      "invoiceNumber": "20250422-7607",
-      "id": 1
-    },
     {
       "ticketId": [
         54
       ],
       "invoiceNumber": "20250422-9551",
       "id": 2
-    },
-    {
-      "ticketId": [
-        55,
-        56
-      ],
-      "invoiceNumber": "20250422-2068",
-      "id": 3
-    },
-    {
-      "ticketId": [
-        57,
-        58
-      ],
-      "invoiceNumber": "20250422-2022",
-      "id": 4
-    },
-    {
-      "ticketId": [
-        60,
-        59
-      ],
-      "invoiceNumber": "20250422-3811",
-      "id": 5
-    },
-    {
-      "ticketId": [
-        61,
-        62
-      ],
-      "invoiceNumber": "20250422-3853",
-      "id": 6
-    },
-    {
-      "ticketId": [
-        63,
-        64
-      ],
-      "invoiceNumber": "20250422-912",
-      "id": 7
-    },
-    {
-      "ticketId": [
-        65,
-        66
-      ],
-      "invoiceNumber": "20250422-8343",
-      "id": 8
-    },
-    {
-      "ticketId": [
-        68,
-        67
-      ],
-      "invoiceNumber": "20250422-1704",
-      "id": 9
-    },
-    {
-      "ticketId": [
-        69,
-        70,
-        71
-      ],
-      "invoiceNumber": "20250422-3914",
-      "id": 10
-    },
-    {
-      "ticketId": [
-        73,
-        74,
-        72,
-        75,
-        76,
-        77,
-        78
-      ],
-      "invoiceNumber": "20250422-9733",
-      "id": 11
-    },
-    {
-      "ticketId": [
-        79,
-        80
-      ],
-      "invoiceNumber": "20250422-7349",
-      "id": 12
     },
     {
       "ticketId": [
@@ -1380,18 +1244,25 @@
     },
     {
       "ticketId": [
-        84,
-        85
-      ],
-      "invoiceNumber": "20250423-4590",
-      "id": 16
-    },
-    {
-      "ticketId": [
         86
       ],
       "invoiceNumber": "20250423-9154",
       "id": 17
+    },
+    {
+      "ticketId": [
+        89,
+        90
+      ],
+      "invoiceNumber": "20250423-9238",
+      "id": 18
+    },
+    {
+      "ticketId": [
+        91
+      ],
+      "invoiceNumber": "20250423-9020",
+      "id": 19
     }
   ]
 }

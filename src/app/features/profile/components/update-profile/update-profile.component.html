@@ -61,11 +61,11 @@
       </mat-select>
     </mat-form-field>
 
-    <div *ngIf="editEnabled" class="ion-padding-top">
-      <ion-button expand="block" color="primary" (click)="onUpdateProfile()">
+    <div *ngIf="editEnabled" class="button-row ion-padding-top">
+      <ion-button shape="round" color="primary" (click)="onUpdateProfile()">
         {{ 'PROFILE.SAVE' | translate }}
       </ion-button>
-      <ion-button expand="block" color="medium" (click)="onClose()">
+      <ion-button shape="round" color="medium" (click)="onClose()">
         {{ 'PROFILE.CANCEL' | translate }}
       </ion-button>
     </div>
