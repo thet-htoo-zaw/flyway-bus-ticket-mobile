@@ -83,7 +83,6 @@ export class TrackingPage implements OnInit {
           this._toastService.error('No ticket found with provided details.');
         }
       },
-      error: () => this._toastService.error('Could not connect to server! Please wait patiently and try again.')
     });
   }
 

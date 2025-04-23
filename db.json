@@ -15,6 +15,13 @@
       "name": "TEST",
       "phone": "09123456789",
       "id": 2
+    },
+    {
+      "email": "aungkokonaing118@gmail.com",
+      "password": "$2a$10$NXW5JhKO6nKf9eM2g0eGXuX4mQGFHtrNizV1Qx6oquUaxabrbgxl6",
+      "name": "AUNG KO KO NAING",
+      "phone": "09751939730",
+      "id": 3
     }
   ],
   "buses": [
@@ -167,10 +174,10 @@
       "confirmed_by_staff": true
     },
     {
-      "user_id": "1",
+      "user_id": "3",
       "route_id": 3,
-      "name": "Thet Htoo Zaw",
-      "phone": "09 12345678",
+      "name": "AUNG KO KO NAING",
+      "phone": "09751939730",
       "bus_id": 3,
       "seat_number": 1,
       "status": "booked",

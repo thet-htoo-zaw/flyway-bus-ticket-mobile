@@ -5,7 +5,7 @@ import { Route } from 'src/app/core/models/route.models';
 import { Terminal } from 'src/app/core/models/terminal.models';
 import { Ticket } from 'src/app/core/models/ticket.models';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PopoverController } from '@ionic/angular';
+import { NavController, PopoverController } from '@ionic/angular';
 import { FileDownloadService } from 'src/app/core/services/file-download.service';
 import { ToastService } from 'src/app/core/services/toast.service';
 import { TrackingService } from 'src/app/core/services/tracking.service';
@@ -35,7 +35,8 @@ export class ViewDetailsPage implements OnInit {
     private _fileDownloadServie: FileDownloadService,
     private _toastService: ToastService,
     private _popoverCrl: PopoverController,
-    private _router: Router
+    private _router: Router,
+    private navCtrl:NavController
   ) { }
 
   ngOnInit() {
@@ -124,6 +125,10 @@ export class ViewDetailsPage implements OnInit {
     } else if (data?.action === 'Tracking') {
       this._router.navigate(['/tabs/tracking']);
     }
+  }
+
+  goBack(){
+    this.navCtrl.back();
   }
 
 

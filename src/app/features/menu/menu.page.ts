@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { NavController } from '@ionic/angular';
 
 @Component({
   selector: 'app-menu',
@@ -10,7 +11,8 @@ import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 export class MenuPage implements OnInit {
 
   constructor(
-    private iab: InAppBrowser
+    private iab: InAppBrowser,
+    private navCtrl : NavController
   ) { }
 
   ngOnInit() {
@@ -18,6 +20,10 @@ export class MenuPage implements OnInit {
 
   goToCareers() {
     this.iab.create('https://blue-stone.net/','_system');
+  }
+
+  goBack(){
+    this.navCtrl.back();
   }
 
 }
