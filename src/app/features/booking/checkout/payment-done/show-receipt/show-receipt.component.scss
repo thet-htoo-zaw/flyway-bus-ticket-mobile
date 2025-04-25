@@ -1,5 +1,5 @@
 .receipt-page {
-  background-color: var(--ion-color-light); 
+  background-color: var(--ion-color-light);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -12,101 +12,126 @@
   height: 100%;
   z-index: 9999;
 
+  font-size: 1.05rem; // slightly increased for Burmese readability
+
   .header {
     text-align: center;
     margin-top: 2rem;
 
     .title {
-      font-size: 2.5rem;
+      font-size: 2.8rem;
       font-weight: bold;
-      color: #ffffff;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.3rem;
     }
 
     .subtitle {
-      font-size: 0.9rem;
-      color: #d0e8ff;
+      font-size: 1.1rem;
+      color: var(--ion-color-light);
+      font-weight: 500;
     }
   }
 
   .summary-container {
     background-color: var(--ion-color-primary);
-    border-radius: 12px;
-    padding: 1rem;
+    border-radius: 16px;
+    padding: 1.2rem;
     margin: 2rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
     .route-name {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
 
       .route-name-and-time {
         display: flex;
         flex-direction: column;
+        text-align: center;
 
         .name {
           font-weight: bold;
+          font-size: 1.1rem;
+          color: white;
         }
 
         .time {
-          font-size: 0.9rem;
+          font-size: 0.95rem;
           color: #e0e0e0;
         }
       }
 
       ion-icon {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
         color: white;
       }
     }
 
     .summary-row {
+      padding: 0.4rem 0;
+
       .label {
         font-weight: 500;
-        color: #cfdffb;
+        color: #d0e8ff;
+        font-size: 1rem;
       }
 
       .value {
         font-weight: 600;
-      }
-
-      .seat-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-
-        ion-chip {
-          --color: white;
-          --background: #0056b3;
-        }
+        color: #ffffff;
+        font-size: 1.05rem;
+        word-break: break-word;
       }
     }
   }
 
   .attention-msg {
-    background: #ffdd57;
-    color: #222;
+    background: #fff3cd;
+    color: #856404;
     text-align: center;
     padding: 1rem;
     border-radius: 10px;
-    font-weight: bold;
-    margin-bottom: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 
   .button-group {
     display: flex;
     gap: 1rem;
-    margin-bottom: 2rem;
     justify-content: center;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
 
     ion-button {
-      font-size: 1rem;
+      --border-radius: 14px;
+      --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --padding-start: 1rem;
+      --padding-end: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+
+      ion-icon {
+        margin-right: 0.5rem;
+        font-size: 1.2rem;
+      }
+    }
+
+    ion-button:first-child {
+      --background: var(--ion-color-secondary);
+      --color: white;
+    }
+
+    ion-button:last-child {
+      --background: var(--ion-color-success);
+      --color: white;
     }
   }
 }
 
+// This is for the hidden div used to capture the receipt as image
 #receipt-capture {
   display: none;
   position: fixed;

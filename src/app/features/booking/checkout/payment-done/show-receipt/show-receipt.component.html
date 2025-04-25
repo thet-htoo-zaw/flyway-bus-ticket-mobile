@@ -71,8 +71,14 @@
   </div>
 
   <div id="buttons" class="button-group">
-    <ion-button expand="block" color="light" (click)="saveReceipt()">{{"PAYMENT_PAGE.SAVE_RECEIPT" | translate}}</ion-button>
-    <ion-button expand="block" color="secondary" (click)="routeToBooking()">{{"PAYMENT_PAGE.DONE" | translate}}</ion-button>
+    <ion-button expand="block" color="light" (click)="saveReceipt()">
+      <ion-icon name="download-outline" slot="start"></ion-icon>
+      {{"PAYMENT_PAGE.SAVE_RECEIPT" | translate}}
+    </ion-button>
+    <ion-button expand="block" color="secondary" (click)="routeToBooking()">
+      <ion-icon name="checkmark-done-outline" slot="start"></ion-icon>
+      {{"PAYMENT_PAGE.DONE" | translate}}
+    </ion-button>
   </div>
 
 </div>
