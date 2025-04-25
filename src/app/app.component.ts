@@ -5,6 +5,7 @@ import { Platform } from '@ionic/angular';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { SplashScreen } from '@capacitor/splash-screen';
 
 register();
 @Component({
@@ -15,6 +16,9 @@ register();
 })
 export class AppComponent {
   constructor(private languageService: LanguageService, private platform: Platform, private router: Router) {
+    
+    this.loadSplash();
+
     this.languageService.initlanguage();
     const defaultLang = this.languageService.getLanguage();
     this.languageService.setLanguage(defaultLang);
@@ -52,6 +56,15 @@ export class AppComponent {
       console.error(e);
     }
     
+  }
+
+  async loadSplash() {
+    await SplashScreen.hide();
+
+    await SplashScreen.show({
+      showDuration: 2000,
+      autoHide: true,
+    });
   }
   
 }
