@@ -199,6 +199,14 @@ ion-header {
   }
 }
 
-.hide-for-screenshot {
+#saveImage {
+  padding: 20px;
   display: none;
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 100vw;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
 }

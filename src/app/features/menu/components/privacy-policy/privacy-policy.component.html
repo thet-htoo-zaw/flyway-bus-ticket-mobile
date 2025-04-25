@@ -1,1 +1,26 @@
 <app-toolbar-header [heading]="'Privacy Policy'"></app-toolbar-header>
+
+<ion-content >
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Flyway Bus Express Privacy Policy</ion-card-title>
+      </ion-card-header>
+  
+      <ion-card-content>
+        <p>
+          We respect your privacy and are committed to protecting your personal information. Here's how we collect, use, and protect your data.
+        </p>
+  
+        <ion-list lines="none">
+          <ion-item *ngFor="let section of policySections; let i = index" button (click)="toggleSection(i)">
+            <ion-label class="ion-text-wrap">
+              <h2>{{ section.title }}</h2>
+              <p *ngIf="expandedSection === i">{{ section.content }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  
+  </ion-content>
+  

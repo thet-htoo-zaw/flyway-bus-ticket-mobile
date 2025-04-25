@@ -7,13 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { CheckoutPageRoutingModule } from './checkout-routing.module';
 
 import { CheckoutPage } from './checkout.page';
+import { S } from '@angular/core/weak_ref.d-Bp6cSy-X';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    CheckoutPageRoutingModule
+    CheckoutPageRoutingModule,
+    SharedModule
   ],
   declarations: [CheckoutPage],
   exports: [CheckoutPage]

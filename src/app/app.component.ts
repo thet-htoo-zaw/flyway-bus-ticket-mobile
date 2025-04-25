@@ -3,7 +3,9 @@ import { LanguageService } from './core/services/language.service';
 import { register } from 'swiper/element/bundle';
 import { Platform } from '@ionic/angular';
 import { StatusBar, Style } from '@capacitor/status-bar';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
+import { SplashScreen } from '@capacitor/splash-screen';
 
 register();
 @Component({
@@ -14,11 +16,33 @@ register();
 })
 export class AppComponent {
   constructor(private languageService: LanguageService, private platform: Platform, private router: Router) {
+    
+    this.loadSplash();
+
+    this.languageService.initlanguage();
     const defaultLang = this.languageService.getLanguage();
     this.languageService.setLanguage(defaultLang);
     StatusBar.setOverlaysWebView({ overlay: false });
     StatusBar.setBackgroundColor({ color: '#ffffff' });
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
 
+        //add routes where you want to hide ion tab
+        const fullScreenRoutes = [
+          '/tabs/booking/book-ticket/payment-done',
+          '/tabs/booking/book-ticket/payment-failed',
+          '/tabs/booking/book-ticket/payment-successful',
+          '/tabs/booking/book-ticket/show-receipt'
+        ];
+
+        const body = document.body;
+        if (fullScreenRoutes.includes(event.urlAfterRedirects)) {
+          body.classList.add('tabs-hidden');
+        } else {
+          body.classList.remove('tabs-hidden');
+        }
+      });
     
   }
 
@@ -32,6 +56,15 @@ export class AppComponent {
       console.error(e);
     }
     
+  }
+
+  async loadSplash() {
+    await SplashScreen.hide();
+
+    await SplashScreen.show({
+      showDuration: 2000,
+      autoHide: true,
+    });
   }
   
 }

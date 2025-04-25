@@ -179,7 +179,20 @@ ion-header {
   }
   
 
-
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%; // Full height of ion-content
+    text-align: center;
+    color: var(--ion-color-primary);
+  }
+  
+  .loading-text {
+    margin-top: 1rem;
+  }
+  
 
 
 

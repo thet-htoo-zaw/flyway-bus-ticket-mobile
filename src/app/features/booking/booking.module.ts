@@ -34,7 +34,6 @@ import { PaymentPageModule } from './payment/payment.module';
 ],
   providers: [
     MatDatepickerModule,
-    
     SharedModule,
     PaymentPageModule
   ],

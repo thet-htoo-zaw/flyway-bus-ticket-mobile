@@ -1,1 +1,37 @@
 <app-toolbar-header [heading]="'Terms & Conditions'"></app-toolbar-header>
+<ion-content>
+    <ion-card>
+        <ion-card-header>
+            <ion-card-title>Terms & Conditions</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+            <p>
+                Please read these terms and conditions carefully before using Flyway Bus Express services. By booking
+                with us, you agree to follow the rules stated below.
+            </p>
+
+            <ion-list lines="full">
+                <ng-container *ngFor="let section of terms; let i = index">
+                    <ion-item button (click)="toggleSection(i)">
+                        <ion-label>
+                            <h2>{{ section.title }}</h2>
+                        </ion-label>
+                    </ion-item>
+
+                    <ion-row *ngIf="expandedSection === i" class="ion-padding">
+                        <ion-col size="12">
+                            <ion-grid>
+                                <ion-row *ngFor="let point of section.points">
+                                    <ion-col size="12">
+                                        {{ point }}
+                                    </ion-col>
+                                </ion-row>
+                            </ion-grid>
+                        </ion-col>
+                    </ion-row>
+                </ng-container>
+            </ion-list>
+        </ion-card-content>
+    </ion-card>
+</ion-content>

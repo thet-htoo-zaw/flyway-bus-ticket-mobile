@@ -10,9 +10,9 @@
 
       <ion-col size="4" class="center-col" text-center>
         <div class="lang-currency-box">
-          <span class="currency-text" [ngClass]="{'selected': selectedLanguage === 'en'}"
+          <span class="currency-text" [class.selected]="selectedLanguage === 'en'"
             (click)="changeLanguage('en')">EN</span>
-          <span class="currency-text" [ngClass]="{'selected': selectedLanguage === 'mm'}"
+          <span class="currency-text" [class.selected]="selectedLanguage === 'mm'"
             (click)="changeLanguage('mm')">/ MM</span>
           <div class="underline"
             [ngClass]="{'move-en': selectedLanguage === 'en', 'move-mm': selectedLanguage === 'mm'}"></div>

@@ -27,7 +27,7 @@
 
 
 
-  <ion-list *ngIf="filteredRoutes.length > 0" class="ion-no-padding">
+  <ion-list *ngIf="!loading && filteredRoutes.length > 0" class="ion-no-padding">
 
     <ion-item *ngFor="let route of filteredRoutes" class="route-info-card" (click)="goToBooking(route.id)">
       <ion-label class="route-info-label">
@@ -61,15 +61,23 @@
         </div>
         <div class="price">
           <ion-icon name="cash-outline"></ion-icon>
-          <span class="price-value">{{route.ticket_price}} MMK</span>
+          <span class="price-value">{{route.ticket_price | currency:'MMK '}}</span>
         </div>
       </ion-label>
     </ion-item>
   </ion-list>
 
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <div class="loading-text">
+      <strong>{{ "BOOKING.LOADING" | translate }}</strong>
+      <p>{{ "BOOKING.FETCHING_ROUTES" | translate }}</p>
+    </div>
+  </div>
+  
 
 
-  <div *ngIf="filteredRoutes.length == 0" class="no-results">
+  <div *ngIf="!loading && filteredRoutes.length == 0" class="no-results">
     <img src="assets/images/bus-not-found.png" alt="">
 
 

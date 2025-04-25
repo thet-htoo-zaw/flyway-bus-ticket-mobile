@@ -2,37 +2,50 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, switchMap } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { Point } from '../models/point.model';
+import { UserPoints } from '../models/user-points';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class PointService {
 
-  private pointUrl = environment.apiUrl + '/points';
+  private pointUrl = environment.apiUrl + '/userpoints';
 
   constructor(private http: HttpClient) { }
 
-  getUserPoints(userId: number): Observable<Point | null> {
-    return this.http.get<Point[]>(`${this.pointUrl}?user_id=${userId}`).pipe(
+  getUserPoints(userId: number): Observable<UserPoints | null> {
+    return this.http.get<UserPoints[]>(`${this.pointUrl}?id=${userId}`).pipe(
       switchMap(points => points.length ? [points[0]] : [null])
     )
   }
 
-  updatedUserPoints(userId: number, newPoints: number): Promise<void> {
+  updatedUserPoints(userId: number, pointsEarned: number, pointsRedeemed: number): Promise<void> {
     return this.getUserPoints(userId).toPromise().then(userPoint => {
       if (userPoint) {
+
+        const updated = {
+          total_points: userPoint.total_points + pointsEarned - pointsRedeemed,
+          redeemed_points: userPoint.redeemed_points + pointsRedeemed
+        }
+
         return this.http
-          .patch(`${this.pointUrl}/${userPoint.id}`, { points: newPoints })
+          .patch(`${this.pointUrl}/${userPoint.user_id}`, updated)
           .toPromise()
           .then(() => { });
       } else {
+
+        const newUserPoints: UserPoints = {
+          user_id: userId,
+          total_points: pointsEarned - pointsRedeemed,
+          redeemed_points: pointsRedeemed
+        }
         return this.http
-          .post(`${this.pointUrl}`, { user_id: userId, points: newPoints })
+          .post(`${this.pointUrl}`, newUserPoints)
           .toPromise()
           .then(() => { });
       }
-    })
+    });
   }
 
 }

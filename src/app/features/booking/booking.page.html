@@ -2,25 +2,35 @@
 <ion-content #content color="" class="ion-content">
     <ion-card>
         <form action="" class="journey-form" [formGroup]="journeyForm" (submit)="submit()">
+            <div class="origin-field-with-button">
+                <mat-form-field appearance="outline" class="form-field" >
+                    <mat-icon matSuffix>directions_bus</mat-icon>
+                    <mat-label>{{ "BOOKING.ORIGIN_INPUT" | translate }}</mat-label>
+                    <mat-select formControlName="origin" (click)="fetchRoutes()">
+                        <mat-option *ngFor="let city of filterFromTerminals" [value]="city.id">
+                            {{ "TERMINALS." + city.name | translate }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="journeyForm?.get('origin')?.hasError('required')">
+                        {{ "BOOKING.ORIGIN_REQUIRED" |
+                        translate}}
+                    </mat-error>
 
-            <mat-form-field appearance="outline" class="form-field">
-                <mat-icon matSuffix>directions_bus</mat-icon>
-                <mat-label>{{ "BOOKING.ORIGIN_INPUT" | translate }}</mat-label>
-                <mat-select formControlName="origin">
-                    <mat-option *ngFor="let city of filterFromTerminals" [value]="city.id">
-                        {{ "TERMINALS." + city.name | translate }}
-                    </mat-option>
-                </mat-select>
-                <mat-error *ngIf="journeyForm?.get('origin')?.hasError('required')">
-                    {{ "BOOKING.ORIGIN_REQUIRED" |
-                    translate}}
-                </mat-error>
-            </mat-form-field>
-            <mat-form-field appearance="outline" class="form-field">
+
+                </mat-form-field>
+                <button mat-icon-button type="button" (click)="reverseRoute()" class="reverse-button"
+                    [disabled]="!journeyForm.get('origin')?.value && !journeyForm.get('destination')?.value"
+                    aria-label="Reverse Route">
+                    <ion-icon name="swap-vertical-outline"></ion-icon>
+                </button>
+
+            </div>
+
+            <mat-form-field appearance="outline" class="form-field" onclick="fetchCities()">
                 <mat-icon matSuffix>location_on</mat-icon>
                 <mat-label>{{ 'BOOKING.DESTINATION_INPUT' | translate }}</mat-label>
 
-                <mat-select formControlName="destination">
+                <mat-select formControlName="destination" (click)="fetchRoutes()">
                     <mat-option *ngFor="let city of filterToTerminals" [value]="city.id">
                         {{ 'TERMINALS.' + city.name | translate }}
                     </mat-option>

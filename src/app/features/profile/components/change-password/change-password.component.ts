@@ -72,7 +72,7 @@ export class ChangePasswordComponent implements OnInit {
     }
 
     this.authService.changePassword(oldPassword, newPassword).subscribe({
-      next: async () => {
+      next: async (res) => {
         const message = await firstValueFrom(this.translate.get('CHANGE_PASSWORD.UPDATED_SUCCESS'));
         await this.showToast(message, 'success');
         this.passwordForm.reset();
@@ -86,6 +86,19 @@ export class ChangePasswordComponent implements OnInit {
       }
     });
   }
+
+  // this.authService.changePassword(oldPwd, newPwd).subscribe({
+  //   next: async ({ message }) => {
+  //     // only runs on status 200
+  //     const toastMsg = await firstValueFrom(this.translate.get(message));
+  //     await this.showToast(toastMsg, 'success');
+  //   },
+  //   error: async (err: Error) => {
+  //     // runs on HTTP 400/other
+  //     const toastMsg = await firstValueFrom(this.translate.get(err.message));
+  //     await this.showToast(toastMsg, 'danger');
+  //   }
+  // });
 
 
 

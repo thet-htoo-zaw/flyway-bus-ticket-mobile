@@ -76,7 +76,7 @@ export class LoginPage implements OnInit {
       const credentials = { email: identifier, password };
       this.authService.login(credentials).subscribe({
         next: () => {
-          document.activeElement instanceof HTMLElement && document.activeElement.blur();
+          this.errorFix();
           this.router.navigate(['/tabs/profile']);
         },
         error: err => {

@@ -24,9 +24,9 @@ export class CheckoutPage implements OnInit {
   @Output() routeChange = new EventEmitter<Route>();
   @Input() bus!: Bus;
   @Output() busChange = new EventEmitter<Bus>();
-  @Input() name!: string;
+  @Input() name?: string;
   @Output() nameChange = new EventEmitter<string>();
-  @Input() phone!: string;
+  @Input() phone?: string;
   @Output() phoneChange = new EventEmitter<string>();
   @Input() seatmap!: SeatMap;
   @Output() seatmapChange = new EventEmitter<SeatMap>();
@@ -38,12 +38,10 @@ export class CheckoutPage implements OnInit {
     console.log(this.name, this.phone)
     this.bookingService.getTerminalById(this.route.from_terminal_id).subscribe((terminal) => {
       this.from_terminal = terminal;
-      console.log(this.from_terminal);
     })
 
     this.bookingService.getTerminalById(this.route.to_terminal_id).subscribe((terminal) => {
       this.to_terminal = terminal;
-      console.log(this.to_terminal);
     })
   }
 

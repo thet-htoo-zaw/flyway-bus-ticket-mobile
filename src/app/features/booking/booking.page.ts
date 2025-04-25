@@ -6,6 +6,7 @@ import { IonContent } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
 import { Terminal } from 'src/app/core/models/terminal.models';
 import { BookingService } from 'src/app/core/services/booking.service';
+import { LanguageService } from 'src/app/core/services/language.service';
 import { TerminalService } from 'src/app/core/services/terminal.service';
 
 @Component({
@@ -17,10 +18,7 @@ import { TerminalService } from 'src/app/core/services/terminal.service';
 export class BookingPage implements OnInit {
 
 
-  cities : Terminal[] = [];
-  
- 
-
+  cities: Terminal[] = [];
   component = "BookingPage";
 
   seats = 1;
@@ -35,30 +33,34 @@ export class BookingPage implements OnInit {
     private formBuilder: FormBuilder,
     private bookingService: BookingService,
     private terminalService: TerminalService,
-    
+    private _languageService: LanguageService
   ) { }
 
-  get filterToTerminals() : Terminal[] {
+  get filterToTerminals(): Terminal[] {
     const origin = this.journeyForm.get('origin')?.value;
-    if(!origin) return this.cities;
+    if (!origin) return this.cities;
     return this.cities.filter((terminal) => terminal.id !== origin);
   }
 
-  get filterFromTerminals() : Terminal[] {
+  get filterFromTerminals(): Terminal[] {
     const destination = this.journeyForm.get('destination')?.value;
-    if(!destination) return this.cities;
+    if (!destination) return this.cities;
     return this.cities.filter((terminal) => terminal.id !== destination);
   }
 
   ngOnInit() {
     this.initForm();
+    this.fetchRoutes();
+  }
+
+  fetchRoutes() {
     this.terminalService.getAllTerminals().subscribe((data) => {
       this.cities = data;
-      
+
     }, (error) => {
-      console.error("Error fetching cities", error); 
+      console.error("Error fetching cities", error);
     });
-    
+
   }
 
   initForm() {
@@ -70,17 +72,17 @@ export class BookingPage implements OnInit {
     });
   }
 
-  
+
   seatLimit(control: any) {
     const seatNumber = control.value;
     return seatNumber && seatNumber > 30 ? { seatLimit: true } : null;
   }
-  
+
 
   onPopularDestinationSelected(event: any) {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-  
+
     this.journeyForm.patchValue({
       origin: event.origin,
       destination: event.destination,
@@ -89,17 +91,17 @@ export class BookingPage implements OnInit {
     setTimeout(() => {
       this.content.scrollToTop(500);
     }, 100);
-    
+
   }
-  
-  
+
+
 
 
   submit() {
     if (this.journeyForm.invalid) {
       return;
     }
-    
+
     const date = new Date(this.journeyForm.value.departureDate);
 
     const day = String(date.getDate()).padStart(2, '0');
@@ -117,7 +119,7 @@ export class BookingPage implements OnInit {
   }
 
 
-  
+
   validDate(control: any) {
     if (!control.value) return null;
     const journeyDate = new Date(control.value);
@@ -137,13 +139,24 @@ export class BookingPage implements OnInit {
   // }
 
 
+  reverseRoute() {
+    const origin = this.journeyForm.get('origin')?.value;
+    const destination = this.journeyForm.get('destination')?.value;
+  
+    this.journeyForm.patchValue({
+      origin: destination,
+      destination: origin
+    });
+  }
+  
+
   increaseSeat() {
     let currentValue = this.journeyForm.get('seatNumber')?.value || 1;
     if (currentValue < 30) {
       this.journeyForm.patchValue({ seatNumber: currentValue + 1 });
     }
   }
-  
+
   decreaseSeat() {
     let currentValue = this.journeyForm.get('seatNumber')?.value || 1;
     if (currentValue > 1) {
@@ -151,7 +164,7 @@ export class BookingPage implements OnInit {
     }
   }
 
-  
+
 
 
 }

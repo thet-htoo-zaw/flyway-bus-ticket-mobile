@@ -6,6 +6,7 @@ import { UpdateProfileComponent } from './components/update-profile/update-profi
 import { ChangePasswordComponent } from './components/change-password/change-password.component';
 import { TripListComponent } from './components/trip-list/trip-list.component';
 import { ComingSoonComponent } from './components/coming-soon/coming-soon.component';
+import { TrackingPage } from '../tracking/tracking.page';
 
 const routes: Routes = [
   {

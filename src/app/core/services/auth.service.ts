@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
-import { catchError, switchMap, tap } from 'rxjs/operators';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { jwtDecode } from 'jwt-decode';
 import { environment } from 'src/environments/environment';
 import { AuthResponse } from '../models/auth-response.models';
@@ -16,6 +16,7 @@ export class AuthService {
   private API_URL = environment.apiUrl;
   private loginUrl = `${this.API_URL}/login`;
   private registerUrl = `${this.API_URL}/register`;
+  private changePwdUrl = `${this.API_URL}/change-password`;
   public tokenKey: string = 'authToken';
 
   private userSubject = new BehaviorSubject<User | null>(null);
@@ -53,50 +54,32 @@ export class AuthService {
   }
   logout(): void {
     localStorage.removeItem(this.tokenKey);
+    localStorage.removeItem('currentUser');
     this.userSubject.next(null);
   }
 
 
-  // changePassword(oldPassword: string, newPassword: string): Observable<{ success: boolean; message?: string }> {
-  //   const currentUser = this.getCurrentUser();
-  //   console.log("Current User Password In auth Service",currentUser?.password);
-  //   if (!currentUser) {
-  //     return throwError({ error: 'User not logged in' });
-  //   }
-  //   if (currentUser.password !== oldPassword) {
-  //     return throwError({ error: 'Incorrect old password' });
-  //   }
-  //   const updatedUser: User = { ...currentUser, password: newPassword };
-  //   return this.userService.updateUser(updatedUser).pipe(
-//     tap((user: User) => {
-  //       this.userSubject.next(user);
-  //     }),
-  //     switchMap(() => of({ success: true }))
-  //   );
-  // }
-
-  public changePassword(currentPassword: string, newPassword: string): Observable<any> {
-    const currentUser = this.getCurrentUser();
-    if (!currentUser) {
-      return of(null);
-    }
-
-    return this.http.post(`${this.API_URL}/change-password`, {
-      email: currentUser.email,
-      currentPassword: currentPassword,
-      newPassword: newPassword
-    }).pipe(
-      tap(() => {
-        this.refreshUser().subscribe();
-      }),
-      catchError((error) => {
-        console.error("Error changing password", error);
-        return of(null);
-      })
-    );
+public changePassword(currentPassword: string, newPassword: string): Observable<{ success: true; message: string }> {
+  const currentUser = this.getCurrentUser();
+  if (!currentUser?.email) {
+    return throwError(() => new Error('User not logged in.'));
   }
 
-
+  return this.http
+    .post<{ message: string }>(this.changePwdUrl, {
+      email: currentUser.email,
+      currentPassword,
+      newPassword
+    })
+    .pipe(
+      map((res:any) => ({ success: true as const, message: res.message })),
+      tap(() => this.refreshUser().subscribe()),
+      catchError(err => {
+        const msg = err.error?.message || 'CHANGE_PASSWORD.UPDATE_FAILED';
+        return throwError(() => new Error(msg));
+      })
+    );
+}
 
   deleteAccount(userId: number): Observable<any>{
     return this.userService.deleteUser(userId).pipe(
@@ -106,15 +89,16 @@ export class AuthService {
   );
   }
 
-
   private setSession(authResponse: AuthResponse): void {
     localStorage.setItem(this.tokenKey, authResponse.accessToken);
+    // localStorage.setItem('currentUser', JSON.stringify(authResponse.user));
     this.initUserFromToken(authResponse.accessToken);
   }
 
   private initUserFromToken(token: string): void {
     try {
       const decoded = jwtDecode<JwtPayload>(token);
+
       if (this.isTokenExpired(decoded)) {
         console.error("Token expired");
         this.logout();
@@ -149,9 +133,6 @@ export class AuthService {
     }
   }
   
-
-
-
   private isTokenExpired(decoded: JwtPayload): boolean {
     return decoded.exp * 1000 < Date.now();
   }

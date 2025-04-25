@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { IonContent, ToastController } from '@ionic/angular';
 import { TrackingService } from 'src/app/core/services/tracking.service';
 import { TicketData } from './ticket-data.model';
 import { Router } from '@angular/router';
 import { ToastService } from 'src/app/core/services/toast.service';
+import { LanguageService } from 'src/app/core/services/language.service';
 
 @Component({
   selector: 'app-tracking',
@@ -13,6 +15,10 @@ import { ToastService } from 'src/app/core/services/toast.service';
 })
 export class TrackingPage implements OnInit {
 
+  @ViewChild(IonContent) content!: IonContent;
+  @ViewChild('bookingInfo') bookingInfo!: ElementRef;
+
+
   trackForm !: FormGroup;
   ticket: TicketData | null = null;
 
@@ -20,7 +26,8 @@ export class TrackingPage implements OnInit {
     private _trackingService: TrackingService,
     private _fb: FormBuilder,
     private _router: Router,
-    private _toastService: ToastService
+    private _toastService: ToastService,
+    private _languageService: LanguageService
   ) {
     this.trackForm = this._fb.group({
       phone: ['', [Validators.required]],
@@ -29,7 +36,6 @@ export class TrackingPage implements OnInit {
   }
 
   ngOnInit() {
-
   }
 
   async trackBooking() {
@@ -56,6 +62,10 @@ export class TrackingPage implements OnInit {
                       from_Terminal_Name: fromTerminal ? fromTerminal.name : 'Unknown',
                       to_Terminal_Name: toTerminal ? toTerminal.name : 'Unknown'
                     };
+
+                    setTimeout(() => {
+                      this.scrollToBookingInfo();
+                    })
                   },
                   error: () => this._toastService.error('Failed to load terminals. Please try again.')
                 });
@@ -72,12 +82,16 @@ export class TrackingPage implements OnInit {
           this._toastService.error('No ticket found with provided details.');
         }
       },
-      error: () => this._toastService.error('Could not connect to server! Please wait patiently and try again.')
     });
   }
 
   viewDetails(ticketId?: number) {
     this._router.navigate(['/tabs/tracking/view-details', ticketId])
+  }
+
+  scrollToBookingInfo() {
+    const yOffset = this.bookingInfo.nativeElement.offsetTop;
+    this.content.scrollToPoint(0, yOffset, 500); // (x, y, duration in ms)
   }
 
 }

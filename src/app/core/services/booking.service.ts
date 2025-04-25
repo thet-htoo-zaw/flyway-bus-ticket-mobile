@@ -8,6 +8,7 @@ import { Terminal } from '../models/terminal.models';
 import { Seat } from '../models/seat.models';
 import { SeatMap } from '../models/seat-map.model';
 import { Ticket } from '../models/ticket.models';
+import { PointService } from './point.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,9 @@ export class BookingService {
   private baseApiUrl = environment.apiUrl;
   private routeApiUrl = `${this.baseApiUrl}/routes`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,
+    private _pointService:PointService
+  ) { }
 
   getFilterRouters(fromId : number, toId: number, date: string) : Observable<Route[]> {
     const url = `${this.routeApiUrl}?from_terminal_id=${fromId}&to_terminal_id=${toId}&departure_time_like=${date}`;
@@ -56,7 +59,7 @@ export class BookingService {
   
 
   getSeatmapByRouteId(routeId: number): Observable<SeatMap[]> {
-    return this.http.get<SeatMap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`)
+    return this.http.get<SeatMap[]>(`${this.baseApiUrl}/seat_map?route_id=${routeId}`);
   }
 
   getBusById(busId: number): Observable<Bus> {
@@ -67,11 +70,19 @@ export class BookingService {
     return this.http.get<Terminal>(`${this.baseApiUrl}/terminals/${terminalId}`)
   }
 
+  getTicketById(ticketId:number) {
+    return this.http.get<Ticket>(`${this.baseApiUrl}/tickets/${ticketId}`);
+  }
+
   bookTicket(ticket: Ticket): Observable<Ticket> {
     return this.http.post<Ticket>(`${this.baseApiUrl}/tickets`, ticket)
   }
 
-  updateSeatmap(seatmap: SeatMap): Observable<SeatMap> {
-    return this.http.put<SeatMap>(`${this.baseApiUrl}/seat_maps/${seatmap.id}`, seatmap)
+  updateSeatmap(seatmap: SeatMap | undefined): Observable<SeatMap> {
+    return this.http.put<SeatMap>(`${this.baseApiUrl}/seat_map/${seatmap?.id}`, seatmap)
+  }
+
+  updateUserPoints(userId:number,earned:number,redeemed:number):Promise<void>{
+      return this._pointService.updatedUserPoints(userId,earned,redeemed);
   }
 }

@@ -23,13 +23,13 @@ export class TripListComponent implements OnInit {
   routes: Route[] = [];
   terminals: Terminal[] = [];
   searchStatus: string = '';
-  currentUserId: number | undefined =0;
+  currentUserId: number | undefined = 0;
 
   constructor(
     private _trackingService: TrackingService,
     private _router: Router,
-    private _authService : AuthService
-  ) { 
+    private _authService: AuthService
+  ) {
     this.currentUserId = this._authService.getCurrentUser()?.id;
   }
 
@@ -75,5 +75,20 @@ export class TripListComponent implements OnInit {
 
   viewDetials(ticketId?: number) {
     this._router.navigate(['/tabs/tracking/view-details', ticketId]);
+  }
+
+  goToTracking() {
+    this.errorFix();
+    this._router.navigate(['/tabs/tracking']);
+  }
+  goToBooking() {
+    this.errorFix();
+    this._router.navigate(['/tabs/booking']);
+  }
+
+  errorFix() {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
   }
 }

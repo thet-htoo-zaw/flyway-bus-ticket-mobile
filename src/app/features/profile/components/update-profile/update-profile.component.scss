@@ -23,3 +23,13 @@ ion-radio-group {
 ion-select {
     margin: 0 16px;
 }
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+
+    ion-button{
+        flex: 1;
+    }
+}
