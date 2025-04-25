@@ -16,14 +16,16 @@ register();
 })
 export class AppComponent {
   constructor(private languageService: LanguageService, private platform: Platform, private router: Router) {
-    
-    this.loadSplash();
 
+    
     this.languageService.initlanguage();
     const defaultLang = this.languageService.getLanguage();
     this.languageService.setLanguage(defaultLang);
+    
     StatusBar.setOverlaysWebView({ overlay: false });
-    StatusBar.setBackgroundColor({ color: '#ffffff' });
+    
+    this.loadSplash();
+
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
@@ -43,7 +45,7 @@ export class AppComponent {
           body.classList.remove('tabs-hidden');
         }
       });
-    
+
   }
 
   async setStatusBar() {
@@ -52,19 +54,31 @@ export class AppComponent {
       await StatusBar.setStyle({ style: Style.Dark });
       await StatusBar.setBackgroundColor({ color: '#1e1e1e' });
       console.log("Status bar set successfully");
-    }catch (e) {
+    } catch (e) {
       console.error(e);
     }
-    
+
   }
+
 
   async loadSplash() {
-    await SplashScreen.hide();
+    try {
+      StatusBar.setBackgroundColor({ color: '#00b3ff' }); 
+  
+      await SplashScreen.show({
+        showDuration: 2000,
+        autoHide: true,
+        fadeOutDuration: 500
+      });
+  
+      
+    } catch (err) {
 
-    await SplashScreen.show({
-      showDuration: 2000,
-      autoHide: true,
-    });
+    }
+    finally {
+      StatusBar.setBackgroundColor({ color: '#ffffff' });
+    }
   }
   
+
 }

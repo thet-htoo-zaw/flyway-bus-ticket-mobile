@@ -5,14 +5,17 @@ const config: CapacitorConfig = {
   appName: 'Flyway',
   webDir: 'www',
   server: {
-    cleartext: true, 
+    cleartext: true,
     androidScheme: "http"
   },
   plugins: {
     SplashScreen: {
       launchAutoHide: true,
-      backgroundColor: "#00bbff",
-      showSpinner: false
+      androidScaleType: "CENTER_CROP",
+      showSpinner: false,
+      splashFullScreen: true,
+      splashImmersive: true,
+      backgroundColor: "#0054e9",
     },
     CustomURLScheme: {
       scheme: 'myapp',
