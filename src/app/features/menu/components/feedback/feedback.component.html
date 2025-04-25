@@ -3,12 +3,12 @@
   <div class="section-box">
     <div class="section-title">What kind of issues are you encountering?</div>
     <div class="issue-options">
-      <button class="option-btn" [class.active]="feedback.issueTypes.includes('Bug report')"
-        (click)="selectIssue('Bug report')">Bug report</button>
-      <button class="option-btn" [class.active]="feedback.issueTypes.includes('Suggestion')"
-        (click)="selectIssue('Suggestion')">Suggestion</button>
-      <button class="option-btn" [class.active]="feedback.issueTypes.includes('Inquiry')"
-        (click)="selectIssue('Inquiry')">Inquiry</button>
+      <button class="option-btn" [class.active]="feedback.issueTypes.includes('Booking successful')"
+        (click)="selectIssue('Booking successful')">Booking successful</button>
+      <button class="option-btn" [class.active]="feedback.issueTypes.includes('Booking failed')"
+        (click)="selectIssue('Booking failed')">Booking failed</button>
+      <button class="option-btn" [class.active]="feedback.issueTypes.includes('Payment issue')"
+        (click)="selectIssue('Payment issue')">Payment issue</button>
       <button class="option-btn" [class.active]="feedback.issueTypes.includes('Other issues')"
         (click)="selectIssue('Other issues')">Other issues</button>
     </div>
