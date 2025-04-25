@@ -30,13 +30,13 @@ export class PointService {
         }
 
         return this.http
-          .patch(`${this.pointUrl}/${userPoint.id}`, updated)
+          .patch(`${this.pointUrl}/${userPoint.user_id}`, updated)
           .toPromise()
           .then(() => { });
       } else {
 
         const newUserPoints: UserPoints = {
-          id: userId,
+          user_id: userId,
           total_points: pointsEarned - pointsRedeemed,
           redeemed_points: pointsRedeemed
         }
