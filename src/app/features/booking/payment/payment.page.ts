@@ -10,6 +10,8 @@ import { LanguageService } from 'src/app/core/services/language.service';
 import { PaymentService } from 'src/app/core/services/payment.service';
 import { TicketStatus } from 'src/app/core/models/status.enum';
 import { Ticket } from 'src/app/core/models/ticket.models';
+import { ViewWillEnter } from '@ionic/angular';
+
 
 @Component({
   selector: 'app-payment',
@@ -17,7 +19,7 @@ import { Ticket } from 'src/app/core/models/ticket.models';
   styleUrls: ['./payment.page.scss'],
   standalone: false
 })
-export class PaymentPage implements OnInit {
+export class PaymentPage implements OnInit, ViewWillEnter {
 
   currentStep = 0
   selectedSeats: number[] = [];
@@ -36,6 +38,10 @@ export class PaymentPage implements OnInit {
     private languageService: LanguageService, private router: Router, private authService: AuthService) { }
 
   ngOnInit() {
+    
+  }
+
+  ionViewWillEnter(): void {
     this.userId = this.authService.getCurrentUser()?.id;
     this.name = this.authService.getCurrentUser()?.name;
     this.phone = this.authService.getCurrentUser()?.phone;
@@ -43,9 +49,6 @@ export class PaymentPage implements OnInit {
 
   changeStep(step: number) {
     this.currentStep = step;
-    this.userId = this.authService.getCurrentUser()?.id;
-    this.name = this.authService.getCurrentUser()?.name;
-    this.phone = this.authService.getCurrentUser()?.phone;
   }
 
   doPayment() {
