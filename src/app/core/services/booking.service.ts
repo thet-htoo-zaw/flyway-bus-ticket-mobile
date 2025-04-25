@@ -18,6 +18,17 @@ export class BookingService {
   private baseApiUrl = environment.apiUrl;
   private routeApiUrl = `${this.baseApiUrl}/routes`;
 
+  private routeId : number | undefined = undefined;
+
+  getRouteId() : number | undefined {
+    return this.routeId;
+
+  }
+  setRouteId(routeId : number) {
+    this.routeId = routeId;
+  }
+
+
   constructor(private http: HttpClient,
     private _pointService:PointService
   ) { }

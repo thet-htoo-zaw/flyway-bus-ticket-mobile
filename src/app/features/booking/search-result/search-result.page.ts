@@ -125,11 +125,8 @@ export class SearchResultPage implements OnInit {
   }
 
   goToBooking(routeId : number) {
-    this.router.navigate(['/tabs/booking/book-ticket'], {
-      queryParams: {
-        routeId: routeId 
-      }
-    });
+    this.bookingService.setRouteId(routeId);
+    this.router.navigate(['/tabs/booking/book-ticket']);
   }
 
 
