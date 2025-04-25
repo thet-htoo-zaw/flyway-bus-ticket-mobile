@@ -37,13 +37,8 @@ export class SelectSeatsPage implements OnInit {
   @Output() seatmapChange = new EventEmitter<SeatMap>();
 
   ngOnInit() {
-    this.router.queryParams.subscribe(params => {
-      this.routeId = params['routeId'];
-      
-      if (this.routeId) {
-        this.loadData();
-      }
-    });
+    this.routeId = this.bookingService.getRouteId() || 0;
+    this.loadData();
   }
 
   loadData() {
