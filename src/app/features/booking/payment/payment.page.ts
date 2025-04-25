@@ -49,12 +49,12 @@ export class PaymentPage implements OnInit {
   }
 
   doPayment() {
-    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://payment-success.flyway.com/", this.languageService.getLanguage() == 'mm' ? 'my': 'en').subscribe((response) => {
+    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://payment-success.flyway.com/", this.languageService.getLanguage() == 'mm' ? 'my' : 'en').subscribe((response) => {
       this.paymentToken = response.paymentToken;
-      
+
 
       this.selectedSeats.forEach((seat) => {
-        if(this.tickets.length != this.selectedSeats.length) {
+        if (this.tickets.length != this.selectedSeats.length) {
           this.tickets.push({
             user_id: this.userId,
             route_id: this.route.id,
@@ -65,7 +65,7 @@ export class PaymentPage implements OnInit {
             status: TicketStatus.Booked,
             booking_time: new Date().toISOString(),
           });
-  
+
           this.seatmap.available_seats -= 1;
           this.seatmap.seats_taken.push(seat);
         }
@@ -91,7 +91,7 @@ export class PaymentPage implements OnInit {
       });
 
       browser.on('exit').subscribe(() => {
-        
+
         this.paymentService.setPaymentToken(this.paymentToken);
         this.paymentService.setTicketsData(this.tickets);
         this.paymentService.setSeatmapData(this.seatmap);

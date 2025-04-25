@@ -8,6 +8,8 @@ import { BookingService } from 'src/app/core/services/booking.service';
 import { PaymentService } from 'src/app/core/services/payment.service';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { ToastService } from 'src/app/core/services/toast.service';
+import { PointService } from 'src/app/core/services/point.service';
+import { tick } from '@angular/core/testing';
 
 @Component({
   selector: 'app-payment-done',
@@ -22,9 +24,15 @@ export class PaymentDoneComponent implements OnInit {
   seatmap?: SeatMap;
   invoiceNumber!: string;
   ticketIds: (number | undefined)[] = [];
+  isUsingPoints: boolean = false;
 
-  constructor(private paymentService: PaymentService, private activatedRouter: ActivatedRoute, private router: Router,
-    private bookingService: BookingService, private toast: ToastService) { }
+  constructor(
+    private paymentService: PaymentService,
+    private activatedRouter: ActivatedRoute,
+    private router: Router,
+    private bookingService: BookingService,
+    private toast: ToastService,
+    private _pointService: PointService) { }
 
 
   ngOnInit() {
@@ -60,6 +68,12 @@ export class PaymentDoneComponent implements OnInit {
 
 
   bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap?: SeatMap) {
+
+    for (let ticket of tickets) {
+      ticket.point_earned = 10;
+      ticket.point_redeemed = ticket.point_redeemed || 0;
+    }
+
     const bookingRequests = tickets.map(ticket =>
       this.bookingService.bookTicket(ticket)
     );
@@ -67,9 +81,27 @@ export class PaymentDoneComponent implements OnInit {
     forkJoin(bookingRequests).subscribe((responses) => {
       this.ticketIds = responses.map(res => res.id);
       this.paymentService.setTicketIds(this.ticketIds);
+
       this.bookingService.updateSeatmap(seatmap).subscribe(() => {
         this.paymentService.saveInvoice(this.ticketIds, this.invoiceNumber).subscribe((response) => {
           this.toast.success("Ticket booked");
+
+          const userId = tickets[0].user_id!;
+          let pointsEarned = 0;
+          let pointsRedeemed = 0;
+
+          for (let ticket of tickets) {
+            pointsEarned += ticket.point_earned || 0;
+            pointsRedeemed += ticket.point_redeemed || 0;
+          }
+
+          this.bookingService.updateUserPoints(userId, pointsEarned, pointsRedeemed).then(() => {
+            this.toast.success('User points updated successfully!');
+          }).catch((error) => {
+            console.error('Error updaing User Points:', error);
+
+            this.toast.error('Error Updating User Points');
+          });
         });
       });
     });
