@@ -1,4 +1,4 @@
-<div id="receipt" class="receipt-page">
+<ion-content id="receipt" class="receipt-page ion-padding">
 
   <div class="summary-container">
     <div class="header">
@@ -7,13 +7,13 @@
     </div>
     <div class="route-name">
       <div class="route-name-and-time">
-        <span class="name">{{ "TERMINALS." + from_terminal.name | translate }}</span>
-        <span class="time">{{route.departure_time | date:'shortTime'}}</span>
+        <span class="name">{{ "TERMINALS." + from_terminal?.name | translate }}</span>
+        <span class="time">{{route?.departure_time | date:'shortTime'}}</span>
       </div>
       <ion-icon name="chevron-forward-outline"></ion-icon>
       <div class="route-name-and-time">
-        <span class="name">{{ "TERMINALS." + to_terminal.name | translate }}</span>
-        <span class="time">{{route.arrival_time | date:'shortTime'}}</span>
+        <span class="name">{{ "TERMINALS." + to_terminal?.name | translate }}</span>
+        <span class="time">{{route?.arrival_time | date:'shortTime'}}</span>
       </div>
     </div>
 
@@ -29,17 +29,17 @@
 
       <ion-row class="summary-row">
         <ion-col size="6" class="label">{{"PAYMENT_PAGE.BUS_NAME" | translate }}</ion-col>
-        <ion-col size="6" class="value">{{ bus.name }}</ion-col>
+        <ion-col size="6" class="value">{{ bus?.name }}</ion-col>
       </ion-row>
 
       <ion-row class="summary-row">
         <ion-col size="6" class="label">{{"PAYMENT_PAGE.BUS_MODEL" | translate}}</ion-col>
-        <ion-col size="6" class="value">{{ bus.model }}</ion-col>
+        <ion-col size="6" class="value">{{ bus?.model }}</ion-col>
       </ion-row>
 
       <ion-row class="summary-row">
         <ion-col size="6" class="label">{{"PAYMENT_PAGE.DEPARTURE_DATE" | translate }}</ion-col>
-        <ion-col size="6" class="value">{{ route.departure_time | date:'mediumDate' }}</ion-col>
+        <ion-col size="6" class="value">{{ route?.departure_time | date:'mediumDate' }}</ion-col>
       </ion-row>
 
       <ion-row class="summary-row">
@@ -81,7 +81,7 @@
     </ion-button>
   </div>
 
-</div>
+</ion-content>
 
 
 <!-- view of image capture -->
@@ -97,13 +97,13 @@
     </div>
     <div class="route-name">
       <div class="route-name-and-time">
-        <span class="name">{{ from_terminal.name}}</span>
-        <span class="time">{{route.departure_time | date:'shortTime'}}</span>
+        <span class="name">{{ from_terminal?.name}}</span>
+        <span class="time">{{route?.departure_time | date:'shortTime'}}</span>
       </div>
       <ion-icon name="chevron-forward-outline"></ion-icon>
       <div class="route-name-and-time">
-        <span class="name">{{to_terminal.name}}</span>
-        <span class="time">{{route.arrival_time | date:'shortTime'}}</span>
+        <span class="name">{{to_terminal?.name}}</span>
+        <span class="time">{{route?.arrival_time | date:'shortTime'}}</span>
       </div>
     </div>
 
@@ -119,17 +119,17 @@
       
       <ion-row class="summary-row">
         <ion-col size="6" class="label">Bus Name</ion-col>
-        <ion-col size="6" class="value">{{ bus.name }}</ion-col>
+        <ion-col size="6" class="value">{{ bus?.name }}</ion-col>
       </ion-row>
 
       <ion-row class="summary-row">
         <ion-col size="6" class="label">Bus Model</ion-col>
-        <ion-col size="6" class="value">{{ bus.model }}</ion-col>
+        <ion-col size="6" class="value">{{ bus?.model }}</ion-col>
       </ion-row>
 
       <ion-row class="summary-row">
         <ion-col size="6" class="label">Departure Date</ion-col>
-        <ion-col size="6" class="value">{{ route.departure_time | date:'mediumDate' }}</ion-col>
+        <ion-col size="6" class="value">{{ route?.departure_time | date:'mediumDate' }}</ion-col>
       </ion-row>
 
       <ion-row class="summary-row">
