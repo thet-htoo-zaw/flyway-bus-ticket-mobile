@@ -51,6 +51,11 @@ export class ProfilePage implements OnInit {
     this.router.navigate(['/tabs/profile/coming-soon']);
   }
 
+  goToPoints(){
+    this.errorFix();
+    this.router.navigate(['/tabs/profile/points-wallet'])
+  }
+
   errorFix() {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();

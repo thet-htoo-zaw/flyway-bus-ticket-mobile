@@ -7,6 +7,7 @@ import { ChangePasswordComponent } from './components/change-password/change-pas
 import { TripListComponent } from './components/trip-list/trip-list.component';
 import { ComingSoonComponent } from './components/coming-soon/coming-soon.component';
 import { TrackingPage } from '../tracking/tracking.page';
+import { PointsWalletComponent } from './components/points-wallet/points-wallet.component';
 
 const routes: Routes = [
   {
@@ -32,6 +33,11 @@ const routes: Routes = [
     path: 'coming-soon',
     component: ComingSoonComponent,
     canActivate: [AuthGuard]
+  },
+  {
+    path:'points-wallet',
+    component:PointsWalletComponent,
+    canActivate:[AuthGuard]
   }
 ];
 
