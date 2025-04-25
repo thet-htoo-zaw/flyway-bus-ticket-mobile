@@ -98,6 +98,7 @@ public changePassword(currentPassword: string, newPassword: string): Observable<
   private initUserFromToken(token: string): void {
     try {
       const decoded = jwtDecode<JwtPayload>(token);
+
       if (this.isTokenExpired(decoded)) {
         console.error("Token expired");
         this.logout();
