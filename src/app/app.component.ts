@@ -77,7 +77,7 @@ export class AppComponent {
       StatusBar.setBackgroundColor({ color: '#00b3ff' }); 
   
       await SplashScreen.show({
-        showDuration: 2000,
+        showDuration: 1000,
         autoHide: true,
         fadeOutDuration: 500
       });
