@@ -1,3 +1,4 @@
+import { AuthService } from 'src/app/core/services/auth.service';
 import { Component } from '@angular/core';
 import { LanguageService } from './core/services/language.service';
 import { register } from 'swiper/element/bundle';
@@ -15,9 +16,18 @@ register();
   standalone: false,
 })
 export class AppComponent {
-  constructor(private languageService: LanguageService, private platform: Platform, private router: Router) {
+  constructor(
+    private languageService: LanguageService, 
+    private platform: Platform, 
+    private router: Router,
+    private authService:AuthService
+  ) {
     
     this.loadSplash();
+
+    this.platform.ready().then(()=> {
+      this.authService.initializeFromToken();
+    })
 
     this.languageService.initlanguage();
     const defaultLang = this.languageService.getLanguage();
