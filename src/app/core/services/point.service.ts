@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, switchMap } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { UserPoints } from '../models/user-points';
+import { UserPoints } from '../models/user-points.models';
 
 
 @Injectable({
@@ -15,7 +15,7 @@ export class PointService {
   constructor(private http: HttpClient) { }
 
   getUserPoints(userId: number): Observable<UserPoints | null> {
-    return this.http.get<UserPoints[]>(`${this.pointUrl}?id=${userId}`).pipe(
+    return this.http.get<UserPoints[]>(`${this.pointUrl}?user_id=${userId}`).pipe(
       switchMap(points => points.length ? [points[0]] : [null])
     )
   }
@@ -24,13 +24,13 @@ export class PointService {
     return this.getUserPoints(userId).toPromise().then(userPoint => {
       if (userPoint) {
 
-        const updated = {
+        const updated:Partial<UserPoints> = {
           total_points: userPoint.total_points + pointsEarned - pointsRedeemed,
           redeemed_points: userPoint.redeemed_points + pointsRedeemed
         }
 
         return this.http
-          .patch(`${this.pointUrl}/${userPoint.user_id}`, updated)
+          .patch(`${this.pointUrl}/${userPoint.id}`, updated)
           .toPromise()
           .then(() => { });
       } else {

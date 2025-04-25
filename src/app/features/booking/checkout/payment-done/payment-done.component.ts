@@ -84,7 +84,7 @@ export class PaymentDoneComponent implements OnInit {
 
       this.bookingService.updateSeatmap(seatmap).subscribe(() => {
         this.paymentService.saveInvoice(this.ticketIds, this.invoiceNumber).subscribe((response) => {
-          this.toast.success("Ticket booked");
+          this.toast.success("Ticket booked successfully!");
 
           const userId = tickets[0].user_id!;
           let pointsEarned = 0;
@@ -96,9 +96,9 @@ export class PaymentDoneComponent implements OnInit {
           }
 
           this.bookingService.updateUserPoints(userId, pointsEarned, pointsRedeemed).then(() => {
-            this.toast.success('User points updated successfully!');
+            this.toast.success('Congratulations!You earned 10 points per ticket');
           }).catch((error) => {
-            console.error('Error updaing User Points:', error);
+            console.error('Error updaing User Points:', error.message);
 
             this.toast.error('Error Updating User Points');
           });
