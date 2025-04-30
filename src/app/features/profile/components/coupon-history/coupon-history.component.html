@@ -1,0 +1,41 @@
+<ion-header mode="ios">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile" text="" icon="arrow-back-outline"></ion-back-button>
+      <ion-text class="custom-title">Redeem Coupons</ion-text>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="ellipsis-horizontal" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="redeemedCoupons.length; else empty">
+    <ion-item *ngFor="let coupon of redeemedCoupons">
+      <ion-icon slot="start" name="ticket-outline"></ion-icon>
+      <ion-label>
+        <h2>{{ coupon.title }}</h2>
+        <p>{{ coupon.description }}</p>
+        <p class="ion-text-wrap">
+          <strong>{{ coupon.required_points }} pts</strong> • Redeemed on {{ coupon.redeemedAt | date:'short' }}
+        </p>
+      </ion-label>
+      <ion-button fill="clear" size="small" color="success" *ngIf="!coupon.used">
+        Use
+      </ion-button>
+      <ion-button fill="clear" size="small" color="danger" >
+        Delete
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #empty>
+    <ion-text color="medium">
+      <p class="ion-text-center">You haven't redeemed any coupons yet.</p>
+    </ion-text>
+  </ng-template>
+</ion-content>
+

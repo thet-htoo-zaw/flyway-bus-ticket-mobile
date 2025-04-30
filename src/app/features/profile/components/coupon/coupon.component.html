@@ -1,0 +1,53 @@
+<ion-header mode="ios">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile" text="" icon="arrow-back-outline"></ion-back-button>
+      <ion-text class="custom-title">Redeem Coupons</ion-text>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="ellipsis-horizontal" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding coupon-content">
+
+  <!-- User Points Display -->
+  <div class="points-bar">
+    <ion-icon name="wallet-outline" class="wallet-icon"></ion-icon>
+    <span class="points-text">{{ userPoints?.total_points || 0 }} pts</span>
+  </div>
+
+  <!-- Coupon Sections -->
+  <div class="coupon-section">
+    <div class="section-title">🔥 Hot Coupons</div>
+
+    <div class="coupon-shelf" *ngFor="let coupon of coupons">
+      <div class="coupon-card">
+        <ion-icon name="gift-outline" class="coupon-icon"></ion-icon>
+        <div class="coupon-info">
+          <h3>{{ coupon.title }}</h3>
+          <p>{{ coupon.description }}</p>
+          <div class="point-cost">
+            <ion-icon name="star-outline"></ion-icon>
+            {{ coupon.requiredPoints }} pts
+          </div>
+        </div>
+        <ion-button color="primary" size="small" shape="round" (click)="redeemCoupon(coupon)"
+          [disabled]="coupon.redeemed || (userPoints?.total_points || 0) < coupon.requiredPoints">
+          {{ coupon.redeemed ? 'Redeemed' : 'Redeem' }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <ion-list>
+    <ion-item button (click)="openCouponHistory()">
+      <ion-icon slot="start" name="document-text-outline"></ion-icon>
+      <ion-label>Coupon Redeemed History</ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

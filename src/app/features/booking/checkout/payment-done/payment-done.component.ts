@@ -10,6 +10,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { ToastService } from 'src/app/core/services/toast.service';
 import { PointService } from 'src/app/core/services/point.service';
 import { tick } from '@angular/core/testing';
+import { PointsHistory } from 'src/app/core/models/points-history.model';
+import { PointshistoryService } from 'src/app/core/services/pointshistory.service';
 
 @Component({
   selector: 'app-payment-done',
@@ -32,7 +34,9 @@ export class PaymentDoneComponent implements OnInit {
     private router: Router,
     private bookingService: BookingService,
     private toast: ToastService,
-    private _pointService: PointService) { }
+    private _pointService: PointService,
+    private _pointshistoryService: PointshistoryService
+  ) { }
 
 
   ngOnInit() {
@@ -69,38 +73,59 @@ export class PaymentDoneComponent implements OnInit {
 
   bookTicketandUpdateSeatMap(tickets: Ticket[], seatmap?: SeatMap) {
 
-    for (let ticket of tickets) {
-      ticket.point_earned = 10;
-      ticket.point_redeemed = ticket.point_redeemed || 0;
-    }
+    const routeId = tickets[0].route_id!;
 
-    const bookingRequests = tickets.map(ticket =>
-      this.bookingService.bookTicket(ticket)
-    );
+    this.bookingService.getRoutebyId(routeId).subscribe((route) => {
+      const ticketPrice = route.ticket_price;
 
-    forkJoin(bookingRequests).subscribe((responses) => {
-      this.ticketIds = responses.map(res => res.id);
-      this.paymentService.setTicketIds(this.ticketIds);
+      for (let ticket of tickets) {
+        ticket.point_earned = ticketPrice * 0.01;
+        ticket.point_redeemed = ticket.point_redeemed || 0;
+      }
 
-      this.bookingService.updateSeatmap(seatmap).subscribe(() => {
-        this.paymentService.saveInvoice(this.ticketIds, this.invoiceNumber).subscribe((response) => {
-          this.toast.success("Ticket booked successfully!");
+      const bookingRequests = tickets.map(ticket =>
+        this.bookingService.bookTicket(ticket)
+      );
 
-          const userId = tickets[0].user_id!;
-          let pointsEarned = 0;
-          let pointsRedeemed = 0;
+      forkJoin(bookingRequests).subscribe((responses) => {
+        this.ticketIds = responses.map(res => res.id);
+        this.paymentService.setTicketIds(this.ticketIds);
 
-          for (let ticket of tickets) {
-            pointsEarned += ticket.point_earned || 0;
-            pointsRedeemed += ticket.point_redeemed || 0;
-          }
+        this.bookingService.updateSeatmap(seatmap).subscribe(() => {
+          this.paymentService.saveInvoice(this.ticketIds, this.invoiceNumber).subscribe((response) => {
+            this.toast.success("Ticket booked successfully!");
 
-          this.bookingService.updateUserPoints(userId, pointsEarned, pointsRedeemed).then(() => {
-            this.toast.success('Congratulations!You earned 10 points per ticket');
-          }).catch((error) => {
-            console.error('Error updaing User Points:', error.message);
+            const userId = tickets[0].user_id!;
+            let pointsEarned = 0;
+            let pointsRedeemed = 0;
 
-            this.toast.error('Error Updating User Points');
+            for (let ticket of tickets) {
+              pointsEarned += ticket.point_earned || 0;
+              pointsRedeemed += ticket.point_redeemed || 0;
+            }
+
+            this.bookingService.updateUserPoints(userId, pointsEarned, pointsRedeemed).then(() => {
+              this.toast.success('Congratulations!You earned 10 points per ticket');
+            }).catch((error) => {
+              console.error('Error updaing User Points:', error.message);
+
+              this.toast.error('Error Updating User Points');
+            });
+
+            const pointsHistories: PointsHistory[] = responses.map(response => ({
+              user_id: userId,
+              ticket_id: response.id!,
+              points: ticketPrice * 0.01,
+              date: new Date().toISOString(),
+              type: 'earned'
+            }));
+
+            this._pointshistoryService.addPointsHistory(pointsHistories).then(() => {
+              this.toast.success('Points History add successfully');
+            }).catch((error) => {
+              console.error('Error adding Points History', error);
+              this.toast.error('Fail to add Points History');
+            });
           });
         });
       });

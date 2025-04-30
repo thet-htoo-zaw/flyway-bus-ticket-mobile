@@ -8,6 +8,9 @@ import { TripListComponent } from './components/trip-list/trip-list.component';
 import { ComingSoonComponent } from './components/coming-soon/coming-soon.component';
 import { TrackingPage } from '../tracking/tracking.page';
 import { PointsWalletComponent } from './components/points-wallet/points-wallet.component';
+import { PointsHistoryComponent } from './components/points-history/points-history.component';
+import { CouponComponent } from './components/coupon/coupon.component';
+import { CouponHistoryComponent } from './components/coupon-history/coupon-history.component';
 
 const routes: Routes = [
   {
@@ -35,8 +38,23 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path:'points-wallet',
-    component:PointsWalletComponent,
+    path: 'points-wallet',
+    component: PointsWalletComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'point-history',
+    component: PointsHistoryComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path:'coupon',
+    component:CouponComponent,
+    canActivate:[AuthGuard]
+  },
+  {
+    path:'coupon-history',
+    component:CouponHistoryComponent,
     canActivate:[AuthGuard]
   }
 ];
@@ -45,4 +63,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class ProfilePageRoutingModule {}
+export class ProfilePageRoutingModule { }

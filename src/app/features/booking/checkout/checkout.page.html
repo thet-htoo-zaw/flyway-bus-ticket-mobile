@@ -4,56 +4,69 @@
       <span class="name">{{ "TERMINALS." + from_terminal.name | translate }}</span>
       <span class="time">{{route.departure_time | date:'shortTime'}}</span>
     </div>
-    <ion-icon name="chevron-forward-outline"></ion-icon> 
+    <ion-icon name="chevron-forward-outline"></ion-icon>
     <div class="route-name-and-time">
       <span class="name">{{ "TERMINALS." + to_terminal.name | translate }}</span>
       <span class="time">{{route.arrival_time | date:'shortTime'}}</span>
     </div>
   </div>
-  
-    <ion-grid>
-      <ion-row class="summary-row">
-        <ion-col size="6" class="label">{{"PAYMENT_PAGE.BUS_NAME" | translate }}</ion-col>
-        <ion-col size="6" class="value">{{ bus.name }}</ion-col>
-      </ion-row>
 
-      <ion-row class="summary-row">
-        <ion-col size="6" class="label">{{"PAYMENT_PAGE.BUS_MODEL" | translate}}</ion-col>
-        <ion-col size="6" class="value">{{ bus.model }}</ion-col>
-      </ion-row>
+  <ion-grid>
+    <ion-row class="summary-row">
+      <ion-col size="6" class="label">{{"PAYMENT_PAGE.BUS_NAME" | translate }}</ion-col>
+      <ion-col size="6" class="value">{{ bus.name }}</ion-col>
+    </ion-row>
 
-      <ion-row class="summary-row">
-        <ion-col size="6" class="label">{{"PAYMENT_PAGE.DEPARTURE_DATE" | translate }}</ion-col>
-        <ion-col size="6" class="value">{{ route.departure_time | date:'mediumDate' }}</ion-col>
-      </ion-row>
+    <ion-row class="summary-row">
+      <ion-col size="6" class="label">{{"PAYMENT_PAGE.BUS_MODEL" | translate}}</ion-col>
+      <ion-col size="6" class="value">{{ bus.model }}</ion-col>
+    </ion-row>
 
-      <ion-row class="summary-row">
-        <ion-col size="6" class="label">{{"PAYMENT_PAGE.CHOOSEN_SEATS" | translate }}</ion-col>
-        <ion-col size="6" class="value">
-          <div class="seat-list">
-            <ion-chip *ngFor="let seat of selectedSeats" color="primary">
-              <ion-label>{{ seat }}</ion-label>
-            </ion-chip>
-          </div>
-        </ion-col>
-      </ion-row>
+    <ion-row class="summary-row">
+      <ion-col size="6" class="label">{{"PAYMENT_PAGE.DEPARTURE_DATE" | translate }}</ion-col>
+      <ion-col size="6" class="value">{{ route.departure_time | date:'mediumDate' }}</ion-col>
+    </ion-row>
 
-      <ion-row class="summary-row">
-        <ion-col size="6" class="label">{{"PAYMENT_PAGE.TOTAL_COST" | translate }}</ion-col>
-        <ion-col size="6" class="value">{{ totalAmount | currency: 'MMK ' }}</ion-col>
-      </ion-row>
-    </ion-grid>
-
-  </div>
-
-  <div class="payment-methods">
-    <span class="select-payment-header">{{"PAYMENT_PAGE.SELECT_PAYMENT_METHOD" | translate }}</span>
-    <ion-row class="payment-row">
-      <ion-col size="6" class="payment-method" (click)="selectPaymentMethod('CC')" [class.selected]="selectedPaymentMethod.includes('CC')">
-        <img src="../../../../assets/images/credit-card.svg" alt="Credit Card" class="payment-icon" />
-      </ion-col>
-      <ion-col size="6" class="payment-method" (click)="selectPaymentMethod('TRUEMONEYQR')" [class.selected]="selectedPaymentMethod.includes('TRUEMONEYQR')">
-        <img src="../../../../assets/images/true-money.svg" alt="True Money" class="payment-icon" />
+    <ion-row class="summary-row">
+      <ion-col size="6" class="label">{{"PAYMENT_PAGE.CHOOSEN_SEATS" | translate }}</ion-col>
+      <ion-col size="6" class="value">
+        <div class="seat-list">
+          <ion-chip *ngFor="let seat of selectedSeats" color="primary">
+            <ion-label>{{ seat }}</ion-label>
+          </ion-chip>
+        </div>
       </ion-col>
     </ion-row>
-  </div>
+
+
+    <ion-row class="summary-row" *ngIf="userPoints">
+      <ion-col size="6" class="label">Redeem Points</ion-col>
+      <ion-col size="6" class="value">
+        <ion-input type="number" [ngModel]="redeemPoints" (ionInput)="onRedeemPointsChange($event)" [min]="0"
+          [max]="userPoints.total_points" placeholder="Enter Points to Redeem">
+        </ion-input>
+      </ion-col>
+    </ion-row>
+
+
+    <ion-row class="summary-row">
+      <ion-col size="6" class="label">Total Cost</ion-col>
+      <ion-col size="6" class="value">{{ finalPrice | currency: 'MMK ' }}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+</div>
+
+<div class="payment-methods">
+  <span class="select-payment-header">{{"PAYMENT_PAGE.SELECT_PAYMENT_METHOD" | translate }}</span>
+  <ion-row class="payment-row">
+    <ion-col size="6" class="payment-method" (click)="selectPaymentMethod('CC')"
+      [class.selected]="selectedPaymentMethod.includes('CC')">
+      <img src="../../../../assets/images/credit-card.svg" alt="Credit Card" class="payment-icon" />
+    </ion-col>
+    <ion-col size="6" class="payment-method" (click)="selectPaymentMethod('TRUEMONEYQR')"
+      [class.selected]="selectedPaymentMethod.includes('TRUEMONEYQR')">
+      <img src="../../../../assets/images/true-money.svg" alt="True Money" class="payment-icon" />
+    </ion-col>
+  </ion-row>
+</div>

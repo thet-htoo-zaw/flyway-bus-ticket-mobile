@@ -11,6 +11,8 @@ import { PaymentService } from 'src/app/core/services/payment.service';
 import { TicketStatus } from 'src/app/core/models/status.enum';
 import { Ticket } from 'src/app/core/models/ticket.models';
 import { ViewWillEnter } from '@ionic/angular';
+import { UserPoints } from 'src/app/core/models/user-points.models';
+import { PointService } from 'src/app/core/services/point.service';
 
 
 @Component({
@@ -34,17 +36,32 @@ export class PaymentPage implements OnInit, ViewWillEnter {
   name?: string = '';
   phone?: string = '';
 
-  constructor(private paymentService: PaymentService, private iab: InAppBrowser,
-    private languageService: LanguageService, private router: Router, private authService: AuthService) { }
+  userPoints: UserPoints | null = null;
+  redeemPoints: number = 0;
+
+  constructor(
+    private paymentService: PaymentService,
+    private iab: InAppBrowser,
+    private languageService: LanguageService,
+    private router: Router,
+    private authService: AuthService,
+    private _pointService: PointService
+  ) { }
 
   ngOnInit() {
-    
+
   }
 
   ionViewWillEnter(): void {
-    this.userId = this.authService.getCurrentUser()?.id;
-    this.name = this.authService.getCurrentUser()?.name;
-    this.phone = this.authService.getCurrentUser()?.phone;
+    const currentUser = this.authService.getCurrentUser();
+    if (currentUser) {
+      this.userId = currentUser.id;
+      this.name = currentUser.name;
+      this.phone = currentUser.phone;
+      this._pointService.getUserPoints(this.userId).subscribe(points => {
+        this.userPoints = points;
+      })
+    }
   }
 
   changeStep(step: number) {
@@ -52,57 +69,64 @@ export class PaymentPage implements OnInit, ViewWillEnter {
   }
 
   doPayment() {
-    this.paymentService.doPayment(this.totalAmount, "Flyway Ticket Purchase", this.selectedPaymentMethod, "https://payment-success.flyway.com/", this.languageService.getLanguage() == 'mm' ? 'my' : 'en').subscribe((response) => {
-      this.paymentToken = response.paymentToken;
+
+    const finalAmount = this.totalAmount;
+    this.paymentService.doPayment(
+      finalAmount,
+      "Flyway Ticket Purchase",
+      this.selectedPaymentMethod,
+      "https://payment-success.flyway.com/",
+      this.languageService.getLanguage() == 'mm' ? 'my' : 'en').subscribe((response) => {
+        this.paymentToken = response.paymentToken;
 
 
-      this.selectedSeats.forEach((seat) => {
-        if (this.tickets.length != this.selectedSeats.length) {
-          this.tickets.push({
-            user_id: this.userId,
-            route_id: this.route.id,
-            bus_id: this.bus.id,
-            name: this.name,
-            phone: this.phone,
-            seat_number: seat,
-            status: TicketStatus.Booked,
-            booking_time: new Date().toISOString(),
-          });
+        this.selectedSeats.forEach((seat) => {
+          if (this.tickets.length != this.selectedSeats.length) {
+            this.tickets.push({
+              user_id: this.userId,
+              route_id: this.route.id,
+              bus_id: this.bus.id,
+              name: this.name,
+              phone: this.phone,
+              seat_number: seat,
+              status: TicketStatus.Booked,
+              booking_time: new Date().toISOString(),
+            });
 
-          this.seatmap.available_seats -= 1;
-          this.seatmap.seats_taken.push(seat);
-        }
-      })
+            this.seatmap.available_seats -= 1;
+            this.seatmap.seats_taken.push(seat);
+          }
+        })
 
 
-      const browser = this.iab.create(response.webPaymentUrl, '_blank', {
-        hideurlbar: 'yes',
-        toolbar: 'no',
-        location: 'no',
-        zoom: 'no'
+        const browser = this.iab.create(response.webPaymentUrl, '_blank', {
+          hideurlbar: 'yes',
+          toolbar: 'no',
+          location: 'no',
+          zoom: 'no'
+        });
+
+        browser.on('loadstart').subscribe((event) => {
+          if (event.url.includes('payment-success')) {
+            browser.close();
+            // this.paymentService.setPaymentToken(this.paymentToken);
+            // this.paymentService.setTicketsData(this.tickets);
+            // this.paymentService.setSeatmapData(this.seatmap);
+            // console.log("being rerouted from loadstart event");
+            // this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
+          }
+        });
+
+        browser.on('exit').subscribe(() => {
+
+          this.paymentService.setPaymentToken(this.paymentToken);
+          this.paymentService.setTicketsData(this.tickets);
+          this.paymentService.setSeatmapData(this.seatmap);
+          this.paymentService.setTotalAmount(finalAmount);
+
+          this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
+
+        });
       });
-
-      browser.on('loadstart').subscribe((event) => {
-        if (event.url.includes('payment-success')) {
-          browser.close();
-          // this.paymentService.setPaymentToken(this.paymentToken);
-          // this.paymentService.setTicketsData(this.tickets);
-          // this.paymentService.setSeatmapData(this.seatmap);
-          // console.log("being rerouted from loadstart event");
-          // this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
-        }
-      });
-
-      browser.on('exit').subscribe(() => {
-
-        this.paymentService.setPaymentToken(this.paymentToken);
-        this.paymentService.setTicketsData(this.tickets);
-        this.paymentService.setSeatmapData(this.seatmap);
-        this.paymentService.setTotalAmount(this.totalAmount);
-
-        this.router.navigate(['/tabs/booking/book-ticket/payment-done']);
-
-      });
-    });
   }
 }

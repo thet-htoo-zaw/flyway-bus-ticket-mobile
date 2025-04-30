@@ -1,0 +1,60 @@
+<ion-header mode="ios">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile/points-wallet" text="" icon="arrow-back-outline"></ion-back-button>
+      <ion-text class="custom-title">Points History</ion-text>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="ellipsis-horizontal" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <!-- Search -->
+  <ion-searchbar 
+    placeholder="Search Points History"
+    [(ngModel)]="searchText"
+    class="custom-searchbar"
+  ></ion-searchbar>
+
+  <!-- Points History Grouped -->
+  <div *ngIf="groupedHistory | async as historyByDate; else noHistory">
+    <div *ngFor="let date of historyByDate.keys()">
+      <ion-text color="medium">
+        <h5 class="date-header">{{ date }}</h5>
+      </ion-text>
+
+      <ion-card *ngFor="let record of historyByDate.get(date)" class="history-card">
+        <ion-item lines="none">
+          <ion-icon 
+            slot="start"
+            [name]="record.type === 'earned' ? 'trending-up-outline' : 'gift-outline'" 
+            [color]="record.type === 'earned' ? 'success' : 'warning'">
+          </ion-icon>
+
+          <ion-label>
+            <h3>{{ record.type === 'earned' ? 'Points Earned' : 'Points Redeemed' }}</h3>
+            <p *ngIf="record.ticket_id">Ticket ID: {{ record.ticket_id }}</p>
+          </ion-label>
+
+          <div class="points-amount" [ngClass]="record.type">
+            {{ record.type === 'earned' ? '+' : '-' }}{{ abs(record.points) }}
+          </div>
+        </ion-item>
+      </ion-card>
+
+    </div>
+  </div>
+
+  <!-- No History -->
+  <ng-template #noHistory>
+    <div class="no-history">
+      <ion-icon name="wallet-outline" size="large" color="medium"></ion-icon>
+      <p>No Points History</p>
+    </div>
+  </ng-template>
+
+</ion-content>

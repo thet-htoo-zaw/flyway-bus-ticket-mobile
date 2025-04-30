@@ -29,14 +29,20 @@ export class PointsWalletComponent implements OnInit {
     if (this.currentUserId) {
       this.loadUserPoints();
     }
-  } loadUserPoints() {
+  }
+
+  loadUserPoints() {
     this._pointService.getUserPoints(this.currentUserId!).subscribe(points => {
       this.userPoints = points || { user_id: this.currentUserId!, total_points: 0, redeemed_points: 0 };
     })
   }
 
-  openPointHistory(){
+  openPointHistory() {
     this._router.navigate(['/tabs/profile/point-history']);
+  }
+
+  goToCouponPage() {
+    this._router.navigate(['/tabs/profile/coupon'])
   }
 
 }

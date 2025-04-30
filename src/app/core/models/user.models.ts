@@ -1,3 +1,5 @@
+import { UserPoints } from "./user-points.models";
+
 export interface User {
     id: number;
     email: string;
@@ -6,4 +8,5 @@ export interface User {
     password?: string;
     gender?: 'male' | 'female' | undefined;
     nationality?: string;
+    userPoints?: UserPoints;
 }
