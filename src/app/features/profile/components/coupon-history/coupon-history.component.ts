@@ -10,26 +10,42 @@ import { SharedModule } from 'src/app/shared/shared.module';
   selector: 'app-coupon-history',
   templateUrl: './coupon-history.component.html',
   styleUrls: ['./coupon-history.component.scss'],
-  imports:[SharedModule,CommonModule]
+  imports: [SharedModule, CommonModule]
 })
-export class CouponHistoryComponent  implements OnInit {
+export class CouponHistoryComponent implements OnInit {
+  redeemedCoupons: RedeemedCoupons[] = [];
 
-  redeemedCoupons:RedeemedCoupons[]=[];
+  groupedCoupons: { [title: string]: RedeemedCoupons[] } = {};
+  couponTitles :string[]=[];
 
   constructor(
-    private _redeemedCouponService : RedeemedcouponService,
-    private _authServie : AuthService,
-    private _toastService :ToastService
+    private _redeemedCouponService: RedeemedcouponService,
+    private _authServie: AuthService,
+    private _toastService: ToastService
   ) { }
 
   ngOnInit() {
     const userId = this._authServie.getCurrentUser()!.id;
-    if(userId){
+    if (userId) {
       this._redeemedCouponService.getRedeemedCouponsByUser(userId).subscribe({
-        next:(coupons)=>this.redeemedCoupons = coupons,
-        error :()=>this._toastService.error('Failed to load redeemed coupons.')
+        next: (coupons) => {
+          this.redeemedCoupons = coupons;
+          this.groupCouponsByTitle();
+        },
+        error: () => this._toastService.error('Failed to load redeemed coupons.')
       });
     }
+  }
+
+  private groupCouponsByTitle(){
+    this.groupedCoupons = this.redeemedCoupons.reduce((acc,coupon)=>{
+      if(!acc[coupon.title]){
+        acc[coupon.title]=[];
+      }
+      acc[coupon.title].push(coupon);
+      return acc;
+    }, {} as {[title:string]:RedeemedCoupons[]});
+    this.couponTitles = Object.keys(this.groupedCoupons);
   }
 
 }

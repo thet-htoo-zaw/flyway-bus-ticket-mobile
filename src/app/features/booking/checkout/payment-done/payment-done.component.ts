@@ -105,7 +105,7 @@ export class PaymentDoneComponent implements OnInit {
             }
 
             this.bookingService.updateUserPoints(userId, pointsEarned, pointsRedeemed).then(() => {
-              this.toast.success('Congratulations!You earned 10 points per ticket');
+              this.toast.success('Congratulations!You earned 10% points of ticket price');
             }).catch((error) => {
               console.error('Error updaing User Points:', error.message);
 

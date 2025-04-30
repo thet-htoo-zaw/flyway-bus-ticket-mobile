@@ -77,7 +77,7 @@ export class CouponComponent implements OnInit {
 
       coupon.redeemed = true;
 
-      const redeemdCoupon:RedeemedCoupons = {
+      const redeemedCoupon:RedeemedCoupons = {
         user_id:this.userPoints.user_id,
         coupon_id:coupon.id!,
         title:coupon.title,
@@ -89,7 +89,7 @@ export class CouponComponent implements OnInit {
 
       this._pointService.updatedUserPoints(this.userPoints.user_id,0,coupon.requiredPoints).then(()=>{
         
-        this._redeemedCouponService.addRedeemedCoupon(redeemdCoupon).subscribe({
+        this._redeemedCouponService.addRedeemedCoupon(redeemedCoupon).subscribe({
           next:()=>this._toastService.success('Coupon redeemed succesfully'),
           error:()=>this._toastService.error('Failed to log redemption')
         });
