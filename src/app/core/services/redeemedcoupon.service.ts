@@ -25,7 +25,9 @@ export class RedeemedcouponService {
     return this.http.delete<void>(`${this.redeemedcouponUrl}/${id}`);
   }
 
-  useCoupon(id: number) {
+  markasUsed(id: number) {
     return this.http.patch(`${this.redeemedcouponUrl}/${id}`, { used: true });
   }
+
+  
 }

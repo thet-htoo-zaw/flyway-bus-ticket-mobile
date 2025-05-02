@@ -38,22 +38,42 @@
       </ion-col>
     </ion-row>
 
-
-    <ion-row class="summary-row" *ngIf="userPoints">
-      <ion-col size="6" class="label">Redeem Points</ion-col>
-      <ion-col size="6" class="value">
-        <ion-input type="number" [ngModel]="redeemPoints" (ionInput)="onRedeemPointsChange($event)" [min]="0"
-          [max]="userPoints.total_points" placeholder="Enter Points to Redeem">
-        </ion-input>
-      </ion-col>
-    </ion-row>
-
-
     <ion-row class="summary-row">
       <ion-col size="6" class="label">Total Cost</ion-col>
-      <ion-col size="6" class="value">{{ finalPrice | currency: 'MMK ' }}</ion-col>
+      <ion-col size="6" class="value">{{ finalTotal | currency: 'MMK ' }}</ion-col>
     </ion-row>
   </ion-grid>
+
+  <!-- Coupon Dropdown -->
+  <div class="coupon-dropdown-container">
+    <div class="coupon-dropdown-header" (click)="toggleCouponDropdown()">
+      <span *ngIf="selectedCoupons">
+        {{ selectedCoupons.title }} - MMK {{ selectedCoupons.required_points }}
+      </span>
+      <span *ngIf="!selectedCoupons">Select a Coupon</span>
+      <ion-icon name="chevron-down-outline" class="dropdown-icon"></ion-icon>
+    </div>
+  
+    <ul class="coupon-list" *ngIf="isDropdownOpen">
+      <li class="coupon-card" *ngFor="let coupon of redeemedCoupons" (click)="onCouponChange(coupon)">
+        <div class="left-icon">
+          <ion-icon name="ticket-outline" size="small"></ion-icon>
+        </div>
+        <div class="coupon-info">
+          <div class="title-row">
+            <div class="coupon-title">{{ coupon.title }}</div>
+            <div class="coupon-amount">MMK {{ coupon.required_points }}</div>
+          </div>
+          <div class="coupon-store">NEWSHOPS</div>
+          <div class="coupon-terms">
+            Redeemed At {{ coupon.redeemedAt | date:'mediumDate' }}
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  
+
 
 </div>
 

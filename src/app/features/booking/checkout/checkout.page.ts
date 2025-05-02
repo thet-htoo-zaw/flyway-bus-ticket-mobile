@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Bus } from 'src/app/core/models/bus.models';
 import { Route } from 'src/app/core/models/route.models';
 import { SeatMap } from 'src/app/core/models/seat-map.model';
@@ -9,6 +9,8 @@ import { BookingService } from 'src/app/core/services/booking.service';
 import { PointService } from 'src/app/core/services/point.service';
 import { ValidatorFn } from '@angular/forms';
 import { N } from '@angular/core/navigation_types.d-DgDrF5rp';
+import { RedeemedcouponService } from 'src/app/core/services/redeemedcoupon.service';
+import { RedeemedCoupons } from 'src/app/core/models/redeemed-coupons.model';
 
 @Component({
   selector: 'app-checkout',
@@ -18,10 +20,14 @@ import { N } from '@angular/core/navigation_types.d-DgDrF5rp';
 })
 export class CheckoutPage implements OnInit {
 
+  isDropdownOpen: boolean = false;
+
   constructor(
     private bookingService: BookingService,
     private _pointService: PointService,
-    private _authService: AuthService
+    private _authService: AuthService,
+    private _redeemedPointService: RedeemedcouponService,
+    private _cdr:ChangeDetectorRef
   ) {
   }
   @Input() selectedSeats: number[] = [];
@@ -41,20 +47,24 @@ export class CheckoutPage implements OnInit {
   @Input() seatmap!: SeatMap;
   @Output() seatmapChange = new EventEmitter<SeatMap>();
 
-  @Input() userPoints: UserPoints | null=null;
-  @Output() userPointsChange = new EventEmitter<UserPoints>();
-
-  @Input() redeemPoints: number = 0;
-  @Output() redeemPointsChange = new EventEmitter<number>();
 
   from_terminal!: Terminal;
   to_terminal!: Terminal;
-  finalPrice: number = 0;
+
+  @Input() redeemedCoupons: RedeemedCoupons[] = [];
+  @Output() redeemedCouponsChange = new EventEmitter<RedeemedCoupons>();
+  @Input() selectedCoupons!: RedeemedCoupons;
+  @Output() selectedCouponsChange = new EventEmitter<RedeemedCoupons>();
+  @Input() finalTotal!: number;
+  @Output() finalTotalChange = new EventEmitter<number>();
+
+  get discoundAmount(): number {
+    return this.selectedCoupons?.required_points || 0;
+  }
+
 
   ngOnInit() {
     console.log(this.name, this.phone);
-
-    this.finalPrice = this.totalAmount;
 
     this.bookingService.getTerminalById(this.route.from_terminal_id).subscribe((terminal) => {
       this.from_terminal = terminal;
@@ -71,25 +81,18 @@ export class CheckoutPage implements OnInit {
     this.selectedPaymentMethodChange.emit(this.selectedPaymentMethod);
   }
 
-  onRedeemPointsChange(event: any) {
+  toggleCouponDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
 
-    let value = parseInt(event.detail.value, 10) || 0;
 
-    // const availablePoints = this.userPoints!.total_points - this.userPoints!.redeemed_points;
-    const availablePoints = this.userPoints!.total_points;
-    if (value > availablePoints) {
-      this.redeemPoints = availablePoints;
-      return;
-    } else if (value > this.totalAmount) {
-      this.redeemPoints = this.totalAmount;
-    } else {
-      this.redeemPoints = value;
-    }
-
-    this.finalPrice = this.totalAmount - this.redeemPoints;
-
-    this.redeemPointsChange.emit(this.redeemPoints);
-    this.totalAmountChange.emit(this.finalPrice);
+  onCouponChange(coupon: RedeemedCoupons) {
+    this.selectedCoupons = coupon;
+    this.selectedCouponsChange.emit(coupon);
+    this.finalTotal = Math.max(this.totalAmount - (coupon?.required_points || 0), 0);
+    this.finalTotalChange.emit(this.finalTotal);
+    this.isDropdownOpen = false;
+    this._cdr.detectChanges();
   }
 
 }

@@ -13,6 +13,10 @@ import { Ticket } from 'src/app/core/models/ticket.models';
 import { ViewWillEnter } from '@ionic/angular';
 import { UserPoints } from 'src/app/core/models/user-points.models';
 import { PointService } from 'src/app/core/services/point.service';
+import { RedeemedcouponService } from 'src/app/core/services/redeemedcoupon.service';
+import { RedeemedCoupons } from 'src/app/core/models/redeemed-coupons.model';
+import { N } from '@angular/core/navigation_types.d-DgDrF5rp';
+import { ToastService } from 'src/app/core/services/toast.service';
 
 
 @Component({
@@ -35,9 +39,10 @@ export class PaymentPage implements OnInit, ViewWillEnter {
   userId?: number;
   name?: string = '';
   phone?: string = '';
-
   userPoints: UserPoints | null = null;
-  redeemPoints: number = 0;
+
+  redeemedCoupons: RedeemedCoupons[] = [];
+  selectedCoupons!: RedeemedCoupons;
 
   constructor(
     private paymentService: PaymentService,
@@ -45,7 +50,9 @@ export class PaymentPage implements OnInit, ViewWillEnter {
     private languageService: LanguageService,
     private router: Router,
     private authService: AuthService,
-    private _pointService: PointService
+    private _pointService: PointService,
+    private _redeemedPointService: RedeemedcouponService,
+    private _toastService: ToastService
   ) { }
 
   ngOnInit() {
@@ -58,14 +65,25 @@ export class PaymentPage implements OnInit, ViewWillEnter {
       this.userId = currentUser.id;
       this.name = currentUser.name;
       this.phone = currentUser.phone;
-      this._pointService.getUserPoints(this.userId).subscribe(points => {
-        this.userPoints = points;
-      })
+
+      this._redeemedPointService.getRedeemedCouponsByUser(this.userId).subscribe(coupons => {
+        this.redeemedCoupons = coupons.filter(c => !c.used);
+      });
     }
   }
 
   changeStep(step: number) {
     this.currentStep = step;
+  }
+
+  updateFinalAmount(newAmount : number){
+    this.totalAmount = newAmount;
+  }
+
+  applyCoupon(coupon: RedeemedCoupons) {
+    this.selectedCoupons = coupon;
+    this.totalAmount -= coupon.required_points;
+    if (this.totalAmount < 0) this.totalAmount = 0;
   }
 
   doPayment() {
@@ -96,7 +114,13 @@ export class PaymentPage implements OnInit, ViewWillEnter {
             this.seatmap.available_seats -= 1;
             this.seatmap.seats_taken.push(seat);
           }
-        })
+        });
+
+        if (this.selectedCoupons) {
+          this._redeemedPointService.markasUsed(this.selectedCoupons.id!).subscribe(() => {
+            this._toastService.success('Coupon marked as used');
+          });
+        }
 
 
         const browser = this.iab.create(response.webPaymentUrl, '_blank', {
